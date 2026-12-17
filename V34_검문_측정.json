@@ -15,70 +15,158 @@
   "missing_images": [],
   "svg_parse_errors": [],
   "page_metrics": [
-    {"page":1,"min_pt":9.0,"below_7":0,"middot_count":0,"footer_gap_pt":465.9,"text_chars":409},
-    {"page":2,"min_pt":7.85,"below_7":0,"middot_count":0,"footer_gap_pt":42.9,"text_chars":753},
-    {"page":3,"min_pt":7.21,"below_7":0,"middot_count":0,"footer_gap_pt":130.65,"text_chars":494},
-    {"page":4,"min_pt":8.5,"below_7":0,"middot_count":0,"footer_gap_pt":217.65,"text_chars":687},
-    {"page":5,"min_pt":9.0,"below_7":0,"middot_count":0,"footer_gap_pt":158.25,"text_chars":325},
-    {"page":6,"min_pt":7.48,"below_7":0,"middot_count":0,"footer_gap_pt":133.65,"text_chars":548},
-    {"page":7,"min_pt":8.6,"below_7":0,"middot_count":0,"footer_gap_pt":10.36,"text_chars":673},
-    {"page":8,"min_pt":7.2,"below_7":0,"middot_count":0,"footer_gap_pt":124.83,"text_chars":1039},
-    {"page":9,"min_pt":7.12,"below_7":0,"middot_count":0,"footer_gap_pt":64.73,"text_chars":1594}
+    {
+      "page": 1,
+      "min_pt": 9.0,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 465.9,
+      "text_chars": 409
+    },
+    {
+      "page": 2,
+      "min_pt": 7.85,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 42.9,
+      "text_chars": 753
+    },
+    {
+      "page": 3,
+      "min_pt": 7.21,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 130.65,
+      "text_chars": 494
+    },
+    {
+      "page": 4,
+      "min_pt": 8.5,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 217.65,
+      "text_chars": 687
+    },
+    {
+      "page": 5,
+      "min_pt": 9.0,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 158.25,
+      "text_chars": 325
+    },
+    {
+      "page": 6,
+      "min_pt": 7.48,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 133.65,
+      "text_chars": 548
+    },
+    {
+      "page": 7,
+      "min_pt": 8.6,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 10.36,
+      "text_chars": 673
+    },
+    {
+      "page": 8,
+      "min_pt": 7.2,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 124.83,
+      "text_chars": 1039
+    },
+    {
+      "page": 9,
+      "min_pt": 7.12,
+      "below_7": 0,
+      "middot_count": 0,
+      "footer_gap_pt": 64.73,
+      "text_chars": 1594
+    }
   ],
   "unchanged_pages_1_5": {
-    "1":{"text_equal":true,"image_refs_equal":true},
-    "2":{"text_equal":true,"image_refs_equal":true},
-    "3":{"text_equal":true,"image_refs_equal":true},
-    "4":{"text_equal":true,"image_refs_equal":true},
-    "5":{"text_equal":true,"image_refs_equal":true}
+    "1": {
+      "text_equal": true,
+      "image_refs_equal": true
+    },
+    "2": {
+      "text_equal": true,
+      "image_refs_equal": true
+    },
+    "3": {
+      "text_equal": true,
+      "image_refs_equal": true
+    },
+    "4": {
+      "text_equal": true,
+      "image_refs_equal": true
+    },
+    "5": {
+      "text_equal": true,
+      "image_refs_equal": true
+    }
   },
-  "pdf_text_equal_pages_1_5": {"1":true,"2":true,"3":true,"4":true,"5":true},
+  "pdf_text_equal_pages_1_5": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true,
+    "5": true
+  },
   "page8_v69_restore": {
-    "v69_source_sha256":"20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
-    "v34_restored_sha256":"20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
-    "byte_identical":true,
-    "page8_src":"assets/personalization-components-v69-restored.svg",
+    "v69_source_sha256": "20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
+    "v34_restored_sha256": "20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
+    "byte_identical": true,
+    "page8_src": "assets/personalization-components-v69-restored.svg",
     "required_labels": {
-      "회원₁ 구독 큐":true,
-      "회원₂ 구독 큐":true,
-      "회원ₙ 구독 큐":true,
-      "qs: Queue[0..*]":true,
-      "recv: Receiver[0..*]":true,
-      "점선 화살표 = «flow»":true,
-      "Optimal 한 조건으로":true,
-      "cond: Composer":true,
-      "req: Requester":true,
-      "policy: BenefitPolicy":true,
-      "calc: ProfitCalculator":true,
-      "judge: Evaluator":true,
-      "out: Writer":true,
-      "send: Sender":true,
-      "api: MessageEndpoint":true
+      "회원₁ 구독 큐": true,
+      "회원₂ 구독 큐": true,
+      "회원ₙ 구독 큐": true,
+      "qs: Queue[0..*]": true,
+      "recv: Receiver[0..*]": true,
+      "점선 화살표 = «flow»": true,
+      "Optimal 한 조건으로": true,
+      "cond: Composer": true,
+      "req: Requester": true,
+      "policy: BenefitPolicy": true,
+      "calc: ProfitCalculator": true,
+      "judge: Evaluator": true,
+      "out: Writer": true,
+      "send: Sender": true,
+      "api: MessageEndpoint": true
     }
   },
   "defensive_phrases_remaining": [],
   "passive_endings": {
-    "되었습니다":0,
-    "됐습니다":0,
-    "확인되었습니다":0,
-    "관측되었습니다":0
+    "되었습니다": 0,
+    "됐습니다": 0,
+    "확인되었습니다": 0,
+    "관측되었습니다": 0
   },
   "role_checks": {
-    "p6_problem_only_no_solution_preemption":true,
-    "p7_judgment_present":true,
-    "p7_result_first_then_133_evidence":true,
-    "p8_judgment_present":true,
-    "p8_result_present":true,
-    "p9_observation_used_as_investigation_decision":true,
-    "p9_choice_present":true,
-    "p9_result_present":true
+    "p6_problem_only_no_solution_preemption": true,
+    "p7_judgment_present": true,
+    "p7_result_first_then_133_evidence": true,
+    "p8_judgment_present": true,
+    "p8_result_present": true,
+    "p9_observation_used_as_investigation_decision": true,
+    "p9_choice_present": true,
+    "p9_result_present": true
   },
   "core_checks": {
-    "p1_scope_and_operating_result":true,
-    "p2_judgment_and_result":true,
-    "p3_judgment_and_result":true,
-    "p4_judgment_and_result":true,
-    "p5_architecture_intent":true
+    "p1_scope_and_operating_result": true,
+    "p2_judgment_and_result": true,
+    "p3_judgment_and_result": true,
+    "p4_judgment_and_result": true,
+    "p5_architecture_intent": true
   },
-  "middot": {"html":0,"used_svg":0,"pdf":0}
+  "middot": {
+    "html": 0,
+    "used_svg": 0,
+    "pdf": 0
+  }
 }
