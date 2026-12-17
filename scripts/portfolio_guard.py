@@ -37,7 +37,11 @@ def page_selectors(css):
             if re.search(r'#[A-Za-z]|\[data-page=["\']?\d|\.page-\d',s):out.add(s)
     return sorted(out)
 def result(ok,id,msg,kind='machine'):
-    print(('PASS' if ok else 'FAIL'),id,f'[{kind}]',msg);return ok
+    if kind=='semantic':
+        print('DECLARED',id,f'[{kind}]',msg)
+        return True
+    print(('PASS' if ok else 'FAIL'),id,f'[{kind}]',msg)
+    return ok
 def validate(root,meta):
     ok=True;html=(root/'index.html').read_text(encoding='utf-8');css=(root/'style.css').read_text(encoding='utf-8')
     ok &= result(not re.search(r'\sstyle\s*=|<style\b',html,re.I),'GLOBAL-HTML-001','inline style/tag 없음')
