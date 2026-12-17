@@ -83,7 +83,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-actions{flex:0 1 auto;}
 .operations-actions h3,.operations-result h3{margin:.8mm 0 .4mm;font-size:10.2pt;}
 .operations-actions>p{font-size:8.85pt;line-height:1.31;margin:0 0 .45mm;}
-.ha-infra-original{margin:1.2mm 0 1.4mm;flex:0 0 auto;}
+.ha-infra-original{margin:1.5mm 0 1.5mm;flex:0 0 auto;}
 .ha-infra-original img{width:100%;height:auto;max-height:151mm;object-fit:contain;}
 .ha-infra-original figcaption{font-size:8.35pt;margin-top:.45mm;color:#526473;}
 .operations-result{margin-top:.35mm;padding-top:.35mm;border-top:.7pt solid #c5d2d9;}
