@@ -17,6 +17,6 @@ V36은 OMS와 SRS의 백엔드 경험을 판단과 결과 중심으로 정리한
 - `V36_CP04_구조_좌표_원장.json`: 기존 래스터와 SVG 좌표 대응
 - `V36_CP04_AWS인프라_벡터화_검문.md`: 구조 보존 및 출력 검문
 - `V36_CP04_검문_측정.json`: 정량 측정값
-- `portfolio-oms-srs-v36.pdf`: A4 9쪽 출력본
+- `portfolio-oms-srs-v36.pdf`: A4 9쪽 출력본. HTML 원본 ZIP에는 포함하며 GitHub 소스 트리에는 별도 게시하지 않습니다.
 
 © 2026
