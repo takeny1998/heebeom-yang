@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1120" viewBox="0 0 1450 1120" role="img" aria-labelledby="title desc">
+<title id="title">외부 시장 데이터의 연쇄 조회와 비동기 대기</title>
+<desc id="desc">판매시장 수집, 내부 업무, 구매시장 조회/실행을 분리한 활동도. 외부 판매시장 상품/거래량 수집부터 후보 선정, 비동기 우선순위 대기열, 호출 제한, 외부 구매시장 조회, 성공 또는 실패 분기를 표시한다.</desc>
+<defs><marker id="arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L12 7 L1 13 Z" fill="#263b49"/></marker></defs>
+<rect width="1450" height="1120" fill="#fff"/>
+<g id="partition-selling" data-uml-type="ActivityPartition">
+<rect x="30" y="28" width="436" height="1060" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6"/>
+<line x1="30" y1="106" x2="466" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
+<text x="248" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">판매시장 수집</text>
+<text x="248" y="132" font-size="21.5" fill="#526d80" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">«external» 판매시장 원본</text>
+</g>
+<g id="partition-internal" data-uml-type="ActivityPartition">
+<rect x="506" y="28" width="436" height="1060" fill="#f0f5f9" stroke="#aabdc7" stroke-width="2.6"/>
+<line x1="506" y1="106" x2="942" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
+<text x="724" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">내부 업무</text>
+</g>
+<g id="partition-buying" data-uml-type="ActivityPartition">
+<rect x="982" y="28" width="436" height="1060" fill="#f8fafb" stroke="#aabdc7" stroke-width="2.6"/>
+<line x1="982" y1="106" x2="1418" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
+<text x="1200" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">구매시장 조회/실행</text>
+<text x="1200" y="132" font-size="21.5" fill="#526d80" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">«external» 구매시장 API</text>
+</g>
+<g id="start" data-uml-type="InitialNode"><circle cx="248" cy="167" r="11" fill="#263b49"/></g>
+<g id="collect" data-uml-type="Action"><rect x="76" y="214" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="248.0" y="266.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">외부 상품/거래량 수집</text>
+</g>
+<g id="choose-candidates" data-uml-type="Action"><rect x="552" y="214" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="724.0" y="266.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">거래량 상위 상품 선정</text>
+</g>
+<g id="publish-request" data-uml-type="Action"><rect x="552" y="369" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="724.0" y="421.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">구매 조회 요청 발행</text>
+</g>
+<g id="priority-queue" data-uml-type="Action"><rect x="1028" y="369" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="1200.0" y="402.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">비동기 우선순위 대기열</text>
+<text x="1200.0" y="434.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 요청 등록/대기</text>
+</g>
+<g id="can-execute" data-uml-type="DecisionNode"><polygon points="1200,493.0 1314.0,558 1200,623.0 1086.0,558" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="1200" y="567" font-size="24.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">실행 가능?</text>
+</g>
+<g id="buy-api-query" data-uml-type="Action"><rect x="1028" y="667" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="1200.0" y="718.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">외부 구매시장 API 조회</text>
+</g>
+<g id="query-outcome" data-uml-type="DecisionNode"><polygon points="1200,794.0 1314.0,853 1200,912.0 1086.0,853" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="1200" y="862" font-size="24.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 성공?</text>
+</g>
+<g id="receive-query-result" data-uml-type="Action"><rect x="552" y="812" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="724.0" y="863.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 결과 수신</text>
+</g>
+<g id="assess-profit" data-uml-type="Action"><rect x="552" y="944" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="724.0" y="976.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">상품 식별</text>
+<text x="724.0" y="1008.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">수익성 평가</text>
+</g>
+<g id="publish-failure" data-uml-type="Action"><rect x="1028" y="944" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+<text x="1200.0" y="976.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">실패 결과 발행</text>
+<text x="1200.0" y="1008.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">필요 시 호출 제한 갱신</text>
+</g>
+<g id="success-final" data-uml-type="FlowFinalNode"><circle cx="724" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M717 1057 L731 1071 M731 1057 L717 1071" stroke="#263b49" stroke-width="2.4"/></g>
+<g id="failure-final" data-uml-type="FlowFinalNode"><circle cx="1200" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M1193 1057 L1207 1071 M1207 1057 L1193 1071" stroke="#263b49" stroke-width="2.4"/></g>
+<path d="M248 178 V214" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-start-collect"/>
+<path d="M420 257 H552" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-collect-candidate"/>
+<path d="M724 300 V369" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-candidate-request"/>
+<path d="M896 412 H1028" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-request-queue"/>
+<path d="M1200 455 V493" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-queue-check"/>
+<path d="M1314 558 H1393 V412 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-wait-loop"/>
+<text x="1405" y="520" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="end" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[호출 제한/대기]</text>
+<path d="M1200 623 V667" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-allowed-api"/>
+<text x="1217" y="651" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[가능]</text>
+<path d="M1200 751 V794" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-api-result"/>
+<path d="M1086 853 H896" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-receive"/>
+<text x="968" y="834" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[성공]</text>
+<path d="M1314 853 H1395 V986 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-publish"/>
+<text x="1344" y="835" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[실패]</text>
+<path d="M724 896 V944" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-receive-assess"/>
+<path d="M724 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-end"/>
+<path d="M1200 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-end"/>
+</svg>

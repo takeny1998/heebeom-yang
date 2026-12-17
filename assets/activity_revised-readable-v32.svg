@@ -1,0 +1,172 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1430" height="1610" viewBox="0 0 1430 1610" role="img" aria-label="신발 가격비교 시스템의 시장 가격 수집, 식별, 반영과 비동기 정합성 UML 활동 다이어그램">
+  <rect x="0" y="0" width="1430" height="1610" fill="#fff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="13" markerHeight="13" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L12 7 L1 13 Z" fill="#263b49"/>
+    </marker>
+  </defs>
+  <g id="partition-collector" data-uml-type="ActivityPartition">
+    <rect x="40" y="20" width="430" height="219" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6"/>
+    <path d="M40 75 H470" stroke="#aabdc7" stroke-width="2.0"/>
+    <text x="59" y="59.5" font-size="27.41" fill="#20313e" font-weight="700" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">Collector</text>
+  </g>
+  <g id="partition-market" data-uml-type="ActivityPartition">
+    <rect x="500" y="20" width="430" height="219" fill="#f8fafb" stroke="#aabdc7" stroke-width="2.6"/>
+    <path d="M500 75 H930" stroke="#aabdc7" stroke-width="2.0"/>
+    <text x="519" y="59.5" font-size="27.41" fill="#20313e" font-weight="700" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">«external» 외부 시장</text>
+  </g>
+  <g id="partition-product" data-uml-type="ActivityPartition">
+    <rect x="40" y="263" width="430" height="1320" fill="#f0f5f9" stroke="#aabdc7" stroke-width="2.6"/>
+    <path d="M40 318 H470" stroke="#aabdc7" stroke-width="2.0"/>
+    <text x="59" y="302.5" font-size="27.41" fill="#20313e" font-weight="700" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">Product</text>
+  </g>
+  <g id="partition-integration" data-uml-type="ActivityPartition">
+    <rect x="500" y="263" width="430" height="1320" fill="#f6f4f9" stroke="#aabdc7" stroke-width="2.6"/>
+    <path d="M500 318 H930" stroke="#aabdc7" stroke-width="2.0"/>
+    <text x="519" y="302.5" font-size="27.41" fill="#20313e" font-weight="700" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">Integration</text>
+  </g>
+  <g id="partition-opportunity" data-uml-type="ActivityPartition">
+    <rect x="960" y="263" width="430" height="1320" fill="#f2f7f3" stroke="#aabdc7" stroke-width="2.6"/>
+    <path d="M960 318 H1390" stroke="#aabdc7" stroke-width="2.0"/>
+    <text x="979" y="302.5" font-size="27.41" fill="#20313e" font-weight="700" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">Opportunity</text>
+  </g>
+  <g id="start" data-uml-type="InitialNode">
+    <circle cx="255" cy="99" r="11" fill="#263b49"/>
+  </g>
+  <g id="fetch" data-uml-type="Action">
+    <rect x="110.0" y="146" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="255" y="177.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">구매/판매시장</text>
+    <text x="255" y="211.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 수집</text>
+  </g>
+  <g id="fetch-input" data-uml-type="InputPin">
+    <rect x="397" y="176" width="16" height="19" fill="#fff" stroke="#263b49" stroke-width="2.5"/>
+  </g>
+  <g id="market-data" data-uml-type="ObjectNode">
+    <rect x="570.0" y="146" width="290" height="76" fill="#fff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="715" y="177.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">구매/판매시장</text>
+    <text x="715" y="211.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 데이터</text>
+  </g>
+  <g id="identify" data-uml-type="Action">
+    <rect x="110.0" y="340" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="255" y="371.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">상품번호/사이즈</text>
+    <text x="255" y="405.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">식별</text>
+  </g>
+  <g id="fresh" data-uml-type="DecisionNode">
+    <polygon points="255,461 393,541 255,621 117,541" fill="#fff" stroke="#263b49" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="255" y="534.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">기존 수집이</text>
+    <text x="255" y="568.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">같거나 최신?</text>
+  </g>
+  <g id="stale-end" data-uml-type="FlowFinalNode">
+    <circle cx="64" cy="541" r="11.5" fill="#fff" stroke="#263b49" stroke-width="3.0"/>
+    <path d="M58.9 535.9 L69.1 546.1 M58.9 546.1 L69.1 535.9" stroke="#263b49" stroke-width="2.8"/>
+  </g>
+  <g id="save" data-uml-type="Action">
+    <rect x="110.0" y="659" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="255" y="707.5" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">상품 정보 저장</text>
+  </g>
+  <g id="request" data-uml-type="Action">
+    <rect x="570.0" y="659" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="715" y="690.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">수익 비교에</text>
+    <text x="715" y="724.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 반영 요청</text>
+  </g>
+  <g id="apply" data-uml-type="Action">
+    <rect x="1030.0" y="659" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="1175" y="690.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">비교용 구매가/</text>
+    <text x="1175" y="724.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">판매가 갱신</text>
+  </g>
+  <g id="applied" data-uml-type="DecisionNode">
+    <polygon points="1175,771 1313,851 1175,931 1037,851" fill="#fff" stroke="#263b49" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="1175" y="844.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 반영</text>
+    <text x="1175" y="878.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">성공?</text>
+  </g>
+  <g id="fail" data-uml-type="Action">
+    <rect x="570.0" y="813" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="715" y="844.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 반영 실패</text>
+    <text x="715" y="878.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">작업 취소</text>
+  </g>
+  <g id="fail-end" data-uml-type="FlowFinalNode">
+    <circle cx="522" cy="851" r="11.5" fill="#fff" stroke="#263b49" stroke-width="3.0"/>
+    <path d="M516.9 845.9 L527.1 856.1 M516.9 856.1 L527.1 845.9" stroke="#263b49" stroke-width="2.8"/>
+  </g>
+  <g id="approval" data-uml-type="DecisionNode">
+    <polygon points="255,893 393,973 255,1053 117,973" fill="#fff" stroke="#263b49" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="255" y="966.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">요청 상품이</text>
+    <text x="255" y="1000.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">여전히 최신?</text>
+  </g>
+  <g id="cancel" data-uml-type="Action">
+    <rect x="570.0" y="1052" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="715" y="1083.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">가격 변경</text>
+    <text x="715" y="1117.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">취소 요청</text>
+  </g>
+  <g id="comp" data-uml-type="DecisionNode">
+    <polygon points="1175,1010 1313,1090 1175,1170 1037,1090" fill="#fff" stroke="#263b49" stroke-width="3.2" stroke-linejoin="round"/>
+    <text x="1175" y="1083.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">취소 대상</text>
+    <text x="1175" y="1117.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">현재 적용?</text>
+  </g>
+  <g id="keep-end" data-uml-type="FlowFinalNode">
+    <circle cx="1370" cy="1090" r="11.5" fill="#fff" stroke="#263b49" stroke-width="3.0"/>
+    <path d="M1364.9 1084.9 L1375.1 1095.1 M1364.9 1095.1 L1375.1 1084.9" stroke="#263b49" stroke-width="2.8"/>
+  </g>
+  <g id="restore" data-uml-type="Action">
+    <rect x="1030.0" y="1210" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="1175" y="1241.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">변경 전 가격</text>
+    <text x="1175" y="1275.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">복원</text>
+  </g>
+  <g id="restore-end" data-uml-type="FlowFinalNode">
+    <circle cx="1370" cy="1248" r="11.5" fill="#fff" stroke="#263b49" stroke-width="3.0"/>
+    <path d="M1364.9 1242.9 L1375.1 1253.1 M1364.9 1253.1 L1375.1 1242.9" stroke="#263b49" stroke-width="2.8"/>
+  </g>
+  <g id="approved" data-uml-type="Action">
+    <rect x="570.0" y="1311" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="715" y="1342.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">반영 승인 및</text>
+    <text x="715" y="1376.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">수익 비교 요청</text>
+  </g>
+  <g id="compare" data-uml-type="Action">
+    <rect x="1030.0" y="1311" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="1175" y="1342.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">동일 상품/사이즈</text>
+    <text x="1175" y="1376.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">유효 가격 비교</text>
+  </g>
+  <g id="commit" data-uml-type="Action">
+    <rect x="1030.0" y="1431" width="290" height="76" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
+    <text x="1175" y="1462.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">수익 결과 및</text>
+    <text x="1175" y="1496.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">알림 요청 저장</text>
+  </g>
+  <g id="commit-end" data-uml-type="ActivityFinalNode">
+    <circle cx="1175" cy="1555" r="11.5" fill="#fff" stroke="#263b49" stroke-width="3.0"/>
+    <circle cx="1175" cy="1555" r="6.4" fill="#263b49"/>
+  </g>
+  <g id="pivot-note" data-uml-type="Comment">
+    <path d="M544 1428 H860 L879 1447 V1512 H544 Z M860 1428 V1447 H879" fill="#fff" stroke="#6a7983" stroke-width="2.5"/>
+    <text x="559" y="1463.7" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">피봇 트랜잭션</text>
+    <text x="559" y="1497.3" font-size="27.41" fill="#20313e" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, sans-serif">결과/요청 확정</text>
+  </g>
+  <polyline id="e-data" points="570,184 413,184" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ObjectFlow"/>
+  <polygon id="e-data-fixed-arrowhead" points="424.000,178.000 413.000,184.000 424.000,190.000" fill="#263b49" stroke="none"/><polyline id="e-start" points="255,110 255,146" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-start-fixed-arrowhead" points="249.000,135.000 255.000,146.000 261.000,135.000" fill="#263b49" stroke="none"/><polyline id="e-fetch-identify" points="255,222 255,340" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-fetch-identify-fixed-arrowhead" points="249.000,329.000 255.000,340.000 261.000,329.000" fill="#263b49" stroke="none"/><polyline id="e-identify-fresh" points="255,416 255,461" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-identify-fresh-fixed-arrowhead" points="249.000,450.000 255.000,461.000 261.000,450.000" fill="#263b49" stroke="none"/><polyline id="e-fresh-end" points="117,541 75.5,541" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-fresh-end-fixed-arrowhead" points="86.500,535.000 75.500,541.000 86.500,547.000" fill="#263b49" stroke="none"/><polyline id="e-fresh-save" points="255,621 255,659" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-fresh-save-fixed-arrowhead" points="249.000,648.000 255.000,659.000 261.000,648.000" fill="#263b49" stroke="none"/><polyline id="e-save-request" points="400,697 570,697" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-save-request-fixed-arrowhead" points="559.000,703.000 570.000,697.000 559.000,691.000" fill="#263b49" stroke="none"/><polyline id="e-request-apply" points="860,697 1030,697" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-request-apply-fixed-arrowhead" points="1019.000,703.000 1030.000,697.000 1019.000,691.000" fill="#263b49" stroke="none"/><polyline id="e-apply-decision" points="1175,735 1175,771" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-apply-decision-fixed-arrowhead" points="1169.000,760.000 1175.000,771.000 1181.000,760.000" fill="#263b49" stroke="none"/><polyline id="e-applied-fail" points="1037,851 860,851" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-applied-fail-fixed-arrowhead" points="871.000,845.000 860.000,851.000 871.000,857.000" fill="#263b49" stroke="none"/><polyline id="e-fail-end" points="570,851 533.5,851" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-fail-end-fixed-arrowhead" points="544.500,845.000 533.500,851.000 544.500,857.000" fill="#263b49" stroke="none"/><polyline id="e-applied-approval" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow" points="1175,931 1175,973 393,973"/><polygon id="e-applied-approval-fixed-arrowhead" points="404.000,967.000 393.000,973.000 404.000,979.000" fill="#263b49" stroke="none"/><polyline id="e-approval-cancel" points="324,1013 485,1013 485,1090 570,1090" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-approval-cancel-fixed-arrowhead" points="559.000,1096.000 570.000,1090.000 559.000,1084.000" fill="#263b49" stroke="none"/><polyline id="e-cancel-comp" points="860,1090 1037,1090" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-cancel-comp-fixed-arrowhead" points="1026.000,1096.000 1037.000,1090.000 1026.000,1084.000" fill="#263b49" stroke="none"/><polyline id="e-comp-keep" points="1313,1090 1358.5,1090" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-comp-keep-fixed-arrowhead" points="1347.500,1096.000 1358.500,1090.000 1347.500,1084.000" fill="#263b49" stroke="none"/><polyline id="e-comp-restore" points="1175,1170 1175,1210" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-comp-restore-fixed-arrowhead" points="1169.000,1199.000 1175.000,1210.000 1181.000,1199.000" fill="#263b49" stroke="none"/><polyline id="e-restore-end" points="1320,1248 1358.5,1248" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-restore-end-fixed-arrowhead" points="1347.500,1254.000 1358.500,1248.000 1347.500,1242.000" fill="#263b49" stroke="none"/><polyline id="e-approval-approved" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow" points="255,1053 255,1349 570,1349"/><polygon id="e-approval-approved-fixed-arrowhead" points="559.000,1355.000 570.000,1349.000 559.000,1343.000" fill="#263b49" stroke="none"/><polyline id="e-approved-compare" points="860,1349 1030,1349" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-approved-compare-fixed-arrowhead" points="1019.000,1355.000 1030.000,1349.000 1019.000,1343.000" fill="#263b49" stroke="none"/><polyline id="e-compare-commit" points="1175,1387 1175,1431" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-compare-commit-fixed-arrowhead" points="1169.000,1420.000 1175.000,1431.000 1181.000,1420.000" fill="#263b49" stroke="none"/><polyline id="e-commit-end" points="1175,1507 1175,1543.5" fill="none" stroke="#263b49" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" data-uml-type="ControlFlow"/>
+  <polygon id="e-commit-end-fixed-arrowhead" points="1169.000,1532.500 1175.000,1543.500 1181.000,1532.500" fill="#263b49" stroke="none"/><polyline id="pivot-link" points="879,1470 1030,1470" fill="none" stroke="#6a7983" stroke-width="2.2" stroke-dasharray="7 7" data-uml-type="CommentLink"/>
+  <text id="guard-e-fresh-end" x="87" y="510" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[예]</text>
+  <text id="guard-e-fresh-save" x="322" y="642" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[아니오]</text>
+  <text id="guard-e-applied-fail" x="937" y="829" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[실패]</text>
+  <text id="guard-e-applied-approval" x="1240" y="957" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[성공]</text>
+  <text id="guard-e-approval-cancel" x="528" y="1050" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[거절]</text>
+  <text id="guard-e-comp-keep" x="1335" y="1067" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[다름]</text>
+  <text id="guard-e-comp-restore" x="1245" y="1194" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[같음]</text>
+  <text id="guard-e-approval-approved" x="309" y="1195" font-size="27.41" fill="#263b49" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">[승인]</text>
+</svg>

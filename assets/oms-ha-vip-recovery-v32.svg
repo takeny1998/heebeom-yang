@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 530" width="1200" height="530" role="img" aria-label="MariaDB 장애 전환과 AWS VPC 오버레이 VIP 경로 보정">
+<rect width="1200" height="530" fill="#fff"/>
+<defs><marker id="arr" viewBox="0 0 10 10" markerWidth="7" markerHeight="7" refX="9" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M1 1 L9 5 L1 9" fill="none" stroke="#365c70" stroke-width="1.5"/></marker></defs>
+<rect x="12" y="15" width="1176" height="228" fill="#f1f5f8" stroke="#9ab6c4" stroke-width="2"/>
+<rect x="12" y="267" width="1176" height="249" fill="#f2f7f3" stroke="#9ab6c4" stroke-width="2"/>
+<text x="30" y="47" fill="#24465a" font-family="Noto Sans CJK KR,sans-serif" font-weight="700" font-size="27">장애 재현: DB 승격만으로는 서비스 연결을 복구할 수 없었음</text>
+<g fill="#fff" stroke="#365c70" stroke-width="2.4"><rect x="33" y="78" width="315" height="130"/><rect x="442" y="78" width="315" height="130"/><rect x="852" y="78" width="315" height="130"/></g>
+<g fill="#20313e" font-family="Noto Sans CJK KR,sans-serif" text-anchor="middle"><text x="190" y="127" font-size="30" font-weight="700">주 DB 장애</text><text x="190" y="170" font-size="24">AZ A / 기존 접속 대상</text><text x="600" y="127" font-size="30" font-weight="700">MHA 복제본 승격</text><text x="600" y="170" font-size="24">AZ B / 새 주 DB</text><text x="1010" y="127" font-size="30" font-weight="700" fill="#8e4d3e">기존 VIP 이전 실패</text><text x="1010" y="170" font-size="23">애플리케이션 접속 미전환</text></g>
+<g fill="none" stroke="#365c70" stroke-width="3.2" marker-end="url(#arr)"><path d="M348 143 H432"/><path d="M757 143 H842"/></g>
+<text x="30" y="302" fill="#24465a" font-family="Noto Sans CJK KR,sans-serif" font-weight="700" font-size="27">보정: 고정 오버레이 VIP의 실제 전달 경로를 변경</text>
+<g fill="#fff" stroke="#365c70" stroke-width="2.4"><rect x="33" y="330" width="315" height="139"/><rect x="442" y="330" width="315" height="139"/><rect x="852" y="330" width="315" height="139"/></g>
+<g fill="#20313e" font-family="Noto Sans CJK KR,sans-serif" text-anchor="middle"><text x="190" y="377" font-size="29" font-weight="700">오버레이 VIP</text><text x="190" y="416" font-size="24">애플리케이션 접속 주소 유지</text><text x="600" y="372" font-size="28" font-weight="700">VPC 라우팅 테이블</text><text x="600" y="407" font-size="24">VIP → 활성 DB ENI 변경</text><text x="600" y="439" font-size="22">MHA 승격 스크립트와 연결</text><text x="1010" y="379" font-size="29" font-weight="700">재접속 검증</text><text x="1010" y="417" font-size="24">승격된 주 DB 쓰기 연결 복구</text></g>
+<g fill="none" stroke="#365c70" stroke-width="3.2" marker-end="url(#arr)"><path d="M348 400 H432"/><path d="M757 400 H842"/></g>
+</svg>

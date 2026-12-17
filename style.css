@@ -1,0 +1,158 @@
+/* 통합 스타일: 제목 의미 계층과 페이지 배치를 하나의 CSS에서 관리한다. */
+@page { size:A4 portrait; margin:0; }
+:root {
+  font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color:#20313e; font-size:10pt; line-height:1.56;
+  word-break:keep-all; overflow-wrap:break-word;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:#e9eef2; }
+main { margin:0; }
+section[data-page] {
+  width:210mm; height:297mm; margin:7mm auto; padding:12mm 16mm 26mm; position:relative;
+  background:white; display:flex; flex-direction:column; break-after:page;
+}
+section[data-page]:last-child { break-after:auto; }
+/* 제목 계층: 문서 전체에서 같은 태그는 같은 크기와 장식을 사용한다. */
+h1 { font-size:27pt; line-height:1.30; margin:0 0 3.8mm; font-weight:700; color:#20313e; }
+h2 { font-size:16pt; line-height:1.40; margin:3.6mm 0 2.3mm; font-weight:700; color:#1c5a72; border-bottom:0.7pt solid #c5d2d9; padding-bottom:1.2mm; }
+h3 { font-size:12pt; line-height:1.42; margin:3.05mm 0 1.75mm; font-weight:700; color:#20313e; }
+h4 { font-size:11pt; line-height:1.45; margin:2.4mm 0 1.65mm; font-weight:700; color:#1c5a72; }
+h5 { font-size:10pt; line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
+h6 { font-size:9pt; line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
+/* 문단 및 목록 */
+p { margin:0 0 2.45mm; }
+strong { font-weight:700; }
+em { font-style:italic; }
+ul,ol { padding-left:5mm; margin:0.7mm 0 1.25mm; }
+li { margin:0 0 0.3mm; padding-left:0.4mm; }
+li::marker { color:#1c5a72; }
+/* 구분선 */
+hr { border:0; border-top:0.85pt solid #c5d2d9; margin:4mm 0 2mm; }
+blockquote { margin:2mm 4mm; padding:0 3mm; border-left:1.2pt solid #c5d2d9; }
+code,pre { font-family:"Noto Sans Mono CJK KR",monospace; font-size:9pt; }
+pre { white-space:pre-wrap; padding:2mm; margin:2mm 0; }
+a { color:#1c5a72; text-decoration:underline; text-underline-offset:2px; }
+/* 도식의 종횡비를 유지하고 캡션은 이미지 아래에 배치한다. */
+figure { margin:1.5mm 0 1.5mm; text-align:center; break-inside:avoid; display:flex; flex-direction:column; flex:0 1 auto; min-height:0; }
+img { display:block; width:100%; height:auto; max-width:100%; min-height:0; flex:0 1 auto; margin:0 auto; object-fit:contain; }
+figcaption { flex:0 0 auto; text-align:left; font-size:9pt; margin-top:1.2mm; color:#526473; }
+table { width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:10pt; }
+caption { margin-bottom:1mm; text-align:left; font-weight:700; color:#1c5a72; }
+th,td { border-bottom:0.6pt solid #c5d2d9; padding:1.3mm 1.7mm; text-align:left; vertical-align:top; }
+th { font-weight:700; color:#1c5a72; background:#eaf2f6; }
+header { margin:0 0 2mm; }
+/* 인쇄 페이지의 머리말만 통일. 내부 프로젝트/절 제목에는 영향 없음. */
+section[data-page] > header { display:flex; justify-content:space-between; align-items:center; font-size:9pt; color:#526473; border-bottom:0.7pt solid #c5d2d9; padding-bottom:1.3mm; margin:0 0 2mm; }
+/* 인쇄 페이지의 꼬리말 */
+footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:9pt; color:#526473; padding-top:2mm; margin-top:0; border-top:0.7pt solid #c5d2d9; display:flex; justify-content:space-between; align-items:center; }
+@media print { body { background:white; } section[data-page] { margin:0; } }
+
+
+
+/* 프로젝트 소개는 h1, 상세 사례는 h2, 사례 하위 절은 h3 순서로 구성한다. */
+section[data-page].project-overview {
+  background:#edf3f7 linear-gradient(180deg,#eaf2f6 0%,#f6f9fb 56%,#eaf1f5 100%);
+  -webkit-print-color-adjust:exact; print-color-adjust:exact;
+}
+.project-overview > h1 {
+  color:#20313e; line-height:1.22; font-weight:800;
+  margin:1mm 0 3.5mm; padding:0 0 2.4mm;
+  border-bottom:2pt solid #1c5a72;
+}
+.project-overview > section:first-of-type h2 {
+  font-size:14pt; line-height:1.32;
+}
+/* OMS 소개만 기존 서비스 목업을 배경 이미지로 재사용한다. */
+#oms-overview { isolation:isolate; overflow:hidden; }
+#oms-overview::before {
+  content:""; position:absolute; pointer-events:none; z-index:0;
+  left:10mm; right:10mm; bottom:23mm; height:131mm;
+  background-image:url("assets/portfolio-06.png");
+  background-repeat:no-repeat; background-position:center bottom; background-size:contain;
+  opacity:0.87;
+  -webkit-mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
+  mask-image:linear-gradient(to bottom, transparent 0%, #000 16%, #000 100%);
+}
+#oms-overview > :not(footer) { position:relative; z-index:1; }
+@media print { #oms-overview::before { -webkit-print-color-adjust:exact; print-color-adjust:exact; } }
+/* 성능 도식은 여백보다 도식 자체의 구성 요소를 우선한다. */
+#oms-index figure { margin:1mm 0; }
+#oms-index figure figcaption { margin-top:0.7mm; }
+#srs-problems figure { margin:1mm 0; }
+#srs-ai-sql figure { margin-top:0.5mm; }
+
+/* 9쪽: 표를 대체한 한 줄 성능 결과. 다른 페이지 스타일은 유지한다. */
+#srs-ai-sql .sql-result-block { margin:2mm 0 1mm; padding:0 0 1.3mm; border-top:0.7pt solid #c5d2d9; border-bottom:0.7pt solid #c5d2d9; }
+#srs-ai-sql .sql-result-block h3 { margin:1.7mm 0 0.8mm; }
+#srs-ai-sql .sql-result-block p { margin:0.5mm 0 1.3mm; }
+#srs-ai-sql .sql-result-metric { display:flex; justify-content:space-between; gap:3mm; font-size:10pt; }
+#srs-ai-sql .sql-result-metric span { font-weight:700; color:#20313e; white-space:nowrap; }
+
+/* V29: 프로젝트 컨테이너는 의미적 경계이며 기존 A4 페이지 크기를 변경하지 않는다. */
+main > .portfolio-project { display:block; margin:0; padding:0; }
+main > .portfolio-project > section[data-page] { break-after:page; }
+main > .portfolio-project:last-child > section[data-page]:last-child { break-after:auto; }
+/* 두 실행 단계의 동일 절 소속, 도식과 근거의 축소 가능 레이아웃 유지. */
+#oms-business .case-actions, #oms-index .case-section, #oms-ha .operations-actions,
+#srs-overview .project-intro, #srs-problems .market-problem, #srs-ai-sql .case-section {
+  display:flex; flex-direction:column; min-height:0; flex:0 1 auto;
+}
+#oms-business .case-actions > figure, #oms-index .case-section > figure,
+#oms-ha .operations-actions > figure, #srs-overview .project-intro > figure,
+#srs-problems .market-problem > figure, #srs-ai-sql .case-section > figure {
+  flex:0 1 auto; min-height:0;
+}
+
+/* V30: 표지 이미지는 마스크·불투명도를 적용하지 않고 원본 색상으로 표시 */
+#oms-overview::before { content:none !important; display:none !important; }
+#oms-overview .oms-hero-ui { flex:0 1 auto; margin-top:auto; margin-bottom:1mm; padding:0; width:100%; max-height:124mm; }
+#oms-overview .oms-hero-ui img { width:100%; height:auto; max-height:123mm; object-fit:contain; opacity:1; filter:none; -webkit-mask-image:none; mask-image:none; }
+/* V30: SQL 예시와 실행 계획을 같은 행에 보여 원본의 분석 근거를 복원 */
+#srs-ai-sql .sql-evidence { display:grid; grid-template-columns:1fr 1fr; gap:2.2mm; margin-top:1.2mm; }
+#srs-ai-sql .sql-evidence-card { min-width:0; background:#f3f7fa; border:0.6pt solid #b9cbd6; border-radius:1.5mm; overflow:hidden; }
+#srs-ai-sql .sql-evidence-title { font-size:8.1pt; font-weight:700; padding:1.1mm 1.7mm; margin:0; border-bottom:0.6pt solid #c2d2dd; color:#24465a; }
+#srs-ai-sql .sql-evidence-card pre { font-family: 'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace; font-size:7.5pt; line-height:1.37; margin:0; padding:2mm 1.7mm; white-space:pre-wrap; overflow-wrap:anywhere; }
+#srs-ai-sql .sql-plan { background:#193849; color:#f7fafb; border-color:#27465b; }
+#srs-ai-sql .sql-plan .sql-evidence-title { background:#24485e; color:#f7fafb; border-color:#456477; }
+#srs-ai-sql .sql-evidence-note { color:#526473; font-size:8.1pt; margin:1.3mm 0 .5mm; }
+#srs-member-architecture figure { margin:1mm 0; }
+#srs-member-architecture figcaption { margin-top:.5mm; }
+
+/* V31: 도식 원본은 공통 글꼴·회청색 테두리·고정 viewBox를 공유한다. */
+#oms-index .index-tobe figcaption, #srs-member-architecture figcaption { color:#526473; }
+
+/* V32: 공통 페이지 구조 유지, 결함이 확인된 장표만 공간 재배분 */
+#oms-ha .operations-actions {flex:0 1 auto;}
+#oms-ha .operations-actions h4 {margin:1.5mm 0 .7mm;}
+#oms-ha .operations-actions > p {margin:0 0 1.4mm;}
+#oms-ha .ha-recovery-figure {flex:0 0 auto; margin:2mm 0 2mm;}
+#oms-ha .ha-recovery-figure img {height:auto;max-height:none;}
+#oms-ha .ha-recovery-figure figcaption {font-size:8.5pt;margin-top:.6mm;}
+#srs-market-architecture figure {margin:1mm 0 .9mm; flex:0 0 auto; }
+#srs-market-architecture figure img {flex:0 0 auto; width:100%;height:auto;max-height:none;}
+#srs-market-architecture .market-architecture-notes {display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin:1mm 0 .8mm;}
+#srs-market-architecture .market-architecture-notes h3 {font-size:10.2pt; margin:1mm 0 .7mm;line-height:1.3;}
+#srs-market-architecture .market-architecture-notes p {font-size:9.25pt;line-height:1.43;margin:0;}
+#srs-market-architecture > p:last-of-type {font-size:9pt;line-height:1.45;}
+#srs-market-architecture figure figcaption {font-size:8.6pt;margin-top:.5mm;}
+#srs-member-architecture .fanout-measurements {margin:1.4mm 0; border-top:.7pt solid #c5d2d9;padding-top:1.5mm;}
+#srs-member-architecture .fanout-measurements p {font-size:9.1pt;line-height:1.45;margin:0 0 1.15mm;}
+#srs-ai-sql .convention-verification {font-size:9pt;line-height:1.38;padding:1.15mm 1.8mm;margin:.6mm 0 1mm;background:#f1f5f8;border-left:2pt solid #9ab6c4;}
+#srs-ai-sql .case-section h3 {margin:2mm 0 1.2mm;}
+#srs-ai-sql .case-section > p {margin-bottom:1.1mm;}
+#srs-ai-sql figure {margin:0 0 .4mm;}
+#srs-ai-sql figure figcaption {font-size:8.3pt;margin-top:.4mm;}
+#srs-ai-sql .sql-evidence-note {line-height:1.32;margin:.8mm 0 .1mm;}
+#srs-ai-sql .sql-result-block {margin:1mm 0 .5mm;}
+
+/* V33: 판단을 보여주는 문장에 공간을 돌리고 8쪽 기존 컴포넌트 도식을 확대 배치한다. */
+#srs-member-architecture figure {margin:2mm 0 1.8mm; flex:0 0 auto;}
+#srs-member-architecture figure img {width:100%; height:auto; max-height:148mm;}
+#srs-member-architecture figcaption {font-size:9pt; margin-top:1mm;}
+#srs-member-architecture > section h3 {margin:2.2mm 0 1mm;}
+#srs-member-architecture > section p {font-size:9.7pt; line-height:1.5;}
+#srs-ai-sql .sql-evidence-title {font-size:8.25pt;}
+#srs-ai-sql .sql-evidence-card pre {font-size:7.75pt; line-height:1.4; white-space:pre; overflow-wrap:normal;}
+#srs-ai-sql .sql-result-block {padding:1mm 0 1.8mm;}
+#srs-ai-sql .sql-result-block > p:last-child {font-size:9.5pt; line-height:1.46;}
