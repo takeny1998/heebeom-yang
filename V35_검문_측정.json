@@ -1,9 +1,9 @@
 {
   "version": "V35",
   "files": {
-    "html_sha256": "8ace8ce101bf0c5850ddac9c23962901da52150f4bf02dea20c04cf7060e5c79",
+    "html_sha256": "b760c77206328c1ab93152a644304c73138696a9724c2b90f19b2ef9519e4113",
     "css_sha256": "091fd28f23839edb2bfb5d9d611150528a32beee1f51f5bb03315a429a73ccbe",
-    "pdf_sha256": "1b543a054fa5f0fc06303626c73057b7cdb92590f4ae242050642531c0c59233"
+    "pdf_sha256": "1c5b224f5ddac5bd28cfe428c2b7b6be9a1595cd7d933d4e3df1cbbf86f9430b"
   },
   "structure": {
     "html_pages": 9,
@@ -166,50 +166,57 @@
         }
       ]
     },
-    "image_refs": 10,
+    "image_refs": [
+      "assets/portfolio-06.png",
+      "assets/oms-erd-readable-v31.svg",
+      "assets/oms-sort-readable-v18.svg",
+      "assets/oms-index-checked-v31.svg",
+      "assets/portfolio-14-restyled-v35.svg",
+      "assets/portfolio-01-transparent-phones.png",
+      "assets/srs-initial-market-activity-v6.svg",
+      "assets/activity_revised-readable-v32.svg",
+      "assets/personalization-components-v69-restyled-v35.svg",
+      "assets/srs-module-hierarchy-readable-v32-clean.svg"
+    ],
     "missing_image_refs": [],
     "html_middle_dot_count": 0,
     "pdf_middle_dot_count": 0
   },
   "diagram_proof": {
-    "page4_v31_original": {
-      "geometry_sha256": "0b412084616d6b69231d335473cae173f99741af4090ec3176025059544ba73f",
-      "elements": 48
-    },
-    "page4_v35": {
-      "geometry_sha256": "0b412084616d6b69231d335473cae173f99741af4090ec3176025059544ba73f",
-      "elements": 48
-    },
+    "page4_geometry_sha256_original": "0b412084616d6b69231d335473cae173f99741af4090ec3176025059544ba73f",
+    "page4_geometry_sha256_v35": "0b412084616d6b69231d335473cae173f99741af4090ec3176025059544ba73f",
     "page4_geometry_equal": true,
+    "page4_element_count_original": 48,
+    "page4_element_count_v35": 48,
     "page4_text_equal": true,
     "page4_href_equal": true,
-    "page8_v69_original": {
-      "geometry_sha256": "4031ea9389f17d36c57bd0c85f9ee2cd736215b3c7215566345ef6f27a8cb519",
-      "elements": 137
-    },
-    "page8_v35": {
-      "geometry_sha256": "4031ea9389f17d36c57bd0c85f9ee2cd736215b3c7215566345ef6f27a8cb519",
-      "elements": 137
-    },
+    "page8_geometry_sha256_original": "4031ea9389f17d36c57bd0c85f9ee2cd736215b3c7215566345ef6f27a8cb519",
+    "page8_geometry_sha256_v35": "4031ea9389f17d36c57bd0c85f9ee2cd736215b3c7215566345ef6f27a8cb519",
     "page8_geometry_equal": true,
+    "page8_element_count_original": 137,
+    "page8_element_count_v35": 137,
     "page8_text_equal": true,
     "page8_href_equal": true,
     "page8_render_bbox": {
       "v34": {
-        "x1": 289,
-        "y1": 278,
-        "x2": 1033,
-        "y2": 1019,
         "width": 745,
-        "height": 742
+        "height": 742,
+        "bbox": [
+          289,
+          278,
+          1033,
+          1019
+        ]
       },
       "v35": {
-        "x1": 215,
-        "y1": 271,
-        "x2": 1106,
-        "y2": 1019,
         "width": 892,
-        "height": 749
+        "height": 749,
+        "bbox": [
+          215,
+          271,
+          1106,
+          1019
+        ]
       },
       "width_growth_pct": 19.7
     }
@@ -223,14 +230,6 @@
     "6": 7.48,
     "7": 8.6,
     "8": 7.4,
-    "9": 7.75
-  },
-  "v34_v35_text_equal_unaffected_pages": {
-    "1": true,
-    "2": true,
-    "3": true,
-    "5": true,
-    "6": true,
-    "9": true
+    "9": 7.12
   }
 }
