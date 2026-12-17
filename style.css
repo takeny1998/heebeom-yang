@@ -165,7 +165,9 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-member-architecture > section p { font-size:8.95pt; line-height:1.36; margin:0; }
 #srs-member-architecture .architecture-result { margin:1mm 0 0; padding-top:.8mm; border-top:.7pt solid #c5d2d9; font-size:8.95pt; line-height:1.36; }
 #srs-member-architecture > p:first-of-type { margin-bottom:.6mm; }
-\n\n/* V35: preserve original diagram geometry, normalize visual style and hierarchy. */
+
+
+/* V35: preserve original diagram geometry, normalize visual style and hierarchy. */
 #oms-ha .ha-infra-original { margin:1.2mm 0 1.4mm; flex:0 0 auto; }
 #oms-ha .ha-infra-original img { width:100%; height:auto; max-height:151mm; object-fit:contain; }
 #oms-ha .ha-infra-original figcaption { font-size:8.35pt; margin-top:.45mm; color:#526473; }
@@ -183,3 +185,19 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-market-architecture .architecture-result-section { margin-top:.8mm; padding-top:.55mm; border-top:.7pt solid #c5d2d9; }
 #srs-market-architecture .architecture-result-section h3 { font-size:9.9pt; margin:.4mm 0 .25mm; }
 #srs-market-architecture .architecture-result-section p { font-size:8.85pt; line-height:1.32; margin:0; }
+
+
+/* V36 CP04: original AWS layout vectorization + integrated CI/CD. */
+#oms-ha > p:first-of-type { font-size:9.55pt; line-height:1.42; margin:0 0 .7mm; }
+#oms-ha .operations-actions h3, #oms-ha > section:last-of-type h3 { margin:.75mm 0 .35mm; font-size:10.15pt; }
+#oms-ha .operations-actions > p { font-size:8.75pt; line-height:1.30; margin:0 0 .3mm; }
+#oms-ha .ha-infra-v36 { margin:.65mm 0 .5mm; overflow:visible; }
+#oms-ha .ha-infra-v36 img { width:108%; max-width:none; height:auto; max-height:190mm; object-fit:contain; margin-left:-4%; }
+#oms-ha .ha-infra-v36 figcaption { font-size:8.0pt; line-height:1.25; margin-top:.15mm; color:#526473; }
+#oms-ha > section:last-of-type { margin-top:.35mm; padding-top:.35mm; border-top:.7pt solid #c5d2d9; }
+#oms-ha > section:last-of-type p { font-size:8.7pt; line-height:1.28; margin:0; }
+/* V36 regression guard: preserve page 7 content while keeping it above the footer. */
+#srs-market-architecture figure img { width:98% !important; margin-left:auto !important; margin-right:auto !important; }
+#srs-market-architecture .architecture-result-section { margin-top:.25mm; padding-top:.25mm; }
+#srs-market-architecture .architecture-result-section h3 { font-size:9.6pt; margin:.2mm 0 .15mm; }
+#srs-market-architecture .architecture-result-section p { font-size:8.55pt; line-height:1.25; }
