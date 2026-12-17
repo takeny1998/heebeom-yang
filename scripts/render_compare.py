@@ -55,11 +55,54 @@ def render(root:Path,output_dir:Path):
         browser=playwright.chromium.launch(**browser_launch_kwargs())
         page=browser.new_page(viewport={'width':1100,'height':1400},device_scale_factor=1)
         page.emulate_media(media='print'); page.set_content(embedded(root),wait_until='load'); page.evaluate('document.fonts.ready')
-        info=page.evaluate("""() => ({
-          count: document.querySelectorAll('section[data-page]').length,
-          broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('alt') || 'image'),
-          overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight}))
-        })""")
+        info=page.evaluate("""() => {
+          const css = (sel) => {
+            const e=document.querySelector(sel);
+            if(!e) return null;
+            const s=getComputedStyle(e), r=e.getBoundingClientRect();
+            return {
+              selector:sel,x:r.x,y:r.y,width:r.width,height:r.height,
+              display:s.display,position:s.position,flex:s.flex,
+              fontSize:s.fontSize,lineHeight:s.lineHeight,
+              marginTop:s.marginTop,marginRight:s.marginRight,marginBottom:s.marginBottom,marginLeft:s.marginLeft,
+              paddingTop:s.paddingTop,paddingRight:s.paddingRight,paddingBottom:s.paddingBottom,paddingLeft:s.paddingLeft,
+              widthCss:s.width,heightCss:s.height,maxWidth:s.maxWidth,maxHeight:s.maxHeight,
+              borderTopWidth:s.borderTopWidth,borderBottomWidth:s.borderBottomWidth,
+              objectFit:s.objectFit,whiteSpace:s.whiteSpace
+            };
+          };
+          return {
+            count: document.querySelectorAll('section[data-page]').length,
+            broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('alt') || 'image'),
+            overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight})),
+            probes: [
+              '#oms-ha > p:first-of-type',
+              '#oms-ha .operations-actions',
+              '#oms-ha .operations-actions h3',
+              '#oms-ha .operations-actions > p',
+              '#oms-ha .ha-infra-original',
+              '#oms-ha .ha-infra-original img',
+              '#oms-ha .ha-infra-original figcaption',
+              '#oms-ha > section:last-of-type',
+              '#oms-ha > section:last-of-type h3',
+              '#oms-ha > section:last-of-type p',
+              '#srs-ai-sql .case-section',
+              '#srs-ai-sql .case-section h3',
+              '#srs-ai-sql .case-section > p',
+              '#srs-ai-sql figure',
+              '#srs-ai-sql figure figcaption',
+              '#srs-ai-sql .sql-evidence',
+              '#srs-ai-sql .sql-evidence-card',
+              '#srs-ai-sql .sql-evidence-title',
+              '#srs-ai-sql .sql-evidence-card pre',
+              '#srs-ai-sql .sql-result-block',
+              '#srs-ai-sql .sql-result-block h3',
+              '#srs-ai-sql .sql-result-block p',
+              '#srs-ai-sql .sql-result-block > p:last-child',
+              '#srs-ai-sql .sql-result-metric'
+            ].map(css)
+          };
+        }""")
         for n in range(1,10): page.locator(f'section[data-page="{n}"]').screenshot(path=str(output_dir/f'page-{n}.png'))
         page.pdf(path=str(output_dir.parent/'final-portfolio.pdf'),format='A4',print_background=True,prefer_css_page_size=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
         browser.close(); return info
