@@ -124,7 +124,7 @@
 <h2>AI 생성 동적 조회를 고정 SQL 계약으로 바꿔 준비 비용 감소</h2>
 <p>AI가 DB 왕복을 줄이려고 여러 식별 조건을 하나의 동적 쿼리에 합쳤습니다. 하지만 <strong>왕복 횟수를 줄이는 선택이 실제 DB 실행 비용까지 낮추는지</strong> 확인해야 한다고 판단했습니다.</p>
 <section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단했을 때 MariaDB CPU 관측 최고치가 369%에서 3.16%로 내려간 것을 단서로 <strong>상품 처리 경로부터 조사하기로 판단</strong>했습니다. 메시징 입력에서 애플리케이션의 출력 포트를 따라 <code>product-data-access</code>의 <code>ArticleRepositoryImpl.findAllBoundChunk()</code>까지 추적했습니다.</p><figure class="sql-analysis-figure"><img alt="프로젝트 메시징, 애플리케이션 서비스와 도메인 코어, 데이터 접근 모듈의 구성요소 및 1와 2와 3으로 강조한 병목 조사 대상" src="assets/srs-module-hierarchy-readable-v32-clean.svg"/><figcaption>메시지 소비 경계에서 실제 QueryDSL 쿼리 생성 지점까지 모듈별 책임을 따라 조사</figcaption></figure></section>
-<section aria-labelledby="srs-sql-explain" class="sql-case"><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. DB 왕복을 줄인 대신 입력마다 SQL 구조가 달라지는 비용이 커진다고 보고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">변경 전 조회 구조 (기존 포트폴리오 SQL 예시)</p><pre>SELECT DISTINCT p.id FROM product p
+<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. DB 왕복을 줄인 대신 입력마다 SQL 구조가 달라지는 비용이 커진다고 보고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">변경 전 조회 구조 (기존 포트폴리오 SQL 예시)</p><pre>SELECT DISTINCT p.id FROM product p
 WHERE (
   (p.brand = ? AND EXISTS (
     SELECT 1 FROM product_code c
