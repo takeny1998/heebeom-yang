@@ -97,7 +97,7 @@
 <p>실제 기업 주문 관리 시스템을 약 2년간 운영하며, 제한된 예산에서 단일 가용 영역 장애 복구와 배포 복귀 경로를 설계했습니다.</p>
 <section aria-labelledby="oms-ha-heading-1" class="case-section operations-actions"><h3 id="oms-ha-heading-1">고가용성 설계</h3>
 <p>MHA가 복제 DB를 승격해도 애플리케이션의 접속 주소가 새 주 DB를 가리키지 않는 문제가 남았습니다. <strong>고정 Overlay VIP와 VPC Route Table의 Active DB ENI 전환</strong>으로 접속 경로를 유지하고, Redis Sentinel로 세션 저장소의 장애 범위를 분리했습니다.</p>
-<figure class="ha-infra-v37"><img alt="OMS 실제 인프라 원본과 배포 원본을 대조해 하나로 정리한 AWS 운영 아키텍처. 세 가용 영역과 VPC, ALB, Blue Green Auto Scaling Group, MariaDB Active Standby, MHA Manager, Overlay VIP와 Route Table, Redis Sentinel, CodePipeline CodeBuild S3 CodeDeploy 배포 경로를 한 도식에 표시" src="assets/oms-operating-architecture-v37.svg"/><figcaption>운영 인프라와 WAS 배포 경로</figcaption></figure>
+<figure class="ha-infra-original"><img alt="OMS AWS 인프라와 CI/CD 구조. 세 가용 영역, VPC, ALB, Auto Scaling, MariaDB, Redis Sentinel, MHA와 배포 경로를 표시" src="assets/portfolio-14-restyled-v35.svg"/><figcaption>기존 AWS 인프라 구조와 배포 경로</figcaption></figure>
 </section>
 <section aria-labelledby="oms-ha-heading-4"><h3 id="oms-ha-heading-4">운영 결과</h3>
 <p>고가용성 구성 이후 실제 주문 및 물류 업무를 약 2년간 운영했고, 운영 기록에서 확인한 물류 업무 중단은 <strong>0건</strong>입니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>

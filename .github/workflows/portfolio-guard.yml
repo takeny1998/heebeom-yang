@@ -1,0 +1,54 @@
+name: 포트폴리오 구조 검문
+
+on:
+  pull_request:
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'assets/**'
+      - 'portfolio-guard.json'
+      - 'scripts/**'
+      - '.github/workflows/portfolio-guard.yml'
+  push:
+    branches:
+      - main
+      - 'guard/**'
+    paths:
+      - 'index.html'
+      - 'style.css'
+      - 'assets/**'
+      - 'portfolio-guard.json'
+      - 'scripts/**'
+      - '.github/workflows/portfolio-guard.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 체크아웃
+        uses: actions/checkout@v4
+      - name: Python 설정
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 구조 검문
+        run: python scripts/validate_portfolio.py --root .
+      - name: 검문기 자체 회귀 테스트
+        run: python scripts/validate_portfolio.py --root . --self-test
+      - name: Chromium 검문 환경 설치
+        run: |
+          python -m pip install --disable-pip-version-check playwright==1.49.1
+          python -m playwright install --with-deps chromium
+      - name: A4 렌더 검문
+        run: python scripts/render_guard.py --root . --artifact-dir artifacts
+      - name: 4쪽 렌더 산출물 보존
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-page-4-render
+          path: artifacts/page-4.png
+          if-no-files-found: warn
