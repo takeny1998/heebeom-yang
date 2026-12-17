@@ -9,3 +9,12 @@
 - merge commit은 contract footer 대상에서 제외하고 실제 변경 커밋의 footer를 검문한다.
 
 현재 기존 페이지 전용 CSS selector는 baseline 부채로 동결한다. 신규 추가는 실패하며, 별도 정리 리비전에서 단계적으로 0으로 줄인다.
+
+## V38 최종 Gate
+
+- 페이지 ID 기반 CSS selector baseline: 0
+- 6·7쪽 Activity Diagram: UML 타입 수와 모든 선언 edge의 source/target 검증
+- 8쪽 Component Diagram: Component 6개, InformationFlow 13개, 각 flow source/target 및 의미 검증
+- 9쪽 모듈 도식: data-edge/data-kind/data-node 계약 검증
+- FINAL-V38-001: visualPolicy=none으로 기존 main 대비 렌더 픽셀 변화가 있으면 실패
+- 렌더 job이 최종 A4 PDF(final-portfolio.pdf)를 함께 생성
