@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>백엔드 개발 포트폴리오 — OMS 와  SRS</title><link href="style.css" rel="stylesheet"/></head><body><main><article aria-labelledby="project-8" class="portfolio-project" data-project="oms" id="oms-project"><section class="project-overview" data-page="1" id="oms-overview"><h1 id="project-8">주문 관리 시스템</h1>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>OMS와 SRS 백엔드 개발 포트폴리오</title><link href="style.css" rel="stylesheet"/></head><body><main><article aria-labelledby="project-8" class="portfolio-project" data-project="oms" id="oms-project"><section class="project-overview" data-page="1" id="oms-overview"><h1 id="project-8">주문 관리 시스템</h1>
 <section aria-labelledby="oms-overview-heading-1"><h2 id="oms-overview-heading-1">실제 기업의 주문 및 물류 업무 통합</h2>
 <p>온라인과 매장 주문을 통합하는 침대 및 매트리스 기업의 풀필먼트 시스템을 기존 코드와 DB 없이 단독 구축했습니다. <strong>상품 연동의 운영자 자율성과 예산에 맞는 장애 대응</strong>을 우선해 설계하고, 실제 기업 업무에서 약 2년간 운영했습니다.</p><ul><li><strong>최초 개발</strong> 2025.03~06</li><li><strong>참여 구성</strong> 개발자 1명(본인), 고객사 업무 담당자와 협의</li><li><strong>담당 범위</strong> 단독 설계, 백엔드, 인프라, 배포, 유지보수 및 후속 고도화</li><li><strong>운영 규모</strong> 업무 사용자 약 10~20명</li><li><strong>데모 저장소</strong> <a href="https://github.com/manibogo-oms/manibogo-oms-v2" rel="noopener noreferrer">github.com/manibogo-oms/manibogo-oms-v2</a></li></ul></section>
 <section aria-labelledby="oms-overview-heading-2"><h2 id="oms-overview-heading-2">업무에서 출발한 설계 기준</h2>
 <ul><li>신제품이 출시될 때마다 개발자가 상품과 옵션 매핑을 수정하던 방식을 바꿔야 했습니다.</li>
 <li>과거 주문의 판매 옵션은 보존하되, 현재 발주에 쓰는 분류는 운영자가 바꿀 수 있어야 했습니다.</li>
-<li>새벽에도 배송 조회가 필요한 환경이어서, 사용자가 적어도 제한된 예산 안에서 장애 복구 경로를 마련했습니다.</li></ul></section><figure class="oms-hero-ui"><img alt="OMS 주문와 옵션 연동와 배송 조회의 실제 화면 목업. 원본 이미지를 흐림와 반투명 효과 없이 표시" src="assets/portfolio-06.png"/></figure><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h2 id="title-oms-model">개발자 사전 매핑을 운영자 직접 관리로 전환</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">업무 문제와 설계 판단</h3><p>판매 옵션이 달라질 때마다 개발자가 매핑을 수정했고, 외부 값을 발주 코드로 덮어쓰면 주문 당시의 의미를 잃었습니다. <strong>원본을 수정하는 대신 외부 입력과 업무 분류를 별도 생명주기로 관리</strong>하기로 판단했습니다.</p></section>
+<li>새벽에도 배송 조회가 필요한 환경이어서, 사용자가 적어도 제한된 예산 안에서 장애 복구 경로를 마련했습니다.</li></ul></section><figure class="oms-hero-ui"><img alt="OMS의 주문 처리, 옵션 연동, 배송 조회 화면 목업" src="assets/portfolio-06.png"/></figure><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h2 id="title-oms-model">개발자 사전 매핑을 운영자 직접 관리로 전환</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">업무 문제와 설계 판단</h3><p>판매 옵션이 달라질 때마다 개발자가 매핑을 수정했고, 외부 값을 발주 코드로 덮어쓰면 주문 당시의 의미를 잃었습니다. <strong>원본을 수정하는 대신 외부 입력과 업무 분류를 별도 생명주기로 관리</strong>하기로 판단했습니다.</p></section>
 <section aria-labelledby="oms-model-actions-title" class="case-actions"><h3 id="oms-model-actions-title">핵심 실행</h3>
 <h4 id="oms-model-heading-1">1. 외부 원본 옵션 보존과 자동 등록</h4>
 <ul><li>외부 옵션명을 주문 당시의 값으로 저장하고 새 옵션은 상품별로 자동 등록했습니다. 변경 때마다 개발자가 사전 코드를 추가하던 경로를 없앴습니다.</li></ul><figure>
@@ -89,7 +89,7 @@
 </figure></section>
 <section aria-labelledby="oms-index-heading-2" class="case-section index-tobe"><h3 id="oms-index-heading-2">핵심 판단: 업무 조회 패턴에 맞는 인덱스 선택</h3>
 <p>정렬 버퍼를 키우면 세션별 메모리 부담이 증가하고 데이터가 늘수록 정렬 비용도 반복됩니다. 화면이 실제로 요구하는 것은 <strong>최신 주문 일부</strong>였으므로, 주문일시 선두 복합 인덱스로 정렬 경로를 바꾸는 쪽을 선택했습니다.</p><figure>
-<img alt="주문일시 선두 복합 인덱스를 통한 순서 있는 Top-N 후보 접근의 원리 설명. 테이블 접근은 실제 SQL의 필터와 커버링 조건와 실행 계획에 따라 달라질 수 있음" src="assets/oms-index-checked-v31.svg"/>
+<img alt="주문일시 선두 복합 인덱스의 Top-N 조회 접근 원리" src="assets/oms-index-checked-v31.svg"/>
 <figcaption>최신 주문 순서에 맞춘 복합 인덱스 접근. 블록 배치는 원리 설명용 도식입니다.</figcaption>
 </figure></section>
 <section aria-labelledby="oms-index-heading-5"><h3 id="oms-index-heading-5">개선 결과</h3>
@@ -109,7 +109,6 @@
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>05 / 09</span></footer></section><section data-page="6" id="srs-problems"><h2 id="title-srs-initial">시장 가격 비교의 초기 문제와 회원별 처리 제약</h2>
 <section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">1. 초기 연쇄 조회로 발생한 시장 가격 비교의 한계</h3><p>외부 플랫폼마다 호출 제한과 상품번호, 사이즈 규칙, 갱신 시점이 다릅니다. 초기에는 판매시장 거래량 상위 상품에서 구매시장 조회를 이어갔으나, <strong>하나의 응답 지연이 다음 시장의 탐색을 지연</strong>시켰습니다.</p><figure><img alt="외부 판매시장 원본을 수집한 후 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 외부 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption>초기 구조: 판매시장 후보 선정 이후 구매시장 API를 연쇄 호출</figcaption></figure><p>시장별 수집을 분리하더라도 <strong>서로 다른 시점의 데이터가 같은 상품과 사이즈를 가리키는지</strong>, 늦게 끝난 작업이 최신 상태를 덮지 않는지를 해결해야 했습니다.</p></section>
 <section aria-labelledby="problem-member"><h3 id="problem-member">2. 회원별 혜택과 처리 실패의 독립성 확보</h3><p>같은 시장 가격이라도 쿠폰과 결제수단, 회원등급에 따라 최종 수익은 달라집니다. 이 계산을 공통 확정 트랜잭션에 묶으면 특정 회원의 실패로 다른 회원까지 롤백될 수 있다고 판단했습니다.</p><p>그래서 공통 수익 기회 확정 이후에 <strong>회원별 계산과 알림을 독립 처리</strong>하는 경계를 선택했습니다.</p></section>
-
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>06 / 09</span></footer></section><section data-page="7" id="srs-market-architecture">
 <h2>시장별 독립 처리와 수익 결과의 정합성 확보</h2>
 <p>외부 시장을 연쇄 조회하지 않고 독립적으로 수집했습니다. 다만 독립 처리만으로는 늦은 회차가 최신 가격을 덮을 수 있어, <strong>상품과 사이즈의 식별 결과에 처리 회차의 최신성 조건을 함께 적용</strong>했습니다.</p>
@@ -125,7 +124,7 @@
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>08 / 09</span></footer></section><section data-page="9" id="srs-ai-sql">
 <h2>AI 생성 SQL의 병목을 찾아 조회 전략을 바꾸다</h2>
 <p>AI가 DB 왕복을 줄이려고 여러 식별 조건을 하나의 동적 쿼리에 합쳤습니다. 하지만 <strong>왕복 횟수를 줄이는 선택이 실제 DB 실행 비용까지 낮추는지</strong> 확인해야 한다고 판단했습니다.</p>
-<section aria-labelledby="srs-sql-discovery" class="case-section"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단하자 MariaDB CPU 관측 최고치가 369%에서 3.16%로 달라졌습니다. 상품 처리 경로를 우선 조사하고, 메시징 입력에서 애플리케이션의 출력 포트를 따라 <code>product-data-access</code>의 <code>ArticleRepositoryImpl.findAllBoundChunk()</code>에 도달했습니다.</p><figure><img alt="프로젝트 메시징, 애플리케이션 서비스와 도메인 코어, 데이터 접근 모듈의 구성요소 및 1와 2와 3으로 강조한 병목 조사 대상" src="assets/srs-module-hierarchy-readable-v32.svg"/><figcaption>메시지 소비 경계에서 실제 QueryDSL 쿼리 생성 지점까지 모듈별 책임을 따라 조사</figcaption></figure></section>
+<section aria-labelledby="srs-sql-discovery" class="case-section"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단하자 MariaDB CPU 관측 최고치가 369%에서 3.16%로 달라졌습니다. 상품 처리 경로를 우선 조사하고, 메시징 입력에서 애플리케이션의 출력 포트를 따라 <code>product-data-access</code>의 <code>ArticleRepositoryImpl.findAllBoundChunk()</code>에 도달했습니다.</p><figure><img alt="메시징, 애플리케이션 및 데이터 접근 모듈에서 세 단계로 좁혀간 SQL 생성 지점" src="assets/srs-module-hierarchy-readable-v32.svg"/><figcaption>메시지 소비 경계에서 실제 QueryDSL 쿼리 생성 지점까지 모듈별 책임을 따라 조사</figcaption></figure></section>
 <section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">왕복 감소보다 SQL 구조의 고정이 중요하다고 판단</h3><p>입력 32개에서 <code>OR(EXISTS)</code> 조건이 늘어나고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. 조건 수에 따라 SQL 모양이 달라지는 만큼 문장 준비 비용을 의심했고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 대안으로 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">변경 전 조회 구조 (기존 포트폴리오 SQL 예시)</p><pre>SELECT DISTINCT p.id FROM product p
 WHERE (
   (p.brand = ? AND EXISTS (

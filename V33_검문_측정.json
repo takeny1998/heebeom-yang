@@ -1,8 +1,8 @@
 {
   "version": "V33",
   "old_html_sha256": "93f951ad64c82db806e7b3da6bba4439c06187e957906bb035a6813be95655c8",
-  "new_html_sha256": "4f28e8482f8455dc8e0dedda0d9fdce5e636e2efb7ded093952927ab48727ae7",
-  "new_css_sha256": "a89b84c8af6d2039654cdf2e5b58752bee85ed94bbc5a89a2ede86e30a959de5",
+  "new_html_sha256": "4899a0766fc2bd2e05cf7e704228cb258e9d0da625ba0dafdb8f9528747b8d10",
+  "new_css_sha256": "ebe6abbb8095c1e83f496067347d698f08ce1a66fd3d32e19512a7df0d48726e",
   "html_pages": 9,
   "pdf_pages": 9,
   "headings": {
