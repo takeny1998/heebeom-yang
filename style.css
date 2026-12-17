@@ -199,3 +199,16 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-market-architecture .architecture-result-section { margin-top:.25mm; padding-top:.25mm; }
 #srs-market-architecture .architecture-result-section h3 { font-size:9.6pt; margin:.2mm 0 .15mm; }
 #srs-market-architecture .architecture-result-section p { font-size:8.55pt; line-height:1.25; }
+
+/* V37: 4쪽 운영 인프라를 주 도식으로, CI/CD는 내부 배포 경로로 통합 */
+#oms-ha > p:first-of-type { font-size:9.55pt; line-height:1.42; margin:0 0 .7mm; }
+#oms-ha .operations-actions h3, #oms-ha > section:last-of-type h3 { margin:.8mm 0 .4mm; font-size:10.2pt; }
+#oms-ha .operations-actions > p { font-size:8.85pt; line-height:1.31; margin:0 0 .45mm; }
+#oms-ha .ha-infra-v37 { margin:.6mm 0 .45mm; overflow:visible; }
+#oms-ha .ha-infra-v37 img { width:108%; max-width:none; height:auto; max-height:184mm; object-fit:contain; margin-left:-4%; }
+#oms-ha .ha-infra-v37 figcaption { font-size:8pt; line-height:1.24; margin-top:.15mm; color:#526473; }
+#oms-ha > section:last-of-type { margin-top:.35mm; padding-top:.35mm; border-top:.7pt solid #c5d2d9; }
+#oms-ha > section:last-of-type p { font-size:8.7pt; line-height:1.28; margin:0; }
+
+/* V37 final page4 scale: no clipping, 7pt+ internal text */
+#oms-ha .ha-infra-v37 img { width:112%; max-width:none; height:auto; max-height:none; margin-left:-6%; }

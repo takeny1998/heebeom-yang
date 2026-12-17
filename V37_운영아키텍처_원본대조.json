@@ -1,0 +1,89 @@
+{
+  "version": "V37",
+  "oms_source": {
+    "repository": "manibogo-oms/manibogo-oms-v2",
+    "commit": "a3442fcea72e57eab72190fef756867712d5a91f",
+    "infrastructure_drawio": {
+      "path": "src/doc/infrastructure.drawio",
+      "blob_sha": "6bbe7a362492b033c5362dab1fc5af85189618c4"
+    },
+    "deployment_drawio": {
+      "path": "src/doc/deployment.drawio",
+      "blob_sha": "eb8ac5f42188aed5398a463740c9a314023285af"
+    },
+    "appspec": {
+      "path": "src/deploy/aws/appspec.yml",
+      "blob_sha": "35508c31c7353d5ad0c2265a58cb72048b9e8839"
+    }
+  },
+  "source_to_portfolio_nodes": {
+    "infrastructure": {
+      "AWS Cloud": "z5fol-S89HROuWe12rr5-2",
+      "Region": "z5fol-S89HROuWe12rr5-158",
+      "VPC": "z5fol-S89HROuWe12rr5-4",
+      "AZ a": "z5fol-S89HROuWe12rr5-7",
+      "AZ b": "z5fol-S89HROuWe12rr5-156",
+      "AZ c": "z5fol-S89HROuWe12rr5-157",
+      "ALB": "z5fol-S89HROuWe12rr5-26",
+      "Auto Scaling": "eJWBKy9jjVOvnICUsVxh-1",
+      "WAS A": "z5fol-S89HROuWe12rr5-17",
+      "WAS B": "z5fol-S89HROuWe12rr5-24",
+      "DB active": "z5fol-S89HROuWe12rr5-200",
+      "DB standby": "z5fol-S89HROuWe12rr5-209",
+      "Overlay VIP": "z5fol-S89HROuWe12rr5-124",
+      "Redis master": "z5fol-S89HROuWe12rr5-201",
+      "Redis standby": "z5fol-S89HROuWe12rr5-210",
+      "Sentinel A": "z5fol-S89HROuWe12rr5-206",
+      "Sentinel B": "z5fol-S89HROuWe12rr5-212",
+      "Sentinel C": "5cQ_sS1_4XZsHDQcKbRH-8",
+      "MHA Manager": "5cQ_sS1_4XZsHDQcKbRH-7",
+      "Prometheus": "5cQ_sS1_4XZsHDQcKbRH-15",
+      "Grafana": "5cQ_sS1_4XZsHDQcKbRH-23",
+      "IGW": "z5fol-S89HROuWe12rr5-98",
+      "NAT": "5cQ_sS1_4XZsHDQcKbRH-20"
+    },
+    "deployment": {
+      "Developer": "JWYKsViawVH97r5eibI3-1",
+      "GitHub": "JWYKsViawVH97r5eibI3-2",
+      "CodePipeline": "JWYKsViawVH97r5eibI3-4",
+      "CodeBuild": "JWYKsViawVH97r5eibI3-5",
+      "S3": "JWYKsViawVH97r5eibI3-7",
+      "CodeDeploy": "JWYKsViawVH97r5eibI3-6",
+      "ALB": "JWYKsViawVH97r5eibI3-23",
+      "Blue ASG": "JWYKsViawVH97r5eibI3-48",
+      "Green ASG": "JWYKsViawVH97r5eibI3-66"
+    }
+  },
+  "verified_relationships": [
+    "Developer -> GitHub Repository",
+    "CodePipeline -> CodeBuild -> S3 -> CodeDeploy",
+    "CodeDeploy -> Blue/Green Auto Scaling Group and WAS nodes",
+    "ALB routes between Blue/Green groups during deployment",
+    "WAS nodes -> server-alb relationship exists in infrastructure source",
+    "MariaDB active -> standby replication represented",
+    "MHA Manager -> MariaDB active/standby management edges exist",
+    "Redis master -> standby relationship represented",
+    "Sentinel A/B/C -> Sentinel quorum represented"
+  ],
+  "portfolio_simplifications": [
+    "Exact EC2 private IPs and most CIDR labels are omitted except subnet ranges needed to show tier separation.",
+    "Route-table rows are compacted to the operational contract: default route and Overlay VIP /32 -> Active DB ENI.",
+    "Blue/Green deployment is shown inside the application tier instead of a separate architecture panel.",
+    "CodeDeploy AppSpec hooks are not drawn as separate nodes; the artifact uses AppSpec to substantiate deployment to the EC2 service."
+  ],
+  "source_conflicts": {
+    "blue_retention_period": {
+      "deployment_drawio": "1일간 유지",
+      "repository_readme": "48시간 대기 후 삭제",
+      "portfolio_decision": "기간 수치를 도식에서 제거하고 기존 Blue 유지로만 표현"
+    }
+  },
+  "final_visual_contract": {
+    "primary": "운영 인프라",
+    "secondary": "GitHub -> CodePipeline -> CodeBuild -> S3 -> CodeDeploy -> Green WAS 배포",
+    "ha_path": "MHA 승격 -> Overlay VIP /32 Route Table target -> Active DB ENI",
+    "session_ha": "Redis master/standby + Sentinel A/B/C quorum",
+    "monitoring": "Prometheus + Grafana",
+    "diagram_has_separate_cicd_panel": false
+  }
+}

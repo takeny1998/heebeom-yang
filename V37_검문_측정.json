@@ -1,0 +1,142 @@
+{
+  "version": "V37",
+  "headings": {
+    "h1": 2,
+    "h2": 10,
+    "h3": 19,
+    "h4": 2
+  },
+  "image_refs": [
+    "assets/portfolio-06.png",
+    "assets/oms-erd-readable-v31.svg",
+    "assets/oms-sort-readable-v18.svg",
+    "assets/oms-index-checked-v31.svg",
+    "assets/oms-operating-architecture-v37.svg",
+    "assets/portfolio-01-transparent-phones.png",
+    "assets/srs-initial-market-activity-v6.svg",
+    "assets/activity_revised-readable-v32.svg",
+    "assets/personalization-components-v69-restyled-v35.svg",
+    "assets/srs-module-hierarchy-readable-v32-clean.svg"
+  ],
+  "missing_image_refs": [],
+  "pdf_pages": 9,
+  "page_metrics": {
+    "1": {
+      "min_font_pt": 9,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 460.76
+    },
+    "2": {
+      "min_font_pt": 8.1,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 36.6
+    },
+    "3": {
+      "min_font_pt": 7.21,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 126.77
+    },
+    "4": {
+      "min_font_pt": 7.08,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 160.63
+    },
+    "5": {
+      "min_font_pt": 9,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 153.59
+    },
+    "6": {
+      "min_font_pt": 7.48,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 128.93
+    },
+    "7": {
+      "min_font_pt": 8.55,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 23.12
+    },
+    "8": {
+      "min_font_pt": 7.4,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 67.21
+    },
+    "9": {
+      "min_font_pt": 7.12,
+      "chars_below_7pt": 0,
+      "footer_gap_pt": 61.33
+    }
+  },
+  "pixel_regression_vs_v36_weasy": {
+    "1": {
+      "equal": true,
+      "v36": "97f3cffc70533856f395e0b6c3a1271e995de7bec1b3b52d4b1071d40694cff2",
+      "v37": "97f3cffc70533856f395e0b6c3a1271e995de7bec1b3b52d4b1071d40694cff2"
+    },
+    "2": {
+      "equal": true,
+      "v36": "7f7d000d0f94e575b329af9975730102b571d634059c485c93f6a53a8c58ca29",
+      "v37": "7f7d000d0f94e575b329af9975730102b571d634059c485c93f6a53a8c58ca29"
+    },
+    "3": {
+      "equal": true,
+      "v36": "f7df5f1021d8cb1b58bd3ac120101132ed0701b995a3eb080f407e84770b76bf",
+      "v37": "f7df5f1021d8cb1b58bd3ac120101132ed0701b995a3eb080f407e84770b76bf"
+    },
+    "4": {
+      "equal": false,
+      "v36": "af5acb17b1734929a6308724411327114d4abc35065d75d6e437bad6530da9a6",
+      "v37": "fa81f5e4d6e5abe0398bdb78feb538f23bae5aa6d4f2dbf5b8e2c6cab6756370"
+    },
+    "5": {
+      "equal": true,
+      "v36": "82d23679c4fa6d51df5613c6c756c8d312d52ded81447f7fcf83cb7eaad6dbb8",
+      "v37": "82d23679c4fa6d51df5613c6c756c8d312d52ded81447f7fcf83cb7eaad6dbb8"
+    },
+    "6": {
+      "equal": true,
+      "v36": "94f34c29c614d86fd54e85950d767d58dbfdb69067616f225d2331be9c64571e",
+      "v37": "94f34c29c614d86fd54e85950d767d58dbfdb69067616f225d2331be9c64571e"
+    },
+    "7": {
+      "equal": true,
+      "v36": "7ac80e36142bbb6091e552cfc0f57997ca28620b7c2d31e9cceed3128adc8706",
+      "v37": "7ac80e36142bbb6091e552cfc0f57997ca28620b7c2d31e9cceed3128adc8706"
+    },
+    "8": {
+      "equal": true,
+      "v36": "dcd40a3f55fd286288b0a3489b49a641a2bf75a6fd2c10ebe4b8a33e4d475952",
+      "v37": "dcd40a3f55fd286288b0a3489b49a641a2bf75a6fd2c10ebe4b8a33e4d475952"
+    },
+    "9": {
+      "equal": true,
+      "v36": "6307eed98b8b5d22e58a52b66affc799363946ba5a9865b41f27e7e232ac16d5",
+      "v37": "6307eed98b8b5d22e58a52b66affc799363946ba5a9865b41f27e7e232ac16d5"
+    }
+  },
+  "svg": {
+    "elements": 136,
+    "image_tags": 0,
+    "foreignObject": 0,
+    "text": 63,
+    "rect": 45,
+    "path": 16,
+    "line": 8
+  },
+  "checks": {
+    "html_middle_dot": 0,
+    "pdf_middle_dot": 0,
+    "page4_separate_cicd_panel_absent": true,
+    "page4_title_operating_architecture": true,
+    "page4_overlay_vip": true,
+    "page4_route_table": true,
+    "page4_blue_green": true,
+    "page4_cicd_services": true
+  },
+  "sha256": {
+    "index.html": "db8ecc2003df276ed9e7f91ad7554d6cabbec2deaa78018cb415d8f3c7e072e2",
+    "style.css": "6b6a3e687b469314ecdb508abd8c3a895767f4c6403a0c2160c823408b479559",
+    "oms-operating-architecture-v37.svg": "4ba1bb17e30ab72b4c3562159196a4d722cd65bfa9e9c43a0fcd9bed1e79678e",
+    "portfolio-oms-srs-v37.pdf": "486cf39513d9773b3eacbaa477ed9fb2272d890cbe557ae78ab74dc5b4efcc6e"
+  }
+}
