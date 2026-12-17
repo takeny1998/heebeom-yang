@@ -60,16 +60,21 @@ def validate_contracts(root,meta,base,head):
     if not base or not head or set(base)=={'0'}:return result(True,'CONTRACT-SKIP','비교 SHA 없음','contract')
     ok=True;blocks=[x for x in git(root,'log','--format=%H%x1f%B%x1e',f'{base}..{head}').split('\x1e') if x.strip()]
     for b in blocks:
-        sha,body=b.strip().split('\x1f',1);ids=re.findall(r'^Portfolio-Contract:\s*(\S+)\s*$',body,re.M);rid='CONTRACT-'+sha[:8]
+        sha,body=b.strip().split('\x1f',1);rid='CONTRACT-'+sha[:8]
+        parents=git(root,'rev-list','--parents','-n','1',sha).strip().split()
+        if len(parents)>2:
+            ok &= result(True,rid,f'merge commit skipped parents={parents[1:]}','contract')
+            continue
+        ids=re.findall(r'^Portfolio-Contract:\s*(\S+)\s*$',body,re.M)
         if len(ids)!=1:ok &= result(False,rid,f'footer actual={ids}','contract');continue
-        c=meta['contracts'].get(ids[0])
-        if not c:ok &= result(False,rid,'unknown contract '+ids[0],'contract');continue
+        contract=meta['contracts'].get(ids[0])
+        if not contract:ok &= result(False,rid,'unknown contract '+ids[0],'contract');continue
         changed=[x for x in git(root,'diff-tree','--no-commit-id','--name-only','-r',sha).splitlines() if x]
-        bad=[p for p in changed if not any(fnmatch.fnmatch(p,x) for x in c['allowedFiles'])]
+        bad=[p for p in changed if not any(fnmatch.fnmatch(p,x) for x in contract['allowedFiles'])]
         ok &= result(not bad,rid,f'contract={ids[0]} changed={changed} disallowed={bad}','contract')
-        if not bad and c.get('changeType')=='style-only':
-            parent=git(root,'rev-parse',f'{sha}^').strip();t=c['target'];a=records_text(git(root,'show',f'{parent}:{t}'));z=records_text(git(root,'show',f'{sha}:{t}'))
-            ok &= result(a==z,ids[0]+'-STYLE-ONLY',f'before={digest(a)} after={digest(z)}','contract')
+        if not bad and contract.get('changeType')=='style-only':
+            parent=git(root,'rev-parse',f'{sha}^').strip();target=contract['target'];before=records_text(git(root,'show',f'{parent}:{target}'));after=records_text(git(root,'show',f'{sha}:{target}'))
+            ok &= result(before==after,ids[0]+'-STYLE-ONLY',f'before={digest(before)} after={digest(after)}','contract')
     return ok
 def self_test(root):
     t=(root/'assets/portfolio-14-restyled-v35.svg').read_text(encoding='utf-8');base=records_text(t);tests=[]

@@ -34,7 +34,11 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           python -m pip install --disable-pip-version-check playwright==1.49.1 pillow==11.0.0 beautifulsoup4==4.12.3
-          python -m playwright install --with-deps chromium
+          if command -v google-chrome >/dev/null 2>&1 || command -v google-chrome-stable >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1; then
+            echo "system browser detected"
+          else
+            python -m playwright install chromium
+          fi
       - name: 변경 전후 4쪽 렌더 비교
         if: github.event_name == 'pull_request'
         run: PYTHONPATH=scripts python scripts/render_compare.py --root . --base-sha "${{ steps.sha.outputs.base }}" --artifact-dir artifacts/compare

@@ -133,7 +133,8 @@
         "portfolio-guard.json",
         "scripts/validate_portfolio.py",
         "scripts/render_guard.py"
-      ]
+      ],
+      "requiresVisualDiff": false
     },
     "P04-STYLE-001": {
       "changeType": "style-only",
@@ -145,7 +146,8 @@
         "H2/H3와 본문 문구는 변경하지 않는다.",
         "노드, 아이콘, 연결선, 좌표, viewBox는 변경하지 않는다.",
         "fill, stroke 등 스타일 속성만 변경한다."
-      ]
+      ],
+      "requiresVisualDiff": true
     }
   }
 }
