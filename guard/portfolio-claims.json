@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "global": {
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
@@ -190,6 +190,83 @@
           "[성공]",
           "[실패]"
         ]
+      },
+      "diagramContract": {
+        "asset": "assets/srs-initial-market-activity-v6.svg",
+        "exactUmlTypeCounts": {
+          "ActivityPartition": 3,
+          "InitialNode": 1,
+          "Action": 8,
+          "DecisionNode": 2,
+          "FlowFinalNode": 2
+        },
+        "requiredEdges": [
+          {
+            "id": "flow-start-collect",
+            "source": "start",
+            "target": "collect"
+          },
+          {
+            "id": "flow-collect-candidate",
+            "source": "collect",
+            "target": "choose-candidates"
+          },
+          {
+            "id": "flow-candidate-request",
+            "source": "choose-candidates",
+            "target": "publish-request"
+          },
+          {
+            "id": "flow-request-queue",
+            "source": "publish-request",
+            "target": "priority-queue"
+          },
+          {
+            "id": "flow-queue-check",
+            "source": "priority-queue",
+            "target": "can-execute"
+          },
+          {
+            "id": "flow-wait-loop",
+            "source": "can-execute",
+            "target": "priority-queue"
+          },
+          {
+            "id": "flow-allowed-api",
+            "source": "can-execute",
+            "target": "buy-api-query"
+          },
+          {
+            "id": "flow-api-result",
+            "source": "buy-api-query",
+            "target": "query-outcome"
+          },
+          {
+            "id": "flow-success-receive",
+            "source": "query-outcome",
+            "target": "receive-query-result"
+          },
+          {
+            "id": "flow-failure-publish",
+            "source": "query-outcome",
+            "target": "publish-failure"
+          },
+          {
+            "id": "flow-receive-assess",
+            "source": "receive-query-result",
+            "target": "assess-profit"
+          },
+          {
+            "id": "flow-success-end",
+            "source": "assess-profit",
+            "target": "success-final"
+          },
+          {
+            "id": "flow-failure-end",
+            "source": "publish-failure",
+            "target": "failure-final"
+          }
+        ]
       }
     },
     "7": {
@@ -231,6 +308,135 @@
           "[아니오]",
           "[승인]"
         ]
+      },
+      "diagramContract": {
+        "asset": "assets/activity_revised-readable-v32.svg",
+        "exactUmlTypeCounts": {
+          "ActivityPartition": 5,
+          "InitialNode": 1,
+          "Action": 11,
+          "InputPin": 1,
+          "ObjectNode": 1,
+          "DecisionNode": 4,
+          "FlowFinalNode": 4,
+          "ActivityFinalNode": 1,
+          "Comment": 1,
+          "ObjectFlow": 1,
+          "ControlFlow": 20,
+          "CommentLink": 1
+        },
+        "requiredEdges": [
+          {
+            "id": "e-data",
+            "source": "fetch-input",
+            "target": "market-data"
+          },
+          {
+            "id": "e-start",
+            "source": "start",
+            "target": "fetch"
+          },
+          {
+            "id": "e-fetch-identify",
+            "source": "fetch",
+            "target": "identify"
+          },
+          {
+            "id": "e-identify-fresh",
+            "source": "identify",
+            "target": "fresh"
+          },
+          {
+            "id": "e-fresh-end",
+            "source": "fresh",
+            "target": "stale-end"
+          },
+          {
+            "id": "e-fresh-save",
+            "source": "fresh",
+            "target": "save"
+          },
+          {
+            "id": "e-save-request",
+            "source": "save",
+            "target": "request"
+          },
+          {
+            "id": "e-request-apply",
+            "source": "request",
+            "target": "apply"
+          },
+          {
+            "id": "e-apply-decision",
+            "source": "apply",
+            "target": "applied"
+          },
+          {
+            "id": "e-applied-fail",
+            "source": "applied",
+            "target": "fail"
+          },
+          {
+            "id": "e-fail-end",
+            "source": "fail",
+            "target": "fail-end"
+          },
+          {
+            "id": "e-applied-approval",
+            "source": "applied",
+            "target": "approval"
+          },
+          {
+            "id": "e-approval-cancel",
+            "source": "approval",
+            "target": "cancel"
+          },
+          {
+            "id": "e-cancel-comp",
+            "source": "cancel",
+            "target": "comp"
+          },
+          {
+            "id": "e-comp-keep",
+            "source": "comp",
+            "target": "keep-end"
+          },
+          {
+            "id": "e-comp-restore",
+            "source": "comp",
+            "target": "restore"
+          },
+          {
+            "id": "e-restore-end",
+            "source": "restore",
+            "target": "restore-end"
+          },
+          {
+            "id": "e-approval-approved",
+            "source": "approval",
+            "target": "approved"
+          },
+          {
+            "id": "e-approved-compare",
+            "source": "approved",
+            "target": "compare"
+          },
+          {
+            "id": "e-compare-commit",
+            "source": "compare",
+            "target": "commit"
+          },
+          {
+            "id": "e-commit-end",
+            "source": "commit",
+            "target": "commit-end"
+          },
+          {
+            "id": "pivot-link",
+            "source": "pivot-note",
+            "target": "commit"
+          }
+        ]
       }
     },
     "8": {
@@ -271,6 +477,96 @@
           "Receiver[0..*]",
           "«flow»"
         ]
+      },
+      "diagramContract": {
+        "asset": "assets/personalization-components-v69-restyled-v35.svg",
+        "exactUmlTypeCounts": {
+          "Component": 6,
+          "InformationFlow": 13,
+          "InformationFlowArrowhead": 13
+        },
+        "requiredEdges": [
+          {
+            "id": "flow-01",
+            "source": "component-Opportunity",
+            "target": "part-pub"
+          },
+          {
+            "id": "flow-02",
+            "source": "part-ex",
+            "target": "qs-instance-1"
+          },
+          {
+            "id": "flow-03",
+            "source": "qs-instance-1",
+            "target": "recv-instance-1"
+          },
+          {
+            "id": "flow-04",
+            "source": "qs-instance-2",
+            "target": "recv-instance-2"
+          },
+          {
+            "id": "flow-05",
+            "source": "qs-instance-3",
+            "target": "recv-instance-3"
+          },
+          {
+            "id": "flow-06",
+            "source": "part-recv",
+            "target": "part-cond"
+          },
+          {
+            "id": "flow-07",
+            "source": "part-cond",
+            "target": "part-req"
+          },
+          {
+            "id": "flow-08",
+            "source": "part-req",
+            "target": "part-calc"
+          },
+          {
+            "id": "flow-09",
+            "source": "part-policy",
+            "target": "part-calc"
+          },
+          {
+            "id": "flow-10",
+            "source": "part-calc",
+            "target": "part-judge"
+          },
+          {
+            "id": "flow-11",
+            "source": "part-judge",
+            "target": "part-out"
+          },
+          {
+            "id": "flow-12",
+            "source": "part-out",
+            "target": "part-send"
+          },
+          {
+            "id": "flow-13",
+            "source": "part-send",
+            "target": "part-api"
+          }
+        ],
+        "requiredMeanings": [
+          "수익성 기회 발행",
+          "Fanout Exchange에서 상위 구독 큐로 분배",
+          "회원1 구독 큐에서 수신",
+          "회원2 구독 큐에서 수신",
+          "회원n 구독 큐에서 수신",
+          "수신 후 회원 조건 구성",
+          "조건 구성 후 계산 요청",
+          "Member에서 Product 계산 요청",
+          "정책에서 계산으로",
+          "Product 계산 결과 Member 판정",
+          "Member 알림 판정에서 Outbox 기록",
+          "Member Outbox에서 Sender",
+          "Member Sender에서 Discord API"
+        ]
       }
     },
     "9": {
@@ -305,6 +601,43 @@
           "ArticleRepositoryImpl",
           "findAllBoundChunk(keys)"
         ]
+      },
+      "diagramContract": {
+        "asset": "assets/srs-module-hierarchy-readable-v32-clean.svg",
+        "requiredDataEdges": [
+          "listener_uses_mapper",
+          "listener_depends_input_port",
+          "input_impl_realizes_port",
+          "app_impl_to_mediated_junction",
+          "mediated_uses_output_port",
+          "mediated_uses_application_mapper",
+          "mediated_uses_domain_service",
+          "domain_impl_realizes_service",
+          "resolution_uses_article",
+          "repo_impl_realizes_port",
+          "repo_impl_uses_mapper",
+          "mapper_uses_entity"
+        ],
+        "allowedDataKinds": [
+          "dependency",
+          "realization",
+          "mediated"
+        ],
+        "requiredDataNodes": [
+          "listener",
+          "messaging_mapper",
+          "input_port",
+          "application_mapper",
+          "input_impl",
+          "output_port",
+          "domain_service",
+          "domain_impl",
+          "article",
+          "resolution",
+          "article_entity",
+          "data_mapper",
+          "repo_impl"
+        ]
       }
     }
   },
@@ -330,6 +663,24 @@
       "visualPages": [
         4
       ]
+    },
+    "FINAL-V38-001": {
+      "changeType": "final-style-and-guard",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/css-page-specific-baseline.json",
+        "guard/portfolio-claims.json",
+        "scripts/portfolio_guard.py",
+        "scripts/render_compare.py",
+        "PORTFOLIO_GUARD.md",
+        "assets/srs-initial-market-activity-v6.svg",
+        "assets/activity_revised-readable-v32.svg",
+        "assets/personalization-components-v69-restyled-v35.svg"
+      ],
+      "requiresVisualDiff": false,
+      "visualPolicy": "none",
+      "visualPages": []
     }
   }
 }
