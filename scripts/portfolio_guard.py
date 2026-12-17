@@ -65,7 +65,7 @@ def validate_contracts(root,meta,base,head):
         if len(parents)>2:
             ok &= result(True,rid,f'merge commit skipped parents={parents[1:]}','contract')
             continue
-        ids=re.findall(r'^Portfolio-Contract:\\s*(\\S+)\\s*$',body,re.M)
+        ids=re.findall(r'^Portfolio-Contract:\s*(\S+)\s*$',body,re.M)
         if len(ids)!=1:ok &= result(False,rid,f'footer actual={ids}','contract');continue
         contract=meta['contracts'].get(ids[0])
         if not contract:ok &= result(False,rid,'unknown contract '+ids[0],'contract');continue
