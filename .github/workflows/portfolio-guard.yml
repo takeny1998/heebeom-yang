@@ -10,7 +10,9 @@ on:
       - 'scripts/**'
       - '.github/workflows/portfolio-guard.yml'
   push:
-    branches: [main]
+    branches:
+      - main
+      - 'guard/**'
     paths:
       - 'index.html'
       - 'style.css'
