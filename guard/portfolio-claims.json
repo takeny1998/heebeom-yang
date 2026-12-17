@@ -80,7 +80,8 @@
       "#srs-overview .project-intro > figure",
       "#srs-problems .market-problem",
       "#srs-problems .market-problem > figure",
-      "#srs-problems figure"
+      "#srs-problems figure",
+      "\\n\\n #oms-ha .ha-infra-original"
     ],
     "semanticClaims": [
       {
