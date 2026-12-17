@@ -165,9 +165,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-member-architecture > section p { font-size:8.95pt; line-height:1.36; margin:0; }
 #srs-member-architecture .architecture-result { margin:1mm 0 0; padding-top:.8mm; border-top:.7pt solid #c5d2d9; font-size:8.95pt; line-height:1.36; }
 #srs-member-architecture > p:first-of-type { margin-bottom:.6mm; }
-
-
-/* V35: preserve original diagram geometry, normalize visual style and hierarchy. */
+\n\n/* V35: preserve original diagram geometry, normalize visual style and hierarchy. */
 #oms-ha .ha-infra-original { margin:1.2mm 0 1.4mm; flex:0 0 auto; }
 #oms-ha .ha-infra-original img { width:100%; height:auto; max-height:151mm; object-fit:contain; }
 #oms-ha .ha-infra-original figcaption { font-size:8.35pt; margin-top:.45mm; color:#526473; }
