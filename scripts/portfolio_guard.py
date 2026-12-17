@@ -43,6 +43,37 @@ def result(ok,id,msg,kind='machine'):
 def svg_text(path:Path):
     root=ET.parse(path).getroot()
     return norm(htmlmod.unescape(' '.join(''.join(x.itertext()) for x in root.iter())))
+def diagram_contract(asset: Path, contract: dict, claim_id: str):
+    rt=ET.parse(asset).getroot(); ok=True
+    types={}; meanings=[]; data_edges=[]; data_kinds=[]; data_nodes=[]; edge_attrs={}
+    for e in rt.iter():
+        t=e.attrib.get('data-uml-type')
+        if t: types[t]=types.get(t,0)+1
+        if e.attrib.get('data-meaning'): meanings.append(e.attrib['data-meaning'])
+        if e.attrib.get('data-edge'): data_edges.append(e.attrib['data-edge'])
+        if e.attrib.get('data-kind'): data_kinds.append(e.attrib['data-kind'])
+        if e.attrib.get('data-node'): data_nodes.append(e.attrib['data-node'])
+        if e.attrib.get('id') and (e.attrib.get('data-source') or e.attrib.get('data-target')):
+            edge_attrs[e.attrib['id']]={'source':e.attrib.get('data-source'),'target':e.attrib.get('data-target')}
+    if contract.get('exactUmlTypeCounts') is not None:
+        ok &= result(types==contract['exactUmlTypeCounts'],claim_id+'-UML-TYPES',f'actual={types}')
+    if contract.get('requiredEdges'):
+        mismatches=[]
+        for edge in contract['requiredEdges']:
+            actual=edge_attrs.get(edge['id']); expected={'source':edge['source'],'target':edge['target']}
+            if actual!=expected: mismatches.append({'id':edge['id'],'expected':expected,'actual':actual})
+        ok &= result(not mismatches,claim_id+'-EDGES',f'mismatches={mismatches}')
+    if contract.get('requiredMeanings') is not None:
+        ok &= result(meanings==contract['requiredMeanings'],claim_id+'-MEANINGS',f'actual={meanings}')
+    if contract.get('requiredDataEdges') is not None:
+        ok &= result(data_edges==contract['requiredDataEdges'],claim_id+'-DATA-EDGES',f'actual={data_edges}')
+    if contract.get('allowedDataKinds') is not None:
+        bad=sorted(set(data_kinds)-set(contract['allowedDataKinds']))
+        ok &= result(not bad,claim_id+'-DATA-KINDS',f'actual={data_kinds} bad={bad}')
+    if contract.get('requiredDataNodes') is not None:
+        ok &= result(data_nodes==contract['requiredDataNodes'],claim_id+'-DATA-NODES',f'actual={data_nodes}')
+    return ok
+
 def validate(root,meta):
     results=[]; html=(root/'index.html').read_text(encoding='utf-8'); css=(root/'style.css').read_text(encoding='utf-8')
     results.append(result(not re.search(r'\sstyle\s*=|<style\b',html,re.I),'GLOBAL-HTML-001','inline style/tag 없음'))
@@ -76,6 +107,8 @@ def validate(root,meta):
                     if required:
                         txt=svg_text(p); missing=[x for x in required if x not in txt]
                         results.append(result(not missing,f'{prefix}-SVG-TEXT-{idx:02d}',f'missing={missing}'))
+                    if spec.get('diagramContract',{}).get('asset')==a:
+                        results.append(diagram_contract(p,spec['diagramContract'],prefix+'-DIAGRAM'))
                 except Exception as e:
                     results.append(result(False,f'{prefix}-SVG-{idx+1:03d}',f'parse error={e}'))
         strict=spec.get('strictSvg')
