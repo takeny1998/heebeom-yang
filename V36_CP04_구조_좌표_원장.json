@@ -1,0 +1,60 @@
+{
+  "version": "V36",
+  "source_raster": {
+    "path": "aws_infra_base.png",
+    "size": [2047, 1696],
+    "placed_as": [0, 263, 1352, 1120],
+    "scale": 0.6604787493893503
+  },
+  "major_regions_source_px": {
+    "aws_cloud": [15, 211, 1645, 1458],
+    "region": [76, 273, 1525, 1336],
+    "vpc": [136, 335, 1404, 1220],
+    "az_a": [183, 396, 335, 1104],
+    "az_b": [731, 396, 337, 1104],
+    "az_c": [1156, 396, 339, 1104],
+    "route_public": [1720, 404, 308, 184],
+    "route_private": [1720, 1165, 308, 187],
+    "pub_a": [198, 459, 302, 181],
+    "pub_b": [748, 459, 304, 181],
+    "pub_c": [1173, 459, 307, 77],
+    "app_a": [198, 702, 302, 245],
+    "app_b": [748, 702, 304, 245],
+    "mon_c": [1173, 579, 307, 368],
+    "data_a": [198, 1037, 302, 453],
+    "data_b": [748, 1037, 304, 453],
+    "data_c": [1173, 1037, 307, 453]
+  },
+  "major_regions_v36_svg": {
+    "aws_cloud": [9.9, 402.4, 1086.5, 963.0],
+    "region": [50.2, 443.3, 1007.2, 882.4],
+    "vpc": [89.8, 484.3, 927.3, 805.8],
+    "az_a": [120.9, 524.5, 221.3, 729.2],
+    "az_b": [482.8, 524.5, 222.6, 729.2],
+    "az_c": [763.5, 524.5, 223.9, 729.2],
+    "route_public": [1136.0, 529.8, 203.4, 121.5],
+    "route_private": [1136.0, 1032.5, 203.4, 123.5],
+    "pub_a": [130.8, 566.2, 199.5, 119.5],
+    "pub_b": [494.0, 566.2, 200.8, 119.5],
+    "pub_c": [774.7, 566.2, 202.8, 50.9],
+    "app_a": [130.8, 726.7, 199.5, 161.8],
+    "app_b": [494.0, 726.7, 200.8, 161.8],
+    "mon_c": [774.7, 645.4, 202.8, 243.1],
+    "data_a": [130.8, 947.9, 199.5, 299.2],
+    "data_b": [494.0, 947.9, 200.8, 299.2],
+    "data_c": [774.7, 947.9, 202.8, 299.2]
+  },
+  "semantic_layout": {
+    "az_order": ["ap-northeast-2a", "ap-northeast-2b", "ap-northeast-2c"],
+    "layer_order": ["public-subnet", "private-subnet1", "private-subnet2"],
+    "route_tables_position": "right-of-vpc",
+    "app_nodes": ["was-node-a", "was-node-b"],
+    "db_nodes": ["rdb-2a-active", "rdb-2b-standby"],
+    "redis_nodes": ["redis-2a-master", "redis-2b-standby"],
+    "sentinel_nodes": ["sentinel-node-2a", "sentinel-node-2b", "sentinel-node-2c", "sentinel-quorum"],
+    "ha_control": ["mha-manager", "overlay-vip", "Private Route Table"],
+    "cicd_order": ["GitHub", "CodePipeline", "CodeBuild", "S3", "CodeDeploy"],
+    "deploy_target": "Auto Scaling Group / WAS nodes"
+  },
+  "svg_sha256": "7a2bd1a0e1c0051bb26f8e94c17fb178315d1beb218e4626ba601f34fead8302"
+}
