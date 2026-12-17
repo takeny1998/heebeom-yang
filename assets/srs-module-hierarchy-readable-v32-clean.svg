@@ -1,0 +1,130 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="825" viewBox="0 105 1700 825">
+  <title>상품 SQL 병목 코드 추적: 메시징, 도메인 서브모듈과 데이터 접근의 책임</title>
+  <desc>모듈별 컨벤션과 병목 조사 경로. 각 노드의 황토색 1/2/3은 조사 대상이며 실제 직접 호출선을 뜻하지 않는다. 회청색 선은 의존/구현, 연회청색 선은 생략된 Helper를 경유하는 관계이다. 노드와 연결선 좌표는 V28의 검증된 배치를 유지한다.</desc>
+  <defs>
+    <marker id="dependency" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#263b49" stroke-width="1.35" stroke-linejoin="round"/>
+    </marker>
+    <marker id="realization" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L10 6 L1 11 Z" fill="white" stroke="#263b49" stroke-width="1.35" stroke-linejoin="round"/>
+    </marker>
+    <marker id="mediated" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#7c929f" stroke-width="1.35" stroke-linejoin="round"/>
+    </marker>
+    </defs>
+  <rect x="0" y="105" width="1700" height="825" fill="#fff" stroke="#fff" stroke-width="0" rx="0"/>
+  <g data-module="messaging">
+    <rect x="25" y="125" width="315" height="396" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6" rx="0"/>
+    <line x1="25" y1="181" x2="340" y2="181" stroke="#aabdc7" stroke-width="2"/>
+    <text x="42" y="164" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="26" font-weight="700">product-messaging</text>
+  </g>
+  <g data-module="domain">
+    <rect x="370" y="125" width="895" height="788" fill="#f8fafb" stroke="#aabdc7" stroke-width="2.6" rx="0"/>
+    <line x1="370" y1="181" x2="1265" y2="181" stroke="#aabdc7" stroke-width="2"/>
+    <text x="387" y="164" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="28" font-weight="700">product-domain</text>
+  </g>
+  <g data-module="data_access">
+    <rect x="1295" y="125" width="380" height="629" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6" rx="0"/>
+    <line x1="1295" y1="181" x2="1675" y2="181" stroke="#aabdc7" stroke-width="2"/>
+    <text x="1312" y="164" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="26" font-weight="700">product-data-access</text>
+  </g>
+  <g data-module="application">
+    <rect x="393" y="207" width="849" height="375" fill="#f0f5f9" stroke="#aabdc7" stroke-width="2.6" rx="0"/>
+    <line x1="393" y1="263.0" x2="1242" y2="263.0" stroke="#aabdc7" stroke-width="2"/>
+    <text x="410" y="246.0" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="26" font-weight="700">product-application-service</text>
+  </g>
+  <g data-module="core">
+    <rect x="393" y="606" width="849" height="283" fill="#f2f7f3" stroke="#aabdc7" stroke-width="2.6" rx="0"/>
+    <line x1="393" y1="662.0" x2="1242" y2="662.0" stroke="#aabdc7" stroke-width="2"/>
+    <text x="410" y="645.0" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="26" font-weight="700">product-domain-core</text>
+  </g>
+  <path d="M182.5,331 L182.5,371" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="listener_uses_mapper" data-kind="dependency" marker-end="url(#dependency)"/><path d="M318,276 L350,276 L350,368 L416,368" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="listener_depends_input_port" data-kind="dependency" marker-end="url(#dependency)"/><path d="M584,446 L584,416" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="input_impl_realizes_port" data-kind="realization" marker-end="url(#realization)"/><path d="M752,494 L782,494" fill="none" stroke="#7c929f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7" data-edge="app_impl_to_mediated_junction" data-kind="mediated"/><path d="M782,494 L812,494" fill="none" stroke="#7c929f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7" data-edge="mediated_uses_output_port" data-kind="mediated" marker-end="url(#mediated)"/><path d="M782,494 L782,368 L812,368" fill="none" stroke="#7c929f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7" data-edge="mediated_uses_application_mapper" data-kind="mediated" marker-end="url(#mediated)"/><path d="M416,494 L386,494 L386,705.5 L416,705.5" fill="none" stroke="#7c929f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 7" data-edge="mediated_uses_domain_service" data-kind="mediated" marker-end="url(#mediated)"/><path d="M812,705.5 L752,705.5" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="domain_impl_realizes_service" data-kind="realization" marker-end="url(#realization)"/><path d="M812,816 L752,816" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="resolution_uses_article" data-kind="dependency" marker-end="url(#dependency)"/><path d="M1318,641.5 L1280,641.5 L1280,494 L1219,494" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="repo_impl_realizes_port" data-kind="realization" marker-end="url(#realization)"/><path d="M1485,569 L1485,529" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="repo_impl_uses_mapper" data-kind="dependency" marker-end="url(#dependency)"/><path d="M1485,435 L1485,395" fill="none" stroke="#263b49" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" data-edge="mapper_uses_entity" data-kind="dependency" marker-end="url(#dependency)"/><circle cx="782" cy="494" r="3.7" fill="#7c929f" stroke="white" stroke-width="1"/><g data-node="listener">
+    <rect x="47" y="211.0" width="271" height="120.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="61" y="244" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«Kafka 리스너»</text>
+    <text x="61" y="281" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductCreation</text>
+    <text x="53" y="313" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="700">RequestKafkaListener</text>
+  </g>
+  <g data-node="messaging_mapper">
+    <rect x="47" y="361.0" width="271" height="120.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="61" y="394" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«메시징 매퍼»</text>
+    <text x="61" y="431" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductMessaging</text>
+    <text x="61" y="463" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">DataMapper</text>
+  </g>
+  <g data-node="input_port">
+    <rect x="416" y="310.0" width="336" height="106.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="430.0" y="346" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«입력 포트»</text>
+    <text x="430.0" y="381" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductMessageListener</text>
+  </g>
+  <g data-node="application_mapper">
+    <rect x="812" y="310.0" width="407" height="106.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="826.0" y="346" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«애플리케이션 매퍼»</text>
+    <text x="826.0" y="381" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductDataMapper</text>
+  </g>
+  <g data-node="input_impl" aria-label="ProductMessageListenerImpl">
+    <rect x="416" y="436.0" width="336" height="113.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="430.0" y="471" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«입력 포트 구현»</text>
+    <text x="430.0" y="503" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductMessage</text>
+  <text x="430.0" y="535" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ListenerImpl</text></g>
+  <g data-node="output_port">
+    <rect x="812" y="436.0" width="407" height="106.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="826.0" y="471" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«출력 포트»</text>
+    <text x="826.0" y="507" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ArticleRepository</text>
+  </g>
+  <g data-node="domain_service">
+    <rect x="416" y="664.0" width="336" height="74.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="430.0" y="696" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«도메인 서비스»</text>
+    <text x="430.0" y="727" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductDomainService</text>
+  </g>
+  <g data-node="domain_impl">
+    <rect x="812" y="664.0" width="407" height="74.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="826.0" y="696" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«서비스 구현»</text>
+    <text x="826.0" y="727" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ProductDomainServiceImpl</text>
+  </g>
+  <g data-node="article">
+    <rect x="416" y="746.0" width="336" height="130.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="430.0" y="781" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«도메인 모델»</text>
+    <text x="430.0" y="809" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">Article</text>
+    <line x1="417" y1="817" x2="751" y2="817" stroke="#aabdc7" stroke-width="1.5"/>
+    <text x="430.0" y="838" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">id: ArticleId</text>
+    <text x="430.0" y="864" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">bindings: Set&lt;BindingText&gt;</text>
+  </g>
+  <g data-node="resolution">
+    <rect x="812" y="746.0" width="407" height="130.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="826.0" y="781" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«도메인 모델»</text>
+    <text x="826.0" y="809" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ArticleResolution</text>
+    <line x1="813" y1="817" x2="1218" y2="817" stroke="#aabdc7" stroke-width="1.5"/>
+    <text x="826.0" y="838" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">id: ResolutionId</text>
+    <text x="826.0" y="864" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">articleText: BindingText</text>
+  </g>
+  <g data-node="article_entity">
+    <rect x="1318" y="211.0" width="334" height="184.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="1332" y="244" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«JPA 엔티티»</text>
+    <text x="1332" y="277" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ArticleEntity</text>
+    <line x1="1319" y1="286" x2="1651" y2="286" stroke="#aabdc7" stroke-width="1.5"/>
+    <text x="1332" y="311" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">articleId: UUID</text>
+    <text x="1332" y="334" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">brandCode: BrandCode</text>
+    <text x="1332" y="357" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">bindings: Set&lt;</text>
+    <text x="1332" y="380" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">   ArticleBindingEntity&gt;</text>
+  </g>
+  <g data-node="data_mapper">
+    <rect x="1318" y="425.0" width="334" height="104.0" fill="#fff" stroke="#263b49" stroke-width="2.5" rx="0"/>
+    <text x="1332" y="458" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«영속 매퍼»</text>
+    <text x="1332" y="491" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ArticleDataAccessMapper</text>
+  </g>
+  <g data-node="repo_impl">
+    <rect x="1318" y="559.0" width="334" height="155.0" fill="#fffdf9" stroke="#b48d50" stroke-width="2.8" rx="0"/>
+    <text x="1332" y="592" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">«저장소 구현»</text>
+    <text x="1332" y="625" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700">ArticleRepositoryImpl</text>
+    <line x1="1319" y1="634" x2="1651" y2="634" stroke="#aabdc7" stroke-width="1.5"/>
+    <text x="1332" y="659" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">+ findAllBound(keys)</text>
+    <text x="1332" y="682" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.1" font-weight="400">- findAllBoundChunk(keys)</text>
+  </g>
+  <rect x="1325" y="668" width="5" height="31" fill="#b48d50" stroke="#b48d50" stroke-width="0" rx="0"/>
+  <circle cx="307" cy="219" r="17" fill="#fffdf9" stroke="#b48d50" stroke-width="2.7"/>
+  <text x="307" y="226" fill="#926f36" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle">1</text>
+  <circle cx="738" cy="405" r="17" fill="#fffdf9" stroke="#b48d50" stroke-width="2.7"/>
+  <text x="738" y="412" fill="#926f36" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle">2</text>
+  <circle cx="1644" cy="683" r="17" fill="#fffdf9" stroke="#b48d50" stroke-width="2.7"/>
+  <text x="1644" y="690" fill="#926f36" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24.0" font-weight="700" text-anchor="middle">3</text>
+</svg>

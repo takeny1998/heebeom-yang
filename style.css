@@ -165,3 +165,21 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-member-architecture > section p { font-size:8.95pt; line-height:1.36; margin:0; }
 #srs-member-architecture .architecture-result { margin:1mm 0 0; padding-top:.8mm; border-top:.7pt solid #c5d2d9; font-size:8.95pt; line-height:1.36; }
 #srs-member-architecture > p:first-of-type { margin-bottom:.6mm; }
+\n\n/* V35: preserve original diagram geometry, normalize visual style and hierarchy. */
+#oms-ha .ha-infra-original { margin:1.2mm 0 1.4mm; flex:0 0 auto; }
+#oms-ha .ha-infra-original img { width:100%; height:auto; max-height:151mm; object-fit:contain; }
+#oms-ha .ha-infra-original figcaption { font-size:8.35pt; margin-top:.45mm; color:#526473; }
+#oms-ha .operations-actions > p { font-size:9.35pt; line-height:1.42; margin:0 0 .7mm; }
+#oms-ha > p:first-of-type { font-size:9.7pt; line-height:1.46; margin-bottom:1mm; }
+#oms-ha .operations-actions h3, #oms-ha > section:last-of-type h3 { margin:1.1mm 0 .55mm; }
+#oms-ha > section:last-of-type p { font-size:9.35pt; line-height:1.42; margin:0; }
+#srs-member-architecture figure { margin:.8mm 0 .55mm; overflow:visible; }
+#srs-member-architecture figure img.v69-restyled-personalization { width:106%; max-width:none; height:auto; max-height:171mm; object-fit:contain; margin-left:-3%; }
+#srs-member-architecture figcaption { font-size:8.4pt; margin-top:.35mm; }
+#srs-member-architecture > p:first-of-type { font-size:9.55pt; line-height:1.42; margin-bottom:.45mm; }
+#srs-member-architecture > section h3 { margin:.85mm 0 .35mm; font-size:9.8pt; }
+#srs-member-architecture > section p { font-size:8.85pt; line-height:1.33; margin:0; }
+#srs-member-architecture .architecture-result-section { margin-top:.7mm; padding-top:.55mm; border-top:.7pt solid #c5d2d9; }
+#srs-market-architecture .architecture-result-section { margin-top:.8mm; padding-top:.55mm; border-top:.7pt solid #c5d2d9; }
+#srs-market-architecture .architecture-result-section h3 { font-size:9.9pt; margin:.4mm 0 .25mm; }
+#srs-market-architecture .architecture-result-section p { font-size:8.85pt; line-height:1.32; margin:0; }
