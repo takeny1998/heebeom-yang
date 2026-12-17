@@ -56,21 +56,21 @@
 </g>
 <g id="success-final" data-uml-type="FlowFinalNode"><circle cx="724" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M717 1057 L731 1071 M731 1057 L717 1071" stroke="#263b49" stroke-width="2.4"/></g>
 <g id="failure-final" data-uml-type="FlowFinalNode"><circle cx="1200" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M1193 1057 L1207 1071 M1207 1057 L1193 1071" stroke="#263b49" stroke-width="2.4"/></g>
-<path d="M248 178 V214" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-start-collect"/>
-<path d="M420 257 H552" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-collect-candidate"/>
-<path d="M724 300 V369" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-candidate-request"/>
-<path d="M896 412 H1028" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-request-queue"/>
-<path d="M1200 455 V493" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-queue-check"/>
-<path d="M1314 558 H1393 V412 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-wait-loop"/>
+<path d="M248 178 V214" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-start-collect" data-source="start" data-target="collect"/>
+<path d="M420 257 H552" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-collect-candidate" data-source="collect" data-target="choose-candidates"/>
+<path d="M724 300 V369" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-candidate-request" data-source="choose-candidates" data-target="publish-request"/>
+<path d="M896 412 H1028" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-request-queue" data-source="publish-request" data-target="priority-queue"/>
+<path d="M1200 455 V493" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-queue-check" data-source="priority-queue" data-target="can-execute"/>
+<path d="M1314 558 H1393 V412 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-wait-loop" data-source="can-execute" data-target="priority-queue"/>
 <text x="1405" y="520" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="end" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[호출 제한/대기]</text>
-<path d="M1200 623 V667" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-allowed-api"/>
+<path d="M1200 623 V667" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-allowed-api" data-source="can-execute" data-target="buy-api-query"/>
 <text x="1217" y="651" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[가능]</text>
-<path d="M1200 751 V794" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-api-result"/>
-<path d="M1086 853 H896" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-receive"/>
+<path d="M1200 751 V794" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-api-result" data-source="buy-api-query" data-target="query-outcome"/>
+<path d="M1086 853 H896" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-receive" data-source="query-outcome" data-target="receive-query-result"/>
 <text x="968" y="834" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[성공]</text>
-<path d="M1314 853 H1395 V986 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-publish"/>
+<path d="M1314 853 H1395 V986 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-publish" data-source="query-outcome" data-target="publish-failure"/>
 <text x="1344" y="835" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[실패]</text>
-<path d="M724 896 V944" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-receive-assess"/>
-<path d="M724 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-end"/>
-<path d="M1200 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-end"/>
+<path d="M724 896 V944" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-receive-assess" data-source="receive-query-result" data-target="assess-profit"/>
+<path d="M724 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-end" data-source="assess-profit" data-target="success-final"/>
+<path d="M1200 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-end" data-source="publish-failure" data-target="failure-final"/>
 </svg>
