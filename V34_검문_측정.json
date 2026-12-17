@@ -5,7 +5,12 @@
   "pdf_sha256": "6ddcb408350745398d2f0b97c3214c4f63bd41a7d1c82d66e4cb4b661f03c069",
   "html_pages": 9,
   "pdf_pages": 9,
-  "headings": {"h1": 2, "h2": 10, "h3": 17, "h4": 4},
+  "headings": {
+    "h1": 2,
+    "h2": 10,
+    "h3": 17,
+    "h4": 4
+  },
   "images_used": 10,
   "missing_images": [],
   "svg_parse_errors": [],
@@ -32,10 +37,32 @@
     "v69_source_sha256":"20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
     "v34_restored_sha256":"20cede8231dab24a307cdd015f5a653a23e00bc473bd4cd568148ab5ae4cc08d",
     "byte_identical":true,
-    "page8_src":"assets/personalization-components-v69-restored.svg"
+    "page8_src":"assets/personalization-components-v69-restored.svg",
+    "required_labels": {
+      "회원₁ 구독 큐":true,
+      "회원₂ 구독 큐":true,
+      "회원ₙ 구독 큐":true,
+      "qs: Queue[0..*]":true,
+      "recv: Receiver[0..*]":true,
+      "점선 화살표 = «flow»":true,
+      "Optimal 한 조건으로":true,
+      "cond: Composer":true,
+      "req: Requester":true,
+      "policy: BenefitPolicy":true,
+      "calc: ProfitCalculator":true,
+      "judge: Evaluator":true,
+      "out: Writer":true,
+      "send: Sender":true,
+      "api: MessageEndpoint":true
+    }
   },
   "defensive_phrases_remaining": [],
-  "passive_endings": {"되었습니다":0,"됐습니다":0,"확인되었습니다":0,"관측되었습니다":0},
+  "passive_endings": {
+    "되었습니다":0,
+    "됐습니다":0,
+    "확인되었습니다":0,
+    "관측되었습니다":0
+  },
   "role_checks": {
     "p6_problem_only_no_solution_preemption":true,
     "p7_judgment_present":true,
@@ -53,5 +80,5 @@
     "p4_judgment_and_result":true,
     "p5_architecture_intent":true
   },
-  "middot":{"html":0,"used_svg":0,"pdf":0}
+  "middot": {"html":0,"used_svg":0,"pdf":0}
 }

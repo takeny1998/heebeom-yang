@@ -157,7 +157,6 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 #srs-ai-sql .sql-result-block {padding:1mm 0 1.8mm;}
 #srs-ai-sql .sql-result-block > p:last-child {font-size:9.5pt; line-height:1.46;}
 
-
 /* V34: V69 personalization diagram restoration and decision/result hierarchy. */
 #srs-member-architecture figure { margin:1.1mm 0 .7mm; flex:0 0 auto; }
 #srs-member-architecture figure img.v69-restored-personalization { width:100%; height:auto; max-width:100%; max-height:154mm; object-fit:contain; margin:0 auto; }
