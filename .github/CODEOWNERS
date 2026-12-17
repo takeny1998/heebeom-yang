@@ -1,6 +1,5 @@
-# 포트폴리오 구조 기준선과 검문기는 명시적 검토 없이 바꾸지 않는다.
-/portfolio-guard.json @takeny1998
-/scripts/validate_portfolio.py @takeny1998
-/scripts/render_guard.py @takeny1998
+/guard/ @takeny1998
+/scripts/portfolio_guard.py @takeny1998
+/scripts/render_compare.py @takeny1998
 /.github/workflows/portfolio-guard.yml @takeny1998
 /assets/portfolio-14-restyled-v35.svg @takeny1998
