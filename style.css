@@ -93,10 +93,10 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-result p{line-height:1.28;margin:0;}
 
 .market-lead{line-height:1.45;}
-.market-architecture-figure{margin:1mm 0 .9mm;flex:0 0 auto;}
-.market-architecture-figure img{flex:0 0 auto;width:98%!important;height:auto;max-height:none;margin-left:auto!important;margin-right:auto!important;}
-.market-architecture-figure figcaption{margin-top:.5mm;}
-.market-architecture-notes{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin:1mm 0 .8mm;}
+.market-architecture-figure{margin:.6mm 0 .45mm;flex:0 0 auto;}
+.market-architecture-figure img{flex:0 0 auto;width:94%!important;height:auto;max-height:none;margin-left:auto!important;margin-right:auto!important;}
+.market-architecture-figure figcaption{margin-top:.3mm;}
+.market-architecture-notes{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin:.6mm 0 .45mm;}
 .market-architecture-notes h3{margin:1mm 0 .7mm;line-height:1.3;}
 .market-architecture-notes p{line-height:1.43;margin:0;}
 .market-result{margin-top:.25mm;padding-top:.25mm;border-top:.7pt solid #c5d2d9;}
@@ -115,7 +115,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
 .sql-analysis-figure figcaption{margin-top:.4mm;}
-.sql-evidence{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm;margin-top:1.2mm;}
+.sql-evidence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.2mm;margin-top:1.2mm;}
 .sql-evidence-card{min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-title{font-size:var(--font-caption);font-weight:700;padding:1.1mm 1.7mm;margin:0;border-bottom:.6pt solid #c2d2dd;color:#24465a;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
@@ -135,8 +135,8 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-change h3,.operations-ha h3{margin:.8mm 0 .45mm;}
 .operations-change>p,.operations-ha>p{line-height:1.30;margin:0 0 .45mm;}
 .deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
-.deployment-activity img{display:block;width:100%;height:auto;max-height:46mm;object-fit:contain;}
+.deployment-activity img{display:block;width:100%;height:auto;max-height:42mm;object-fit:contain;}
 .deployment-activity figcaption{margin-top:.25mm;color:#526473;}
 .ha-infra-compact{margin:.7mm 0 .8mm;flex:0 0 auto;}
-.ha-infra-compact img{display:block;width:100%;height:auto;max-height:88mm;object-fit:contain;}
+.ha-infra-compact img{display:block;width:100%;height:auto;max-height:96mm;object-fit:contain;}
 .ha-infra-compact figcaption{margin-top:.25mm;color:#526473;}
