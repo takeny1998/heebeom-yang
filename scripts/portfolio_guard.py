@@ -3,6 +3,8 @@ from __future__ import annotations
 import argparse, fnmatch, html as htmlmod, json, re, subprocess, sys
 from pathlib import Path
 
+def norm(v): return re.sub(r'\\s+',' ',v or '').strip()
+
 def git(root,*args):
     p=subprocess.run(['git','-C',str(root),*args],text=True,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     if p.returncode: raise RuntimeError(p.stderr.strip() or p.stdout.strip())
