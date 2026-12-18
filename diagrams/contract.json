@@ -28,6 +28,18 @@
     ],
     "final": [
       "final"
+    ],
+    "object": [
+      "object"
+    ],
+    "pin": [
+      "pin"
+    ],
+    "flow-final": [
+      "flow-final"
+    ],
+    "comment": [
+      "comment"
     ]
   },
   "themes": [
@@ -49,7 +61,11 @@
     "wide",
     "decision",
     "terminal",
-    "classifier"
+    "classifier",
+    "activity",
+    "activity-decision",
+    "flow-terminal",
+    "pin"
   ],
   "flows": [
     "http",
@@ -63,7 +79,9 @@
     "dependency",
     "realization",
     "mediated",
-    "model-context"
+    "model-context",
+    "object",
+    "comment"
   ],
   "annotations": [
     "meta",
@@ -79,7 +97,9 @@
     "normal",
     "section",
     "flow",
-    "route"
+    "route",
+    "tight",
+    "none"
   ],
   "align": [
     "center",
@@ -92,7 +112,8 @@
     "curve",
     "return",
     "elbow",
-    "orthogonal"
+    "orthogonal",
+    "approach"
   ],
   "sides": [
     "left",
@@ -110,16 +131,37 @@
     ],
     "action": [
       "action",
-      "wide"
+      "wide",
+      "activity"
     ],
     "decision": [
-      "decision"
+      "decision",
+      "activity-decision"
     ],
     "initial": [
-      "terminal"
+      "terminal",
+      "flow-terminal"
     ],
     "final": [
-      "terminal"
+      "terminal",
+      "flow-terminal"
+    ],
+    "object": [
+      "activity"
+    ],
+    "pin": [
+      "pin"
+    ],
+    "flow-final": [
+      "flow-terminal"
+    ],
+    "comment": [
+      "activity"
     ]
-  }
+  },
+  "tracks": [
+    "activity",
+    "activity-decision",
+    "flow-terminal"
+  ]
 }

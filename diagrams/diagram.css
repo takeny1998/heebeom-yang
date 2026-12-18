@@ -215,3 +215,37 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 
 /* Non-directional model context, not a UML call or implementation dependency. */
 .flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
+
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }

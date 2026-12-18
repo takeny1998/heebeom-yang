@@ -1,0 +1,1101 @@
+{
+  "id": "srs-market-activity",
+  "title": "신발 가격비교 시스템의 시장 가격 수집, 식별, 반영과 비동기 정합성 UML 활동 다이어그램",
+  "asset": "assets/activity_revised-readable-v32.svg",
+  "nodes": [
+    {
+      "id": "partition-collector",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral",
+      "label": "Collector",
+      "parent": null,
+      "icon": ""
+    },
+    {
+      "id": "partition-market",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral",
+      "label": "«external» 외부 시장",
+      "parent": null,
+      "icon": ""
+    },
+    {
+      "id": "partition-product",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "blue",
+      "label": "Product",
+      "parent": null,
+      "icon": ""
+    },
+    {
+      "id": "partition-integration",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral",
+      "label": "Integration",
+      "parent": null,
+      "icon": ""
+    },
+    {
+      "id": "partition-opportunity",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "green",
+      "label": "Opportunity",
+      "parent": null,
+      "icon": ""
+    },
+    {
+      "id": "start",
+      "kind": "initial",
+      "style": "initial",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-collector",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "fetch",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "구매/판매시장\n가격 수집",
+      "parent": "partition-collector",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "fetch-input",
+      "kind": "pin",
+      "style": "pin",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-collector",
+      "icon": "",
+      "size": "pin"
+    },
+    {
+      "id": "market-data",
+      "kind": "object",
+      "style": "object",
+      "theme": "neutral",
+      "label": "구매/판매시장\n가격 데이터",
+      "parent": "partition-market",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "identify",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "상품번호/사이즈\n식별",
+      "parent": "partition-product",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "fresh",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "기존 수집이\n같거나 최신?",
+      "parent": "partition-product",
+      "icon": "",
+      "size": "activity-decision"
+    },
+    {
+      "id": "stale-end",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-product",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "save",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "상품 정보 저장",
+      "parent": "partition-product",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "request",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "수익 비교에\n가격 반영 요청",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "apply",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "비교용 구매가/\n판매가 갱신",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "applied",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "가격 반영\n성공?",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity-decision"
+    },
+    {
+      "id": "fail",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "가격 반영 실패\n작업 취소",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "fail-end",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "approval",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "요청 상품이\n여전히 최신?",
+      "parent": "partition-product",
+      "icon": "",
+      "size": "activity-decision"
+    },
+    {
+      "id": "cancel",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "가격 변경\n취소 요청",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "comp",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "취소 대상\n현재 적용?",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity-decision"
+    },
+    {
+      "id": "keep-end",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "restore",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "변경 전 가격\n복원",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "restore-end",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "approved",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "반영 승인 및\n수익 비교 요청",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "compare",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "동일 상품/사이즈\n유효 가격 비교",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "commit",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "수익 결과 및\n알림 요청 저장",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "activity"
+    },
+    {
+      "id": "commit-end",
+      "kind": "final",
+      "style": "final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "partition-opportunity",
+      "icon": "",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "pivot-note",
+      "kind": "comment",
+      "style": "comment",
+      "theme": "neutral",
+      "label": "피봇 트랜잭션\n결과/요청 확정",
+      "parent": "partition-integration",
+      "icon": "",
+      "size": "activity"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-data",
+      "source": "market-data",
+      "target": "fetch-input",
+      "flow": "object",
+      "arrow": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "route": "line"
+    },
+    {
+      "id": "e-start",
+      "source": "start",
+      "target": "fetch",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "e-fetch-identify",
+      "source": "fetch",
+      "target": "identify",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "e-identify-fresh",
+      "source": "identify",
+      "target": "fresh",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "e-fresh-end",
+      "source": "fresh",
+      "target": "stale-end",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "route": "line",
+      "label": "[예]"
+    },
+    {
+      "id": "e-fresh-save",
+      "source": "fresh",
+      "target": "save",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line",
+      "label": "[아니오]"
+    },
+    {
+      "id": "e-save-request",
+      "source": "save",
+      "target": "request",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "orthogonal"
+    },
+    {
+      "id": "e-request-apply",
+      "source": "request",
+      "target": "apply",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "e-apply-decision",
+      "source": "apply",
+      "target": "applied",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "e-applied-fail",
+      "source": "applied",
+      "target": "fail",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "route": "line",
+      "label": "[실패]"
+    },
+    {
+      "id": "e-fail-end",
+      "source": "fail",
+      "target": "fail-end",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "route": "line"
+    },
+    {
+      "id": "e-applied-approval",
+      "source": "applied",
+      "target": "approval",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "approach",
+      "label": "[성공]"
+    },
+    {
+      "id": "e-approval-cancel",
+      "source": "approval",
+      "target": "cancel",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line",
+      "label": "[거절]"
+    },
+    {
+      "id": "e-cancel-comp",
+      "source": "cancel",
+      "target": "comp",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "e-comp-keep",
+      "source": "comp",
+      "target": "keep-end",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line",
+      "label": "[다름]"
+    },
+    {
+      "id": "e-comp-restore",
+      "source": "comp",
+      "target": "restore",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line",
+      "label": "[같음]"
+    },
+    {
+      "id": "e-restore-end",
+      "source": "restore",
+      "target": "restore-end",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "e-approval-approved",
+      "source": "approval",
+      "target": "approved",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "left",
+      "route": "elbow",
+      "label": "[승인]"
+    },
+    {
+      "id": "e-approved-compare",
+      "source": "approved",
+      "target": "compare",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "e-compare-commit",
+      "source": "compare",
+      "target": "commit",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "e-commit-end",
+      "source": "commit",
+      "target": "commit-end",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "pivot-link",
+      "source": "pivot-note",
+      "target": "commit",
+      "flow": "comment",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "column",
+    "gap": "normal",
+    "items": [
+      {
+        "layout": "row",
+        "items": [
+          {
+            "node": "partition-collector",
+            "content": {
+              "layout": "column",
+              "gap": "tight",
+              "items": [
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "flow-terminal",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "node": "start",
+                      "slotSize": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "track": "activity",
+                  "gap": "none",
+                  "items": [
+                    {
+                      "slot": "pin"
+                    },
+                    "fetch",
+                    "fetch-input"
+                  ]
+                }
+              ]
+            },
+            "stretch": true
+          },
+          {
+            "node": "partition-market",
+            "content": {
+              "layout": "column",
+              "gap": "tight",
+              "items": [
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "flow-terminal",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    "market-data",
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                }
+              ]
+            },
+            "stretch": true
+          }
+        ],
+        "gap": "route",
+        "align": "start"
+      },
+      {
+        "layout": "row",
+        "items": [
+          {
+            "node": "partition-product",
+            "content": {
+              "layout": "column",
+              "gap": "section",
+              "items": [
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "identify",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        "stale-end",
+                        "fresh",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    "save",
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "approval",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "flow-terminal",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "stretch": true
+          },
+          {
+            "node": "partition-integration",
+            "content": {
+              "layout": "column",
+              "gap": "section",
+              "items": [
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "request",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        "fail-end",
+                        "fail",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "cancel",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "approved",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "pivot-note",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "flow-terminal",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "stretch": true
+          },
+          {
+            "node": "partition-opportunity",
+            "content": {
+              "layout": "column",
+              "gap": "section",
+              "items": [
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "apply",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "applied",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity-decision",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "comp",
+                        "keep-end"
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "restore",
+                        "restore-end"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "layout": "row",
+                  "gap": "tight",
+                  "track": "activity",
+                  "items": [
+                    {
+                      "slot": "flow-terminal"
+                    },
+                    {
+                      "slot": "activity"
+                    },
+                    {
+                      "slot": "flow-terminal"
+                    }
+                  ]
+                },
+                {
+                  "layout": "column",
+                  "gap": "tight",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "compare",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "activity",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        "commit",
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    },
+                    {
+                      "layout": "row",
+                      "gap": "tight",
+                      "track": "flow-terminal",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "node": "commit-end",
+                          "slotSize": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "stretch": true
+          }
+        ],
+        "gap": "route",
+        "align": "start"
+      }
+    ]
+  }
+}

@@ -1099,6 +1099,26 @@
       "visualPages": [
         7
       ]
+    },
+    "P07-CSS-DECLARATIVE-ACTIVITY-001": {
+      "changeType": "migrate-activity-diagram-to-common-css-layout-and-generated-svg",
+      "allowedFiles": [
+        "diagrams/render.py",
+        "scripts/diagram_guard.py",
+        "diagrams/diagram.css",
+        "diagrams/contract.json",
+        "diagrams/definitions/srs-market-activity.json",
+        "assets/activity_revised-readable-v32.svg",
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-infrastructure-v43.svg",
+        "assets/srs-module-hierarchy-restored.svg",
+        "guard/legacy-diagrams.json",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }

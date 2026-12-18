@@ -53,18 +53,23 @@ def static(svg):
             surface='container-surface' if container else 'node-surface';surfaces=[e for e in g if surface in cls(e)]
             check(len(surfaces)==1,'SURFACE',id);s=surfaces[0]
             variants=C['types'][kind] if kind!='final' else ['final-ring'];check(cls(s)-{surface} in [{v} for v in variants],'SURFACE_CLASS',id)
-            expected_tag='circle' if kind in ('initial','final') else 'polygon' if kind=='decision' else 'rect'
+            expected_tag='circle' if kind in ('initial','final','flow-final') else 'polygon' if kind in ('decision','comment') else 'rect'
             check(tag(s)==expected_tag,'SURFACE_TYPE',id);groups[id]=g
             labels=[e for e in g if cls(e)=={'node-label'}]
             classifier=cls(s)=={'node-surface','classifier'}
-            check(bool(labels) if classifier else len(labels)==(0 if container or kind in ('initial','final') else 1),'LABEL',id)
+            check(bool(labels) if classifier or kind in ('action','decision','object','comment') else len(labels)==(0 if container or kind in ('initial','final','flow-final','pin') else 1),'LABEL',id)
             expected_children={surface} if container else {surface,'final-core'} if kind=='final' else {surface} if kind=='initial' else {surface,'node-label'} if kind=='decision' else {surface,'node-label','node-meta','component-icon'}
+            if kind=='flow-final':expected_children={surface,'final-cross'}
+            if kind=='comment':expected_children={surface,'node-label','comment-fold'}
+            if kind=='pin':expected_children={surface}
             if classifier:
                 expected_children={surface,'node-label','node-stereotype','node-member','node-member-focus','node-step','member-divider'}
                 counts={role:sum(cls(e)=={role} for e in g) for role in expected_children}
                 check(counts['node-stereotype']==1 and counts['node-step']<=1 and counts['node-member-focus']<=1 and counts['member-divider']==int(counts['node-member']+counts['node-member-focus']>0),'CLASSIFIER_STRUCTURE',id)
                 check(all(cls(e) in ({surface,'classifier'},) or len(cls(e))==1 and next(iter(cls(e))) in expected_children-{surface} for e in g),'NODE_CHILD',id)
             if kind=='final':check(sum(cls(e)=={'final-core'} for e in g)==1,'FINAL_CORE',id)
+            if kind=='flow-final':check(sum(cls(e)=={'final-cross'} for e in g)==2,'FLOW_FINAL_CROSS',id)
+            if kind=='comment':check(sum(cls(e)=={'comment-fold'} for e in g)==2,'COMMENT_FOLD',id)
             check(all(cls(e)&expected_children for e in g),'NODE_CHILD',id)
         elif 'container-header' in classes:
             attrs(g,'class data-owner transform');check(len(classes)==3 and len(classes&themes)==1 and len(classes&{'header-'+v for k in ('container','partition') for v in C['types'][k]})==1,'HEADER_CLASS',owner);header_owners.append(owner)
@@ -79,11 +84,11 @@ def static(svg):
         for e in g:
             t=tag(e);c=cls(e)
             if t=='rect':attrs(e,'class width height x y')
-            elif t=='circle':attrs(e,'class cx cy r');check(c in ({'node-surface','initial'},{'node-surface','final-ring'},{'final-core'}) or c=={'edge-junction'} and 'diagram-edge' in classes,'CIRCLE_CLASS',id)
-            elif t=='polygon':attrs(e,'class points');check(c=={'node-surface','decision'},'POLYGON_CLASS',id)
+            elif t=='circle':attrs(e,'class cx cy r');check(c in ({'node-surface','initial'},{'node-surface','final-ring'},{'node-surface','flow-final'},{'final-core'}) or c=={'edge-junction'} and 'diagram-edge' in classes,'CIRCLE_CLASS',id)
+            elif t=='polygon':attrs(e,'class points');check(c in ({'node-surface','decision'},{'node-surface','comment'}),'POLYGON_CLASS',id)
             elif t=='text':attrs(e,'class x y text-anchor');check(e.get('class') in ['head','laneLabel','node-label','node-meta','node-stereotype','node-member','node-member-focus','node-step','guard','meta']+C['annotations'],'TEXT_CLASS',id)
             elif t=='use':attrs(e,'class href x y width height');check(c=={'component-icon'} and e.get('href','').removeprefix('#') in seen_icons and e.get('href','').startswith('#'),'ICON_REF',id)
-            elif t=='line':attrs(e,'class x1 x2 y1 y2');check(c=={'member-divider'} and g.get('id') in groups and cls(g.find(NS+'rect'))=={'node-surface','classifier'},'DIVIDER_CLASS',id)
+            elif t=='line':attrs(e,'class x1 x2 y1 y2');check(c=={'member-divider'} and g.get('id') in groups and cls(g.find(NS+'rect'))=={'node-surface','classifier'} or c=={'final-cross'} and kind=='flow-final' or c=={'comment-fold'} and kind=='comment','DIVIDER_CLASS',id)
             elif t=='path':
                 attrs(e,'class d marker-end');flow=g.get('data-kind');expected_marker=flow if flow in marker_shapes else 'arrow';check(c=={'edge-path'} and e.get('marker-end') in (None,f'url(#{expected_marker})') and (e.get('marker-end') is None or expected_marker in marker_ids),'PATH_CLASS',id)
             else:check(False,'ELEMENT',t)

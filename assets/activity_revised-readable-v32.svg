@@ -1,6 +1,4 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" width="939.0733309" height="1057.27836556" viewBox="0 0 939.0733309 1057.27836556" role="img" aria-label="신발 가격비교 시스템의 시장 가격 수집, 식별, 반영과 비동기 정합성 UML 활동 다이어그램">
-  <defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="960" viewBox="0 0 972 960" role="img" aria-label="신발 가격비교 시스템의 시장 가격 수집, 식별, 반영과 비동기 정합성 UML 활동 다이어그램"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
   --color-paper: #ffffff;
   --color-paper-2: #ececec;
@@ -217,170 +215,126 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 
 /* Non-directional model context, not a UML call or implementation dependency. */
 .flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
-</style></defs>
-<rect class="diagram-paper" width="939.0733309" height="1057.27836556"/>
 
-  <g id="partition-collector" data-uml-type="ActivityPartition" class="diagram-container">
-    <rect x="26.26778548" y="13.13389274" width="282.37869391" height="143.8161255" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/>
-    <path d="M26.26778548 49.25209777 H308.64647939" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-    <text x="38.74498358" y="39.0733309" text-anchor="start" class="head">Collector</text>
-  </g>
-  <g id="partition-market" data-uml-type="ActivityPartition" class="diagram-container">
-    <rect x="328.3473185" y="13.13389274" width="282.37869391" height="143.8161255" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/>
-    <path d="M328.3473185 49.25209777 H610.7260124" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-    <text x="340.8245166" y="39.0733309" text-anchor="start" class="head">«external» 외부 시장</text>
-  </g>
-  <g id="partition-product" data-uml-type="ActivityPartition" class="diagram-container">
-    <rect x="26.26778548" y="172.71068953" width="282.37869391" height="866.83692083" class="container-surface" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="var(--stroke-default)"/>
-    <path d="M26.26778548 208.82889456 H308.64647939" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-    <text x="38.74498358" y="198.65012769" text-anchor="start" class="head">Product</text>
-  </g>
-  <g id="partition-integration" data-uml-type="ActivityPartition" class="diagram-container">
-    <rect x="328.3473185" y="172.71068953" width="282.37869391" height="866.83692083" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/>
-    <path d="M328.3473185 208.82889456 H610.7260124" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-    <text x="340.8245166" y="198.65012769" text-anchor="start" class="head">Integration</text>
-  </g>
-  <g id="partition-opportunity" data-uml-type="ActivityPartition" class="diagram-container">
-    <rect x="630.42685151" y="172.71068953" width="282.37869391" height="866.83692083" class="container-surface" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="var(--stroke-default)"/>
-    <path d="M630.42685151 208.82889456 H912.80554542" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-    <text x="642.90404962" y="198.65012769" text-anchor="start" class="head">Opportunity</text>
-  </g>
-  <g id="start" data-uml-type="InitialNode" class="diagram-node theme-neutral">
-    <circle cx="167.45713243" cy="65.01276906" r="7.22364101" class="initial"/>
-  </g>
-  <g id="fetch" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="72.23641007" y="95.877417" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="167.45713243" y="116.69463699" text-anchor="middle" class="node-label">구매/판매시장</text>
-    <text x="167.45713243" y="138.7595768" text-anchor="middle" class="node-label">가격 수집</text>
-  </g>
-  <g id="fetch-input" data-uml-type="InputPin" class="diagram-node theme-neutral">
-    <rect x="260.70777089" y="115.57825611" width="10.50711419" height="12.4771981" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="var(--stroke-default)"/>
-  </g>
-  <g id="market-data" data-uml-type="ObjectNode" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="95.877417" width="190.44144473" height="49.90879241" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="var(--stroke-default)"/>
-    <text x="469.53666545" y="116.69463699" text-anchor="middle" class="node-label">구매/판매시장</text>
-    <text x="469.53666545" y="138.7595768" text-anchor="middle" class="node-label">가격 데이터</text>
-  </g>
-  <g id="identify" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="72.23641007" y="223.27617658" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="167.45713243" y="244.09339657" text-anchor="middle" class="node-label">상품번호/사이즈</text>
-    <text x="167.45713243" y="266.15833637" text-anchor="middle" class="node-label">식별</text>
-  </g>
-  <g id="fresh" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="167.45713243,302.73622765 258.08099234,355.27179861 167.45713243,407.80736957 76.83327253,355.27179861" class="decision" stroke-linejoin="round"/>
-    <text x="167.45713243" y="351.1346224" text-anchor="middle" class="node-label">기존 수집이</text>
-    <text x="167.45713243" y="373.1995622" text-anchor="middle" class="node-label">같거나 최신?</text>
-  </g>
-  <g id="stale-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="42.02845677" cy="355.27179861" r="7.55198833" class="final-ring"/>
-    <path d="M38.67931412 351.92265596 L45.37759942 358.62094126 M38.67931412 358.62094126 L45.37759942 351.92265596" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
-  </g>
-  <g id="save" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="72.23641007" y="432.76176578" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="167.45713243" y="464.61145567" text-anchor="middle" class="node-label">상품 정보 저장</text>
-  </g>
-  <g id="request" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="223.27617658" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="244.09339657" text-anchor="middle" class="node-label">수익 비교에</text>
-    <text x="469.53666545" y="266.15833637" text-anchor="middle" class="node-label">가격 반영 요청</text>
-  </g>
-  <g id="apply" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="223.27617658" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="244.09339657" text-anchor="middle" class="node-label">비교용 구매가/</text>
-    <text x="771.61619847" y="266.15833637" text-anchor="middle" class="node-label">판매가 갱신</text>
-  </g>
-  <g id="applied" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="771.61619847,285.18496899 862.24005837,337.72053995 771.61619847,390.25611091 680.99233856,337.72053995" class="decision" stroke-linejoin="round"/>
-    <text x="771.61619847" y="333.58336374" text-anchor="middle" class="node-label">가격 반영</text>
-    <text x="771.61619847" y="355.64830354" text-anchor="middle" class="node-label">성공?</text>
-  </g>
-  <g id="fail" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="312.76614374" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="333.58336374" text-anchor="middle" class="node-label">가격 반영 실패</text>
-    <text x="469.53666545" y="355.64830353" text-anchor="middle" class="node-label">작업 취소</text>
-  </g>
-  <g id="fail-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="342.79460051" cy="337.72053995" r="7.55198833" class="final-ring"/>
-    <path d="M339.44545786 334.3713973 L346.14374316 341.0696826 M339.44545786 341.0696826 L346.14374316 334.3713973" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
-  </g>
-  <g id="approval" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="167.45713243,514.46442905 258.08099234,567 167.45713243,619.53557096 76.83327253,567" class="decision" stroke-linejoin="round"/>
-    <text x="167.45713243" y="562.86282379" text-anchor="middle" class="node-label">요청 상품이</text>
-    <text x="167.45713243" y="584.92776359" text-anchor="middle" class="node-label">여전히 최신?</text>
-  </g>
-  <g id="cancel" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="578.12987961" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="598.9470996" text-anchor="middle" class="node-label">가격 변경</text>
-    <text x="469.53666545" y="621.0120394" text-anchor="middle" class="node-label">취소 요청</text>
-  </g>
-  <g id="comp" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="771.61619847,550.54870486 862.24005837,603.08427582 771.61619847,655.61984678 680.99233856,603.08427582" class="decision" stroke-linejoin="round"/>
-    <text x="771.61619847" y="598.94709961" text-anchor="middle" class="node-label">취소 대상</text>
-    <text x="771.61619847" y="621.0120394" text-anchor="middle" class="node-label">현재 적용?</text>
-  </g>
-  <g id="keep-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="899.67165268" cy="603.08427582" r="7.55198833" class="final-ring"/>
-    <path d="M896.32251003 599.73513317 L903.02079533 606.43341847 M896.32251003 606.43341847 L903.02079533 599.73513317" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
-  </g>
-  <g id="restore" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="667.61984678" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="688.43706678" text-anchor="middle" class="node-label">변경 전 가격</text>
-    <text x="771.61619847" y="710.50200658" text-anchor="middle" class="node-label">복원</text>
-  </g>
-  <g id="restore-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="899.67165268" cy="692.57424299" r="7.55198833" class="final-ring"/>
-    <path d="M896.32251003 689.22510034 L903.02079533 695.92338564 M896.32251003 695.92338564 L903.02079533 689.22510034" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
-  </g>
-  <g id="approved" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="877.82123313" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="898.63845312" text-anchor="middle" class="node-label">반영 승인 및</text>
-    <text x="469.53666545" y="920.70339292" text-anchor="middle" class="node-label">수익 비교 요청</text>
-  </g>
-  <g id="compare" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="877.82123313" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="898.63845312" text-anchor="middle" class="node-label">동일 상품/사이즈</text>
-    <text x="771.61619847" y="920.70339292" text-anchor="middle" class="node-label">유효 가격 비교</text>
-  </g>
-  <g id="commit" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="939.73002554" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="960.54724553" text-anchor="middle" class="node-label">수익 결과 및</text>
-    <text x="771.61619847" y="982.61218533" text-anchor="middle" class="node-label">알림 요청 저장</text>
-  </g>
-  <g id="commit-end" data-uml-type="ActivityFinalNode" class="diagram-node theme-neutral">
-    <circle cx="771.61619847" cy="1021.16016053" r="7.55198833" class="final-ring"/>
-    <circle cx="771.61619847" cy="1021.16016053" r="4.20284568" class="final-core"/>
-  </g>
-  <g id="pivot-note" data-uml-type="Comment">
-    <path d="M357.24188252 937.75994163 H564.75738781 L577.23458592 950.23713973 V992.92229113 H357.24188252 Z M564.75738781 937.75994163 V950.23713973 H577.23458592" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
-    <text x="367.09230208" y="961.20394017" text-anchor="start" class="meta">피봇 트랜잭션</text>
-    <text x="367.09230208" y="983.26887997" text-anchor="start" class="meta">결과/요청 확정</text>
-  </g>
-  <g class="diagram-edge"><polyline id="e-data" data-source="fetch-input" data-target="market-data" points="374.31594309,120.83181321 271.21488508,120.83181321" data-uml-type="ObjectFlow" class="edge-path"/></g>
-  <polygon id="e-data-fixed-arrowhead" points="278.43852609,116.89164538 271.21488508,120.83181321 278.43852609,124.77198103" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-start" data-source="start" data-target="fetch" points="167.45713243,72.23641007 167.45713243,95.877417" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-start-fixed-arrowhead" points="163.51696461,88.65377599 167.45713243,95.877417 171.39730026,88.65377599" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fetch-identify" data-source="fetch" data-target="identify" points="167.45713243,145.78620941 167.45713243,223.27617658" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-fetch-identify-fixed-arrowhead" points="163.51696461,216.05253557 167.45713243,223.27617658 171.39730026,216.05253557" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-identify-fresh" data-source="identify" data-target="fresh" points="167.45713243,273.18496899 167.45713243,302.73622765" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-identify-fresh-fixed-arrowhead" points="163.51696461,295.51258665 167.45713243,302.73622765 171.39730026,295.51258665" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fresh-end" data-source="fresh" data-target="stale-end" points="76.83327253,355.27179861 49.58044509,355.27179861" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-fresh-end-fixed-arrowhead" points="56.8040861,351.33163079 49.58044509,355.27179861 56.8040861,359.21196644" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fresh-save" data-source="fresh" data-target="save" points="167.45713243,407.80736957 167.45713243,432.76176578" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-fresh-save-fixed-arrowhead" points="163.51696461,425.53812477 167.45713243,432.76176578 171.39730026,425.53812477" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-save-request" data-source="save" data-target="request" points="262.6778548,457.71616199 318.49689894,457.71616199 318.49689894,248.23057278 374.31594309,248.23057278" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-save-request-fixed-arrowhead" points="367.09230208,252.17074061 374.31594309,248.23057278 367.09230208,244.29040495" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-request-apply" data-source="request" data-target="apply" points="564.75738782,248.23057278 676.3954761,248.23057278" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-request-apply-fixed-arrowhead" points="669.17183509,252.17074061 676.3954761,248.23057278 669.17183509,244.29040495" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-apply-decision" data-source="apply" data-target="applied" points="771.61619847,273.18496899 771.61619847,285.18496899" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-apply-decision-fixed-arrowhead" points="767.67603064,277.96132798 771.61619847,285.18496899 775.5563663,277.96132798" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-fail" data-source="applied" data-target="fail" points="680.99233856,337.72053995 564.75738782,337.72053995" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-applied-fail-fixed-arrowhead" points="571.98102883,333.78037212 564.75738782,337.72053995 571.98102883,341.66070778" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fail-end" data-source="fail" data-target="fail-end" points="374.31594309,337.72053995 350.34658884,337.72053995" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-fail-end-fixed-arrowhead" points="357.57022985,333.78037212 350.34658884,337.72053995 357.57022985,341.66070778" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-approval" data-source="applied" data-target="approval" data-uml-type="ControlFlow" points="771.61619847,390.25611091 771.61619847,505 285,505 285,567 258.08099234,567" class="edge-path"/></g><polygon id="e-applied-approval-fixed-arrowhead" points="265.30463335,563.05983217 258.08099234,567 265.30463335,570.94016783" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-cancel" data-source="approval" data-target="cancel" points="212.76906238,593.26778548 318.49689894,593.26778548 318.49689894,603.08427582 374.31594309,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-approval-cancel-fixed-arrowhead" points="367.09230208,607.02444365 374.31594309,603.08427582 367.09230208,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-cancel-comp" data-source="cancel" data-target="comp" points="564.75738782,603.08427582 680.99233856,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-cancel-comp-fixed-arrowhead" points="673.76869755,607.02444365 680.99233856,603.08427582 673.76869755,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-keep" data-source="comp" data-target="keep-end" points="862.24005837,603.08427582 892.11966436,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-comp-keep-fixed-arrowhead" points="884.89602335,607.02444365 892.11966436,603.08427582 884.89602335,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-restore" data-source="comp" data-target="restore" points="771.61619847,655.61984678 771.61619847,667.61984678" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-comp-restore-fixed-arrowhead" points="767.67603064,660.39620576 771.61619847,667.61984678 775.5563663,660.39620576" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-restore-end" data-source="restore" data-target="restore-end" points="866.83692083,692.57424298 892.11966436,692.57424298" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-restore-end-fixed-arrowhead" points="884.89602335,696.51441081 892.11966436,692.57424298 884.89602335,688.63407515" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-approved" data-source="approval" data-target="approved" data-uml-type="ControlFlow" points="167.45713243,619.53557095 167.45713243,902.77562933 374.31594309,902.77562933" class="edge-path"/></g><polygon id="e-approval-approved-fixed-arrowhead" points="367.09230208,906.71579716 374.31594309,902.77562933 367.09230208,898.83546151" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approved-compare" data-source="approved" data-target="compare" points="564.75738782,902.77562933 676.3954761,902.77562933" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-approved-compare-fixed-arrowhead" points="669.17183509,906.71579716 676.3954761,902.77562933 669.17183509,898.83546151" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-compare-commit" data-source="compare" data-target="commit" points="771.61619847,927.73002554 771.61619847,939.73002554" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-compare-commit-fixed-arrowhead" points="767.67603064,932.50638453 771.61619847,939.73002554 775.5563663,932.50638453" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-commit-end" data-source="commit" data-target="commit-end" points="771.61619847,989.63881795 771.61619847,1013.6081722" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-commit-end-fixed-arrowhead" points="767.67603065,1006.38453119 771.61619847,1013.6081722 775.55636629,1006.38453119" class="arrow-marker"/><polyline id="pivot-link" data-source="pivot-note" data-target="commit" points="577.23458592,965.34111638 676.3954761,965.34111638" stroke-dasharray="7 7" data-uml-type="CommentLink" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
-  <text id="guard-e-fresh-end" x="57.13243342" y="334.91426487" text-anchor="middle" class="guard">[예]</text>
-  <text id="guard-e-fresh-save" x="211.45567311" y="421.59795695" text-anchor="middle" class="guard">[아니오]</text>
-  <text id="guard-e-applied-fail" x="615.32287486" y="323.72053995" text-anchor="middle" class="guard">[실패]</text>
-  <text id="guard-e-applied-approval" x="814.30134987" y="418.25611091" text-anchor="middle" class="guard">[성공]</text>
-  <text id="guard-e-approval-cancel" x="344" y="589.08427582" text-anchor="middle" class="guard">[거절]</text>
-  <text id="guard-e-comp-keep" x="876.68734039" y="588.08427582" text-anchor="middle" class="guard">[다름]</text>
-  <text id="guard-e-comp-restore" x="817.58482306" y="662.61984678" text-anchor="middle" class="guard">[같음]</text>
-  <text id="guard-e-approval-approved" x="202.91864283" y="761.15560014" text-anchor="middle" class="guard">[승인]</text>
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker></defs>
+<rect class="diagram-paper" width="972" height="960"/>
+<g id="partition-collector" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(16 16)"><rect class="container-surface lane" width="454" height="146"/></g>
+<g id="partition-market" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(502 16)"><rect class="container-surface lane" width="454" height="146"/></g>
+<g id="partition-product" class="diagram-container kind-partition theme-blue layout-stretch" data-kind="partition" data-parent="" transform="translate(16 178)"><rect class="container-surface lane" width="292" height="766"/></g>
+<g id="partition-integration" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(340 178)"><rect class="container-surface lane" width="292" height="766"/></g>
+<g id="partition-opportunity" class="diagram-container kind-partition theme-green layout-stretch" data-kind="partition" data-parent="" transform="translate(664 178)"><rect class="container-surface lane" width="292" height="766"/></g>
+<g id="e-data" class="diagram-edge flow-object" data-source="market-data" data-target="fetch-input" data-kind="object"><path class="edge-path" d="M 629 120 L 357 120" marker-end="url(#arrow)"/>
+</g>
+<g id="e-start" class="diagram-edge flow-control" data-source="start" data-target="fetch" data-kind="control"><path class="edge-path" d="M 243 82 L 243 94" marker-end="url(#arrow)"/>
+</g>
+<g id="e-fetch-identify" class="diagram-edge flow-control" data-source="fetch" data-target="identify" data-kind="control"><path class="edge-path" d="M 243 146 L 162 226" marker-end="url(#arrow)"/>
+</g>
+<g id="e-identify-fresh" class="diagram-edge flow-control" data-source="identify" data-target="fresh" data-kind="control"><path class="edge-path" d="M 162 278 L 162 290" marker-end="url(#arrow)"/>
+</g>
+<g id="e-fresh-end" class="diagram-edge flow-control" data-source="fresh" data-target="stale-end" data-kind="control"><path class="edge-path" d="M 62 335 L 50 335" marker-end="url(#arrow)"/>
+<text class="guard" x="56" y="324" text-anchor="middle">[예]</text>
+</g>
+<g id="e-fresh-save" class="diagram-edge flow-control" data-source="fresh" data-target="save" data-kind="control"><path class="edge-path" d="M 162 380 L 162 416" marker-end="url(#arrow)"/>
+<text class="guard" x="174" y="403" text-anchor="start">[아니오]</text>
+</g>
+<g id="e-save-request" class="diagram-edge flow-control" data-source="save" data-target="request" data-kind="control"><path class="edge-path" d="M 262 442 H 324 V 252 H 386" marker-end="url(#arrow)"/>
+</g>
+<g id="e-request-apply" class="diagram-edge flow-control" data-source="request" data-target="apply" data-kind="control"><path class="edge-path" d="M 586 252 L 710 252" marker-end="url(#arrow)"/>
+</g>
+<g id="e-apply-decision" class="diagram-edge flow-control" data-source="apply" data-target="applied" data-kind="control"><path class="edge-path" d="M 810 278 L 810 290" marker-end="url(#arrow)"/>
+</g>
+<g id="e-applied-fail" class="diagram-edge flow-control" data-source="applied" data-target="fail" data-kind="control"><path class="edge-path" d="M 710 335 L 586 335" marker-end="url(#arrow)"/>
+<text class="guard" x="648" y="324" text-anchor="middle">[실패]</text>
+</g>
+<g id="e-fail-end" class="diagram-edge flow-control" data-source="fail" data-target="fail-end" data-kind="control"><path class="edge-path" d="M 386 335 L 374 335" marker-end="url(#arrow)"/>
+</g>
+<g id="e-applied-approval" class="diagram-edge flow-control" data-source="applied" data-target="approval" data-kind="control"><path class="edge-path" d="M 810 380 V 488 H 162 V 504" marker-end="url(#arrow)"/>
+<text class="guard" x="486" y="477" text-anchor="middle">[성공]</text>
+</g>
+<g id="e-approval-cancel" class="diagram-edge flow-control" data-source="approval" data-target="cancel" data-kind="control"><path class="edge-path" d="M 262 549 L 386 549" marker-end="url(#arrow)"/>
+<text class="guard" x="324" y="538" text-anchor="middle">[거절]</text>
+</g>
+<g id="e-cancel-comp" class="diagram-edge flow-control" data-source="cancel" data-target="comp" data-kind="control"><path class="edge-path" d="M 586 549 L 710 549" marker-end="url(#arrow)"/>
+</g>
+<g id="e-comp-keep" class="diagram-edge flow-control" data-source="comp" data-target="keep-end" data-kind="control"><path class="edge-path" d="M 910 549 L 922 549" marker-end="url(#arrow)"/>
+<text class="guard" x="916" y="538" text-anchor="middle">[다름]</text>
+</g>
+<g id="e-comp-restore" class="diagram-edge flow-control" data-source="comp" data-target="restore" data-kind="control"><path class="edge-path" d="M 810 594 L 810 606" marker-end="url(#arrow)"/>
+<text class="guard" x="822" y="605" text-anchor="start">[같음]</text>
+</g>
+<g id="e-restore-end" class="diagram-edge flow-control" data-source="restore" data-target="restore-end" data-kind="control"><path class="edge-path" d="M 910 632 L 922 632" marker-end="url(#arrow)"/>
+</g>
+<g id="e-approval-approved" class="diagram-edge flow-control" data-source="approval" data-target="approved" data-kind="control"><path class="edge-path" d="M 162 594 L 162 792 Q 162 808 178 808 L 386 808" marker-end="url(#arrow)"/>
+<text class="guard" x="274" y="797" text-anchor="middle">[승인]</text>
+</g>
+<g id="e-approved-compare" class="diagram-edge flow-control" data-source="approved" data-target="compare" data-kind="control"><path class="edge-path" d="M 586 808 L 710 808" marker-end="url(#arrow)"/>
+</g>
+<g id="e-compare-commit" class="diagram-edge flow-control" data-source="compare" data-target="commit" data-kind="control"><path class="edge-path" d="M 810 834 L 810 846" marker-end="url(#arrow)"/>
+</g>
+<g id="e-commit-end" class="diagram-edge flow-control" data-source="commit" data-target="commit-end" data-kind="control"><path class="edge-path" d="M 810 898 L 810 910" marker-end="url(#arrow)"/>
+</g>
+<g id="pivot-link" class="diagram-edge flow-comment" data-source="pivot-note" data-target="commit" data-kind="comment"><path class="edge-path" d="M 586 872 L 710 872"/>
+</g>
+<g class="container-header header-lane theme-neutral" data-owner="partition-collector" transform="translate(16 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">Collector</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="partition-market" transform="translate(502 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">«external» 외부 시장</text></g>
+<g class="container-header header-lane theme-blue" data-owner="partition-product" transform="translate(16 178)"><text class="laneLabel" x="16" y="32" text-anchor="start">Product</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="partition-integration" transform="translate(340 178)"><text class="laneLabel" x="16" y="32" text-anchor="start">Integration</text></g>
+<g class="container-header header-lane theme-green" data-owner="partition-opportunity" transform="translate(664 178)"><text class="laneLabel" x="16" y="32" text-anchor="start">Opportunity</text></g>
+<g id="start" class="diagram-node kind-initial theme-neutral" data-kind="initial" data-parent="partition-collector" transform="translate(234 64)"><circle class="node-surface initial" cx="9" cy="9" r="9"/></g>
+<g id="fetch" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-collector" transform="translate(143 94)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">구매/판매시장</text><text class="node-label" x="100" y="43" text-anchor="middle">가격 수집</text></g>
+<g id="fetch-input" class="diagram-node kind-pin theme-neutral" data-kind="pin" data-parent="partition-collector" transform="translate(343 113)"><rect class="node-surface pin" width="14" height="14"/></g>
+<g id="market-data" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="partition-market" transform="translate(629 94)"><rect class="node-surface object" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">구매/판매시장</text><text class="node-label" x="100" y="43" text-anchor="middle">가격 데이터</text></g>
+<g id="identify" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-product" transform="translate(62 226)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">상품번호/사이즈</text><text class="node-label" x="100" y="43" text-anchor="middle">식별</text></g>
+<g id="fresh" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="partition-product" transform="translate(62 290)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="40" text-anchor="middle">기존 수집이</text><text class="node-label" x="100" y="62" text-anchor="middle">같거나 최신?</text></g>
+<g id="stale-end" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="partition-product" transform="translate(32 326)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
+<g id="save" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-product" transform="translate(62 416)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="32" text-anchor="middle">상품 정보 저장</text></g>
+<g id="request" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-integration" transform="translate(386 226)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">수익 비교에</text><text class="node-label" x="100" y="43" text-anchor="middle">가격 반영 요청</text></g>
+<g id="apply" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-opportunity" transform="translate(710 226)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">비교용 구매가/</text><text class="node-label" x="100" y="43" text-anchor="middle">판매가 갱신</text></g>
+<g id="applied" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="partition-opportunity" transform="translate(710 290)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="40" text-anchor="middle">가격 반영</text><text class="node-label" x="100" y="62" text-anchor="middle">성공?</text></g>
+<g id="fail" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-integration" transform="translate(386 309)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">가격 반영 실패</text><text class="node-label" x="100" y="43" text-anchor="middle">작업 취소</text></g>
+<g id="fail-end" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="partition-integration" transform="translate(356 326)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
+<g id="approval" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="partition-product" transform="translate(62 504)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="40" text-anchor="middle">요청 상품이</text><text class="node-label" x="100" y="62" text-anchor="middle">여전히 최신?</text></g>
+<g id="cancel" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-integration" transform="translate(386 523)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">가격 변경</text><text class="node-label" x="100" y="43" text-anchor="middle">취소 요청</text></g>
+<g id="comp" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="partition-opportunity" transform="translate(710 504)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="40" text-anchor="middle">취소 대상</text><text class="node-label" x="100" y="62" text-anchor="middle">현재 적용?</text></g>
+<g id="keep-end" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="partition-opportunity" transform="translate(922 540)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
+<g id="restore" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-opportunity" transform="translate(710 606)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">변경 전 가격</text><text class="node-label" x="100" y="43" text-anchor="middle">복원</text></g>
+<g id="restore-end" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="partition-opportunity" transform="translate(922 623)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
+<g id="approved" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-integration" transform="translate(386 782)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">반영 승인 및</text><text class="node-label" x="100" y="43" text-anchor="middle">수익 비교 요청</text></g>
+<g id="compare" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-opportunity" transform="translate(710 782)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">동일 상품/사이즈</text><text class="node-label" x="100" y="43" text-anchor="middle">유효 가격 비교</text></g>
+<g id="commit" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="partition-opportunity" transform="translate(710 846)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="21" text-anchor="middle">수익 결과 및</text><text class="node-label" x="100" y="43" text-anchor="middle">알림 요청 저장</text></g>
+<g id="commit-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="partition-opportunity" transform="translate(801 910)"><circle class="node-surface final-ring" cx="9" cy="9" r="9"/><circle class="final-core" cx="9" cy="9" r="5.4"/></g>
+<g id="pivot-note" class="diagram-node kind-comment theme-neutral" data-kind="comment" data-parent="partition-integration" transform="translate(386 846)"><polygon class="node-surface comment" points="0,0 186,0 200,14 200,52 0,52"/><line class="comment-fold" x1="186" y1="0" x2="186" y2="14"/><line class="comment-fold" x1="186" y1="14" x2="200" y2="14"/><text class="node-label" x="100" y="21" text-anchor="middle">피봇 트랜잭션</text><text class="node-label" x="100" y="43" text-anchor="middle">결과/요청 확정</text></g>
 </svg>

@@ -30,7 +30,7 @@ def validate(m):
             require(n['kind']=='component' and n.get('size')=='classifier' and bool(n.get('meta')) and all(isinstance(v,str) and v for v in n.get('members',[])) and isinstance(n.get('members',[]),list),'classifier content')
             require(n.get('step') is None or type(n['step']) is int and n['step']>0,'classifier step')
             require('focusMember' not in n or type(n['focusMember']) is int and 0<=n['focusMember']<len(n.get('members',[])),'classifier emphasized member')
-        else:require('members' not in n and 'step' not in n and 'focusMember' not in n and '\n' not in n['label'],'classifier-only content')
+        else:require('members' not in n and 'step' not in n and 'focusMember' not in n and ('\n' not in n['label'] or n['kind'] in ('action','decision','object','comment')),'node content')
         require(re.fullmatch(r'[\w-]+',n['id']) and n['style'] in CONTRACT['types'].get(n['kind'],[]) and n.get('theme','neutral') in CONTRACT['themes'],'node type/theme')
         require(not n.get('icon') or n['icon'] in ICONS,'icon')
         require(n.get('parent') is None or n['parent'] in nodes,'parent')
@@ -64,7 +64,8 @@ def validate(m):
         elif 'slot' in item:
             keys(item,'slot');require(item['slot'] in CONTRACT['sizes'],'slot')
         else:
-            keys(item,'layout items align gap flow branch')
+            keys(item,'layout items align gap flow branch track')
+            require('track' not in item or item['layout']=='row' and item['track'] in CONTRACT['tracks'],'row track')
             require(item['layout'] in ('row','column') and item.get('align','center') in CONTRACT['align'] and item.get('gap','normal') in CONTRACT['gap'] and all(type(item.get(k,False)) is bool for k in ('flow','branch')),'layout')
             for child in item['items']:visit(child,ancestors)
     visit(m['layout']);require(sorted(seen)==sorted(nodes),'layout must contain each node once')
@@ -80,8 +81,9 @@ def measure(page,m,nodes):
             if item.get('gap','normal')!='normal':cl.append('gap-'+item['gap'])
             if item.get('flow'):cl.append('layout-flow')
             if item.get('branch'):cl.append('layout-branch')
+            if item.get('track'):cl.append('track-'+item['track'])
             return f'<div class="{" ".join(cl)}">'+''.join(element(c) for c in item['items'])+'</div>'
-        n=nodes[item['node']];id=n['id'];label=escape(n['label']);meta=escape(n.get('meta',''));icon=n.get('icon')
+        n=nodes[item['node']];id=n['id'];label='<br>'.join(escape(v) for v in n['label'].split('\n'));meta=escape(n.get('meta',''));icon=n.get('icon')
         if 'content' in item:
             return f'<div data-box="{id}" class="layout-container{" layout-stretch" if item.get("stretch") else ""}"><div class="layout-header" data-head="{id}">'+('<span class="header-slot"></span>' if icon else '')+f'<span>{label}</span>'+ (f'<span class="header-detail">{meta}</span>' if meta else '')+'</div>'+element(item['content'])+'</div>'
         cl='layout-cell'+(' align-inset' if item.get('inset')=='outer' else ' layout-inset-inner' if item.get('inset')=='inner' else '')+(' slot-'+item['slotSize'] if 'slotSize' in item else '')
@@ -141,15 +143,29 @@ def render(page,m):
                 divider=np+px('classifier-detail-line')+px('classifier-gap')+len(label.splitlines())*px('classifier-line')+px('classifier-gap')
                 q.append(f'<line class="member-divider" x1="0" x2="{bw:g}" y1="{divider:g}" y2="{divider:g}"/>')
                 for i,line in enumerate(n['members']):q.append(text(line,np,divider+1+px('classifier-gap')+px('font-meta')+i*px('classifier-detail-line'),'node-member-focus' if i==n.get('focusMember') else 'node-member'))
-        elif kind in ('initial','final'):
-            q.append(f'<circle class="node-surface {"initial" if kind=="initial" else "final-ring"}" cx="{bw/2:g}" cy="{bh/2:g}" r="{min(bw,bh)/2:g}"/>')
+        elif kind in ('initial','final','flow-final'):
+            q.append(f'<circle class="node-surface {"initial" if kind=="initial" else "flow-final" if kind=="flow-final" else "final-ring"}" cx="{bw/2:g}" cy="{bh/2:g}" r="{min(bw,bh)/2:g}"/>')
+            if kind=='flow-final':
+                r=min(bw,bh)/4
+                for sign in (1,-1):q.append(f'<line class="final-cross" x1="{bw/2-r:g}" y1="{bh/2-sign*r:g}" x2="{bw/2+r:g}" y2="{bh/2+sign*r:g}"/>')
             if kind=='final':q.append(f'<circle class="final-core" cx="{bw/2:g}" cy="{bh/2:g}" r="{min(bw,bh)*.3:g}"/>')
-        elif kind=='decision':q.extend([f'<polygon class="node-surface decision" points="0,{bh/2:g} {bw/2:g},0 {bw:g},{bh/2:g} {bw/2:g},{bh:g}"/>',text(label,bw/2,bh/2+6,'node-label','middle')])
+        elif kind=='decision':
+            q.append(f'<polygon class="node-surface decision" points="0,{bh/2:g} {bw/2:g},0 {bw:g},{bh/2:g} {bw/2:g},{bh:g}"/>')
+            lines=label.splitlines()
+            for i,line in enumerate(lines):q.append(text(line,bw/2,bh/2+6+(i-(len(lines)-1)/2)*px('activity-line'),'node-label','middle'))
+        elif kind=='pin':q.append(f'<rect class="node-surface pin" width="{bw:g}" height="{bh:g}"/>')
+        elif kind=='comment':
+            fold=px('size-pin')
+            q.append(f'<polygon class="node-surface comment" points="0,0 {bw-fold:g},0 {bw:g},{fold:g} {bw:g},{bh:g} 0,{bh:g}"/>')
+            q.append(f'<line class="comment-fold" x1="{bw-fold:g}" y1="0" x2="{bw-fold:g}" y2="{fold:g}"/><line class="comment-fold" x1="{bw-fold:g}" y1="{fold:g}" x2="{bw:g}" y2="{fold:g}"/>')
+            lines=label.splitlines()
+            for i,line in enumerate(lines):q.append(text(line,bw/2,bh/2+6+(i-(len(lines)-1)/2)*px('activity-line'),'node-label','middle'))
         else:
             q.append(f'<rect class="node-surface {style}" width="{bw:g}" height="{bh:g}"/>');q.append(icon(ii,np,bh/2-ic/2,ic))
             left=n['size'] in ('component','endpoint','resource') or bool(ii)
             tx=np+(ic+ig if ii else 0) if left else bw/2
-            q.append(text(label,tx,bh/2+(-7 if meta else 6),'node-label','start' if left else 'middle'))
+            lines=label.splitlines()
+            for i,line in enumerate(lines):q.append(text(line,tx,bh/2+(-7 if meta else 6)+(i-(len(lines)-1)/2)*px('activity-line'),'node-label','start' if left else 'middle'))
             if meta:q.append(text(meta,tx,bh/2+21,'node-meta'))
         q.append('</g>');(out if is_container else leaves).append(''.join(q))
     for e in sorted(edges.values(),key=lambda edge:'branchFrom' in edge):
@@ -170,6 +186,8 @@ def render(page,m):
                     lx=min(sx,tx)-pad-hg if e['sourceSide']=='left' else max(sx,tx)+pad+hg
                 d=f'M {pt(s)} H {lx:g} V {ty:g} H {tx:g}'
             else:d=f'M {pt(s)} V {ly:g} H {tx:g} V {ty:g}'
+        elif route=='approach':
+            ly=ty+(-pad if e['targetSide']=='top' else pad);d=f'M {pt(s)} V {ly:g} H {tx:g} V {ty:g}'
         elif route=='return':
             y=ty-px('height-caption')-pad;r=min(px('gap-route'),abs(sx-tx)/4,max(8,(y-sy)/2));d=f'M {pt(s)} C {sx:g} {y:g} {sx-r:g} {y:g} {sx-r*2:g} {y:g} L {tx+r*2:g} {y:g} C {tx+r:g} {y:g} {tx:g} {y:g} {pt(t)}';ly=y
         elif route=='elbow':
