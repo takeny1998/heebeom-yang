@@ -128,7 +128,7 @@
 <h2>AI 생성 동적 조회를 고정 SQL 계약으로 바꿔 준비 비용 감소</h2>
 <p>AI가 DB 왕복을 줄이려고 여러 식별 조건을 하나의 동적 쿼리에 합쳤습니다. 생성 코드를 그대로 신뢰하지 않고, <strong>모듈 책임과 의존 경계를 따라 실제 SQL 생성 지점까지 추적</strong>해 왕복 감소가 DB 실행 비용까지 낮추는지 검증했습니다.</p>
 <section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단했을 때 MariaDB CPU 관측 최고치가 369%에서 3.16%로 내려간 것을 단서로 상품 처리 경로를 조사했습니다. <code>ProductCreationRequestKafkaListener</code>에서 <code>ProductMessageListener</code>로 들어가는 경계와 두 데이터 접근 구현을 확인한 뒤, <code>ArticleRepositoryImpl.findAllBoundChunk()</code>까지 병목 범위를 좁혔습니다.</p><figure class="sql-analysis-figure"><img alt="상품 메시지 소비 경계에서 애플리케이션 입력 포트와 두 데이터 접근 구현을 확인하고 ArticleRepositoryImpl.findAllBoundChunk()까지 병목을 좁힌 추적도" src="assets/srs-sql-trace-v39.svg"/><figcaption>메시지 소비 경계에서 두 데이터 접근 구현을 확인하고 실제 QueryDSL 동적 SQL 생성 지점까지 좁힌 조사 경로</figcaption></figure></section>
-<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. DB 왕복을 줄인 대신 입력마다 SQL 구조가 달라지는 비용이 커진다고 보고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">변경 전 조회 구조 (기존 포트폴리오 SQL 예시)</p><pre>SELECT DISTINCT p.id FROM product p
+<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. DB 왕복을 줄인 대신 입력마다 SQL 구조가 달라지는 비용이 커진다고 보고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">동적 SQL 조건 구조</p><pre>SELECT DISTINCT p.id FROM product p
 WHERE (
   (p.brand = ? AND EXISTS (
     SELECT 1 FROM product_code c
@@ -136,11 +136,9 @@ WHERE (
       AND LOCATE(c.code, ?) &gt; 0
   ))
   OR ...
-);</pre></div><div class="sql-evidence-card sql-plan"><p class="sql-evidence-title">당시 실행 계획의 주요 노드</p><pre>Filter: OR(EXISTS) × 32
-  Table scan on e (rows: 200,458)
-  Select #2~#33:
-    dependent subquery × 32
-      Filter: LOCATE(b.binding, ?) &gt; 0
-        Index lookup on b
-        (fk_catalog_binding_entry)</pre></div></div></section>
+);</pre></div><div class="sql-evidence-card sql-plan"><p class="sql-evidence-title">실행계획 발췌</p><pre>→ Filter: OR(EXISTS) × 32
+  → Table scan on e (estimated rows: 200,458)
+  → Select #2~#33: dependent subquery × 32
+      → Filter: LOCATE(b.binding, ?) &gt; 0
+          → Index lookup on b (fk_catalog_binding_entry)</pre></div></div></section>
 <section aria-labelledby="srs-sql-outcome" class="sql-result-block"><h3 id="srs-sql-outcome">고정 JPQL로 SQL 형상과 결과 귀속 단순화</h3><p class="sql-result-metric"><strong>입력 128개, SQL 준비 시간</strong><span>34.824ms → 0.202ms</span></p><p>고정 JPQL로 입력마다 달라지는 OR 조건 생성을 없애고, JVM에서 결과를 식별 키별로 다시 분류하던 경로도 제거했습니다. <strong>입력 128개에서 SQL 준비 시간은 34.824ms에서 0.202ms로 감소</strong>했고, 같은 조회 목적을 더 단순한 SQL 계약으로 수행하도록 바꿨습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>09 / 09</span></footer></section></article></main></body></html>
