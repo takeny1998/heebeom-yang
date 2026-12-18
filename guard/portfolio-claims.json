@@ -716,6 +716,17 @@
       "visualPages": [
         4
       ]
+    },
+    "P04-SPACING-RESTORE-001": {
+      "changeType": "operations-spacing-restore",
+      "allowedFiles": [
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
+      ]
     }
   }
 }

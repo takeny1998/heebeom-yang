@@ -82,15 +82,16 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .index-asis figure figcaption,.index-tobe figure figcaption{margin-top:.7mm;color:#526473;}
 .market-problem figure{margin:1mm 0;}
 
-.operations-lead{line-height:1.42;margin:0 0 .7mm;}
+.operations-lead{line-height:1.40;margin:0 0 1.5mm;}
 .operations-actions{flex:0 1 auto;}
-.operations-actions h3,.operations-result h3{margin:.8mm 0 .4mm;}
+.operations-actions h3{margin:.8mm 0 .4mm;}
+.operations-result h3{margin:2mm 0 1mm;}
 .operations-actions>p{line-height:1.31;margin:0 0 .45mm;}
 .ha-infra-original{margin:1.5mm 0 1.5mm;flex:0 0 auto;}
 .ha-infra-original img{width:100%;height:auto;max-height:151mm;object-fit:contain;}
 .ha-infra-original figcaption{margin-top:.45mm;color:#526473;}
 .operations-result{margin-top:.35mm;padding-top:.35mm;border-top:.7pt solid #c5d2d9;}
-.operations-result p{line-height:1.28;margin:0;}
+.operations-result p{line-height:1.40;margin:0 0 1.5mm;}
 
 .market-lead{line-height:1.45;}
 .market-architecture-figure{margin:.6mm 0 .45mm;flex:0 0 auto;}
@@ -132,8 +133,8 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 
 /* V40: OMS 변경 대응 Activity + 런타임 인프라의 역할 분리 */
 .operations-change,.operations-ha{display:flex;flex-direction:column;min-height:0;}
-.operations-change h3,.operations-ha h3{margin:.8mm 0 .45mm;}
-.operations-change>p,.operations-ha>p{line-height:1.30;margin:0 0 .45mm;}
+.operations-change h3,.operations-ha h3{margin:2mm 0 1mm;}
+.operations-change>p,.operations-ha>p{line-height:1.40;margin:0 0 1.5mm;}
 .deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
 .deployment-activity img{display:block;width:100%;height:auto;max-height:68.5mm;object-fit:contain;}
 .deployment-activity figcaption{margin-top:.25mm;color:#526473;}
@@ -142,6 +143,6 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .ha-infra-compact figcaption{margin-top:.25mm;color:#526473;}
 
 /* 운영 아키텍처의 계층별 설계 판단 */
-.operations-decisions{padding-left:5mm;margin:.6mm 0 .8mm;line-height:1.30;}
+.operations-decisions{padding-left:5mm;margin:.6mm 0 .8mm;line-height:1.40;}
 .operations-decisions li{margin:0 0 .6mm;padding-left:.4mm;}
 .operations-decisions li::marker{color:#1c5a72;}
