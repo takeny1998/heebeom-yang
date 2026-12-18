@@ -4,7 +4,9 @@
       "vpc",
       "az",
       "private",
-      "vm"
+      "vm",
+      "module",
+      "module-inner"
     ],
     "partition": [
       "lane"
@@ -12,7 +14,8 @@
     "component": [
       "component",
       "resource",
-      "endpoint"
+      "endpoint",
+      "classifier"
     ],
     "action": [
       "action"
@@ -35,7 +38,8 @@
     "green",
     "alb",
     "subnet-app",
-    "subnet-data"
+    "subnet-data",
+    "focus"
   ],
   "sizes": [
     "component",
@@ -44,7 +48,8 @@
     "action",
     "wide",
     "decision",
-    "terminal"
+    "terminal",
+    "classifier"
   ],
   "flows": [
     "http",
@@ -54,7 +59,11 @@
     "redisrep",
     "mha",
     "quorum",
-    "control"
+    "control",
+    "dependency",
+    "realization",
+    "mediated",
+    "model-context"
   ],
   "annotations": [
     "meta",
@@ -75,13 +84,15 @@
   "align": [
     "center",
     "end",
-    "bottom"
+    "bottom",
+    "start"
   ],
   "route": [
     "line",
     "curve",
     "return",
-    "elbow"
+    "elbow",
+    "orthogonal"
   ],
   "sides": [
     "left",
@@ -94,7 +105,8 @@
     "component": [
       "component",
       "resource",
-      "endpoint"
+      "endpoint",
+      "classifier"
     ],
     "action": [
       "action",

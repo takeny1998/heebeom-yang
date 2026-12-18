@@ -500,14 +500,14 @@
           "AI 생성 동적 조회를 고정 SQL 계약으로 바꿔 준비 비용 감소"
         ],
         "h3": [
-          "컨테이너 부하에서 SQL 생성 메서드까지 추적",
+          "실행 경계와 모듈 컨벤션을 활용한 병목 추적",
           "왕복 감소보다 SQL 형상 고정을 우선",
           "고정 JPQL로 SQL 형상과 결과 귀속 단순화"
         ],
         "h4": []
       },
       "assets": [
-        "assets/srs-sql-trace-v39.svg"
+        "assets/srs-module-hierarchy-restored.svg"
       ],
       "semanticClaims": [
         {
@@ -534,17 +534,17 @@
             "id": "P09-DECISION-001",
             "role": "decision",
             "anchors": [
-              "모듈 책임과 의존 경계",
-              "ArticleRepositoryImpl.findAllBoundChunk()",
-              "가변 OR 조립을 제거하는 고정 JPQL"
+              "모듈 컨벤션",
+              "SQL 생성 지점",
+              "SQL 형상 고정을 우선해 고정 JPQL"
             ]
           },
           {
             "id": "P09-RESULT-001",
             "role": "result",
             "anchors": [
-              "34.824ms에서 0.202ms",
-              "더 단순한 SQL 계약"
+              "34.824ms → 0.202ms",
+              "결과 재분류를 제거"
             ]
           }
         ]
@@ -726,6 +726,27 @@
       "requiresVisualDiff": true,
       "visualPages": [
         4
+      ]
+    },
+    "P09-MODULE-TRACE-001": {
+      "changeType": "restore-module-convention-and-sql-analysis",
+      "allowedFiles": [
+        "diagrams/contract.json",
+        "diagrams/diagram.css",
+        "diagrams/render.py",
+        "scripts/diagram_guard.py",
+        "diagrams/definitions/srs-module-hierarchy.json",
+        "assets/srs-module-hierarchy-restored.svg",
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-infrastructure-v43.svg",
+        "index.html",
+        "style.css",
+        "guard/legacy-diagrams.json",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
       ]
     }
   }

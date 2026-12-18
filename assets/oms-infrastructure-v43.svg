@@ -176,6 +176,45 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 .slot-wide { width:var(--size-wide); }
 .slot-decision { width:var(--size-decision); }
 .slot-terminal { width:92px; }
+
+/* Common UML classifier, module and dependency roles. */
+:root {
+  --size-classifier: 272px;
+  --classifier-line: 23px;
+  --classifier-detail-line: 19px;
+  --classifier-gap: 4px;
+}
+.module { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.module-inner { fill:var(--subnet-app-bg); stroke:var(--subnet-app-border); stroke-width:var(--stroke-default); }
+.header-module { --header-background:var(--az-bg); }
+.header-module-inner { --header-background:var(--subnet-app-bg); }
+.theme-focus { --component-fill:var(--db-bg); --component-stroke:var(--db-border); --component-text:var(--db-text); }
+.theme-focus .component-icon { color:var(--db-text); }
+.diagram-node > .node-stereotype { font-size:var(--font-meta); fill:var(--color-muted); }
+.diagram-node > .node-member,.diagram-node > .node-member-focus { font-size:var(--font-meta); fill:var(--component-text); }
+.diagram-node > .node-member-focus { font-weight:var(--weight-node); }
+.diagram-node > .node-step { font-size:var(--font-edge); font-weight:var(--weight-edge); fill:var(--color-accent); }
+.member-divider { stroke:var(--component-stroke); stroke-width:var(--stroke-thin); }
+.flow-dependency > .edge-path,.flow-realization > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.flow-mediated > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:3 5; }
+.uml-dependency-marker,.uml-mediated-marker { fill:none; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.uml-mediated-marker { stroke:var(--color-soft); }
+.uml-realization-marker { fill:white; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.layout-row.align-start { align-items:flex-start; }
+.layout-node.size-classifier { width:var(--size-classifier); padding:var(--node-padding); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:var(--classifier-gap); }
+.classifier-name { line-height:var(--classifier-line); }
+.classifier-stereotype,.classifier-members { font-size:var(--font-meta); font-weight:400; line-height:var(--classifier-detail-line); }
+.classifier-members { padding-top:var(--classifier-gap); border-top:1px solid transparent; }
+.classifier-stereotype { display:flex; justify-content:space-between; }
+.classifier-stereotype .step { font-size:var(--font-edge); font-weight:var(--weight-edge); }
+
+/* Shared edge branch marker uses the relation color, not a diagram-specific style. */
+:root { --junction-radius: 2.5px; }
+.edge-junction { fill:var(--flow); stroke:none; }
+.flow-mediated > .edge-junction { fill:var(--color-soft); }
+
+/* Non-directional model context, not a UML call or implementation dependency. */
+.flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
 </style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><symbol xmlns="http://www.w3.org/2000/svg" id="tabler-arrows-exchange" viewBox="0 0 24 24" class="tabler-symbol"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></symbol>
 <symbol xmlns="http://www.w3.org/2000/svg" id="tabler-box" viewBox="0 0 24 24" class="tabler-symbol"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" /></symbol>
 <symbol xmlns="http://www.w3.org/2000/svg" id="tabler-cloud" viewBox="0 0 24 24" class="tabler-symbol"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" /></symbol>

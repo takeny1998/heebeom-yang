@@ -146,3 +146,8 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-decisions{padding-left:5mm;margin:.6mm 0 .8mm;line-height:1.40;}
 .operations-decisions li{margin:0 0 .6mm;padding-left:.4mm;}
 .operations-decisions li::marker{color:#1c5a72;}
+
+/* 공통 코드 강조 역할: 글꼴 크기 변경 없음 */
+.sql-evidence-card pre .code-keyword{font-weight:700;color:#1c5a72;}
+.sql-plan pre .code-keyword{color:#e4c88d;}
+.sql-evidence{align-items:start;}

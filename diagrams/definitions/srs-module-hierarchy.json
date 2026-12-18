@@ -1,0 +1,423 @@
+{
+  "id": "srs-module-hierarchy",
+  "title": "상품 모듈 계층 및 SQL 병목 조사 대상",
+  "asset": "assets/srs-module-hierarchy-restored.svg",
+  "nodes": [
+    {
+      "id": "messaging",
+      "kind": "container",
+      "style": "module",
+      "label": "product-messaging",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "domain",
+      "kind": "container",
+      "style": "module",
+      "label": "product-domain",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "application",
+      "kind": "container",
+      "style": "module-inner",
+      "label": "product-application-service",
+      "icon": "tabler-box",
+      "parent": "domain"
+    },
+    {
+      "id": "core",
+      "kind": "container",
+      "style": "module-inner",
+      "label": "product-domain-core",
+      "icon": "tabler-box",
+      "parent": "domain"
+    },
+    {
+      "id": "data-access",
+      "kind": "container",
+      "style": "module",
+      "label": "product-data-access",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "listener",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "focus",
+      "parent": "messaging",
+      "label": "ProductCreation\nRequestKafkaListener",
+      "meta": "«Kafka 리스너»"
+    },
+    {
+      "id": "messaging-mapper",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "messaging",
+      "label": "ProductMessaging\nDataMapper",
+      "meta": "«메시징 매퍼»"
+    },
+    {
+      "id": "input-port",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "focus",
+      "parent": "application",
+      "label": "ProductMessageListener",
+      "meta": "«입력 포트»"
+    },
+    {
+      "id": "app-mapper",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "application",
+      "label": "ProductDataMapper",
+      "meta": "«애플리케이션 매퍼»"
+    },
+    {
+      "id": "input-impl",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "application",
+      "label": "ProductMessage\nListenerImpl",
+      "meta": "«입력 포트 구현»"
+    },
+    {
+      "id": "output-port",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "focus",
+      "parent": "application",
+      "label": "ArticleRepository",
+      "meta": "«출력 포트»"
+    },
+    {
+      "id": "domain-service",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "core",
+      "label": "ProductDomainService",
+      "meta": "«도메인 서비스»"
+    },
+    {
+      "id": "domain-impl",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "core",
+      "label": "ProductDomainServiceImpl",
+      "meta": "«서비스 구현»"
+    },
+    {
+      "id": "article",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "core",
+      "label": "Article",
+      "meta": "«도메인 모델»",
+      "members": [
+        "id: ArticleId",
+        "bindings: Set<BindingText>"
+      ]
+    },
+    {
+      "id": "entity",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "data-access",
+      "label": "ArticleEntity",
+      "meta": "«JPA 엔티티»",
+      "members": [
+        "articleId: UUID",
+        "brandCode: BrandCode",
+        "bindings: Set<ArticleBindingEntity>"
+      ]
+    },
+    {
+      "id": "data-mapper",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "neutral",
+      "parent": "data-access",
+      "label": "ArticleDataAccessMapper",
+      "meta": "«영속 매퍼»"
+    },
+    {
+      "id": "repo-impl",
+      "kind": "component",
+      "style": "classifier",
+      "size": "classifier",
+      "theme": "focus",
+      "parent": "data-access",
+      "label": "ArticleRepositoryImpl",
+      "meta": "«저장소 구현»",
+      "members": [
+        "+ findAllBound(keys)",
+        "- findAllBoundChunk(keys)"
+      ],
+      "focusMember": 1
+    }
+  ],
+  "edges": [
+    {
+      "id": "listener-to-messaging-mapper",
+      "source": "listener",
+      "target": "messaging-mapper",
+      "flow": "dependency",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "listener-to-input-port",
+      "source": "listener",
+      "target": "input-port",
+      "flow": "dependency",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "curve",
+      "curve": [
+        [
+          42,
+          0
+        ],
+        [
+          -42,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "input-impl-to-input-port",
+      "source": "input-impl",
+      "target": "input-port",
+      "flow": "realization",
+      "arrow": true,
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "route": "line"
+    },
+    {
+      "id": "input-impl-to-app-mapper",
+      "source": "input-impl",
+      "target": "app-mapper",
+      "flow": "mediated",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "curve",
+      "curve": [
+        [
+          0,
+          -47
+        ],
+        [
+          -16,
+          0
+        ]
+      ],
+      "branchFrom": "input-impl-to-output-port",
+      "branchAt": 0.5
+    },
+    {
+      "id": "input-impl-to-output-port",
+      "source": "input-impl",
+      "target": "output-port",
+      "flow": "mediated",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "curve",
+      "curve": [
+        [
+          12,
+          0
+        ],
+        [
+          -12,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "input-impl-to-domain-service",
+      "source": "input-impl",
+      "target": "domain-service",
+      "flow": "mediated",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "domain-impl-to-domain-service",
+      "source": "domain-impl",
+      "target": "domain-service",
+      "flow": "realization",
+      "arrow": true,
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "route": "line"
+    },
+    {
+      "id": "repo-impl-to-output-port",
+      "source": "repo-impl",
+      "target": "output-port",
+      "flow": "realization",
+      "arrow": true,
+      "sourceSide": "left",
+      "targetSide": "right",
+      "route": "curve",
+      "curve": [
+        [
+          -48,
+          0
+        ],
+        [
+          48,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "repo-impl-to-data-mapper",
+      "source": "repo-impl",
+      "target": "data-mapper",
+      "flow": "dependency",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "data-mapper-to-entity",
+      "source": "data-mapper",
+      "target": "entity",
+      "flow": "dependency",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "domain-service-model-context",
+      "source": "domain-service",
+      "target": "article",
+      "flow": "model-context",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "messaging",
+        "content": {
+          "layout": "column",
+          "items": [
+            "listener",
+            "messaging-mapper"
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      },
+      {
+        "node": "domain",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "node": "application",
+              "content": {
+                "layout": "column",
+                "items": [
+                  {
+                    "layout": "row",
+                    "items": [
+                      "input-port",
+                      "app-mapper"
+                    ],
+                    "gap": "route",
+                    "align": "center"
+                  },
+                  {
+                    "layout": "row",
+                    "items": [
+                      "input-impl",
+                      "output-port"
+                    ],
+                    "gap": "route",
+                    "align": "center"
+                  }
+                ],
+                "gap": "route"
+              },
+              "stretch": false
+            },
+            {
+              "node": "core",
+              "content": {
+                "layout": "row",
+                "items": [
+                  {
+                    "layout": "column",
+                    "items": [
+                      "domain-service",
+                      "domain-impl"
+                    ],
+                    "gap": "normal"
+                  },
+                  "article"
+                ],
+                "gap": "route",
+                "align": "center"
+              },
+              "stretch": false
+            }
+          ],
+          "gap": "normal"
+        },
+        "stretch": false
+      },
+      {
+        "node": "data-access",
+        "content": {
+          "layout": "column",
+          "items": [
+            "repo-impl",
+            "data-mapper",
+            "entity"
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      }
+    ],
+    "gap": "section",
+    "align": "center"
+  }
+}

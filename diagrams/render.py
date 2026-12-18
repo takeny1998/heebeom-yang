@@ -25,18 +25,28 @@ def validate(m):
     nodes={n['id']:n for n in m['nodes']}; edges={e['id']:e for e in m['edges']}
     require(len(nodes)==len(m['nodes']) and len(edges)==len(m['edges']) and not set(nodes)&set(edges),'duplicate id')
     for n in nodes.values():
-        keys(n,'id kind style theme label meta icon parent size')
+        keys(n,'id kind style theme label meta icon parent size members step focusMember')
+        if n['style']=='classifier':
+            require(n['kind']=='component' and n.get('size')=='classifier' and bool(n.get('meta')) and all(isinstance(v,str) and v for v in n.get('members',[])) and isinstance(n.get('members',[]),list),'classifier content')
+            require(n.get('step') is None or type(n['step']) is int and n['step']>0,'classifier step')
+            require('focusMember' not in n or type(n['focusMember']) is int and 0<=n['focusMember']<len(n.get('members',[])),'classifier emphasized member')
+        else:require('members' not in n and 'step' not in n and 'focusMember' not in n and '\n' not in n['label'],'classifier-only content')
         require(re.fullmatch(r'[\w-]+',n['id']) and n['style'] in CONTRACT['types'].get(n['kind'],[]) and n.get('theme','neutral') in CONTRACT['themes'],'node type/theme')
         require(not n.get('icon') or n['icon'] in ICONS,'icon')
         require(n.get('parent') is None or n['parent'] in nodes,'parent')
         if n['kind'] not in ('container','partition'): require(n.get('size') in CONTRACT['typeSizes'][n['kind']],'size')
     for e in edges.values():
-        keys(e,'id source target flow arrow label sourceSide targetSide sourceOffset targetOffset curve route')
+        keys(e,'id source target flow arrow label sourceSide targetSide sourceOffset targetOffset curve route branchFrom branchAt')
         require(re.fullmatch(r'[\w-]+',e['id']) and e['source'] in nodes and e['target'] in nodes and e['flow'] in CONTRACT['flows'] and type(e['arrow']) is bool,'edge')
         require(e['sourceSide'] in CONTRACT['sides'] and e['targetSide'] in CONTRACT['sides'] and e['route'] in CONTRACT['route'],'route')
         for f in ('sourceOffset','targetOffset'):
             require(type(e.get(f,0)) in (int,float),'offset')
         if e['route']=='curve': require(len(e['curve'])==2 and all(len(v)==2 and all(type(q) in (int,float) for q in v) for v in e['curve']),'curve')
+        if 'branchFrom' in e:
+            trunk=edges.get(e['branchFrom'])
+            require(trunk is not None and trunk is not e and 'branchFrom' not in trunk and trunk['route'] in ('line','curve') and all(trunk.get(k,0)==e.get(k,0) for k in ('source','sourceSide','flow')),'shared branch source')
+            require(e['route']=='curve' and type(e.get('branchAt')) in (int,float) and 0<e['branchAt']<1,'shared branch position')
+        else:require('branchAt' not in e,'branch position without trunk')
     for a in m['annotations']:
         keys(a,'id owner text className position')
         require(re.fullmatch(r'[\w-]+',a['id']) and a['owner'] in nodes.keys()|edges.keys() and a['className'] in CONTRACT['annotations'] and a['position'] in ('above','below','right'),'annotation')
@@ -75,6 +85,11 @@ def measure(page,m,nodes):
         if 'content' in item:
             return f'<div data-box="{id}" class="layout-container{" layout-stretch" if item.get("stretch") else ""}"><div class="layout-header" data-head="{id}">'+('<span class="header-slot"></span>' if icon else '')+f'<span>{label}</span>'+ (f'<span class="header-detail">{meta}</span>' if meta else '')+'</div>'+element(item['content'])+'</div>'
         cl='layout-cell'+(' align-inset' if item.get('inset')=='outer' else ' layout-inset-inner' if item.get('inset')=='inner' else '')+(' slot-'+item['slotSize'] if 'slotSize' in item else '')
+        if n['style']=='classifier':
+            head=f'<div class="classifier-stereotype"><span>{meta}</span>'+ (f'<span class="step">{n["step"]}</span>' if 'step' in n else '')+'</div>'
+            name='<div class="classifier-name">' + '<br>'.join(escape(v) for v in n['label'].splitlines()) + '</div>'
+            members='<div class="classifier-members">'+'<br>'.join(escape(v) for v in n.get('members',[]))+'</div>' if n.get('members') else ''
+            return f'<div class="{cl}"><div data-box="{id}" class="layout-node size-classifier">{head}{name}{members}</div></div>'
         return f'<div class="{cl}"><div></div><div data-box="{id}" class="layout-node size-{n["size"]}">'+('<span class="icon-slot"></span>' if icon else '')+f'<span class="label-stack"><span>{label}</span>'+ (f'<span class="detail">{meta}</span>' if meta else '')+'</span></div><div></div></div>'
     page.set_content('<style>'+CSS+'</style><body class="diagram-measure"><div class="layout-root" id="measure-root">'+element(m['layout'])+'</div>');page.evaluate('document.fonts.ready')
     return page.evaluate('''() => { const root=document.querySelector('#measure-root').getBoundingClientRect(); const box=e=>{const r=e.getBoundingClientRect(); return [r.x-root.x,r.y-root.y,r.width,r.height].map(v=>Math.round(v*100)/100)};return {canvas:[Math.ceil(root.width),Math.ceil(root.height)],nodes:Object.fromEntries([...document.querySelectorAll('[data-box]')].map(e=>[e.dataset.box,box(e)])),tokens:Object.fromEntries([...getComputedStyle(document.documentElement)].filter(k=>k.startsWith('--')).map(k=>[k,getComputedStyle(document.documentElement).getPropertyValue(k).trim()]))} }''')
@@ -88,6 +103,10 @@ def render(page,m):
         x,y,w,h=b;return {'left':(x,y+h/2+offset),'right':(x+w,y+h/2+offset),'top':(x+w/2+offset,y),'bottom':(x+w/2+offset,y+h)}[side]
     def pt(q):return ' '.join(f'{v:g}' for v in q)
     out=[f'<svg xmlns="{NS}" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{escape(m["title"])}"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>{CSS}</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker>'+''.join(ICONS[k] for k in sorted({n['icon'] for n in nodes.values() if n.get('icon')}))+'</defs>',f'<rect class="diagram-paper" width="{w}" height="{h}"/>']
+    marker_shapes={'dependency':('M1 1L10 4L1 7','uml-dependency-marker'),'realization':('M1 1L10 4L1 7Z','uml-realization-marker'),'mediated':('M1 1L10 4L1 7','uml-mediated-marker')}
+    for flow in sorted({e['flow'] for e in edges.values()} & marker_shapes.keys()):
+        d,cl=marker_shapes[flow]; marker=f'<marker id="{flow}" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="{d}" class="{cl}"/></marker>'
+        out[0]=out[0].replace('</defs>',marker+'</defs>')
     headers=[];leaves=[];edge_label_points={}
     # Preserve explicit grouping and paint order: parent first, edges, headers, leaves.
     containers=[n for n in nodes.values() if n['kind'] in ('container','partition')]
@@ -110,6 +129,18 @@ def render(page,m):
             header=f'<g class="container-header header-{style} theme-{theme}" data-owner="{id}" transform="translate({x:g} {y:g})">'+icon(ii,pad,pad,hi)+text(label,pad+(hi+hg if ii else 0),pad+hi-4,'laneLabel' if kind=='partition' else 'head')
             if meta:header+=text(meta,pad+hi+hg+px('size-resource')/3,pad+hi-5,'meta')
             headers.append(header+'</g>')
+        elif style=='classifier':
+            q.append(f'<rect class="node-surface classifier" width="{bw:g}" height="{bh:g}"/>')
+            y0=np+px('font-meta')
+            q.append(text(meta,np,y0,'node-stereotype'))
+            if 'step' in n:q.append(text(str(n['step']),bw-np,y0,'node-step','end'))
+            y0=np+px('classifier-detail-line')+px('classifier-gap')+px('font-node')
+            for line in label.splitlines():
+                q.append(text(line,np,y0,'node-label'));y0+=px('classifier-line')
+            if n.get('members'):
+                divider=np+px('classifier-detail-line')+px('classifier-gap')+len(label.splitlines())*px('classifier-line')+px('classifier-gap')
+                q.append(f'<line class="member-divider" x1="0" x2="{bw:g}" y1="{divider:g}" y2="{divider:g}"/>')
+                for i,line in enumerate(n['members']):q.append(text(line,np,divider+1+px('classifier-gap')+px('font-meta')+i*px('classifier-detail-line'),'node-member-focus' if i==n.get('focusMember') else 'node-member'))
         elif kind in ('initial','final'):
             q.append(f'<circle class="node-surface {"initial" if kind=="initial" else "final-ring"}" cx="{bw/2:g}" cy="{bh/2:g}" r="{min(bw,bh)/2:g}"/>')
             if kind=='final':q.append(f'<circle class="final-core" cx="{bw/2:g}" cy="{bh/2:g}" r="{min(bw,bh)*.3:g}"/>')
@@ -121,17 +152,32 @@ def render(page,m):
             q.append(text(label,tx,bh/2+(-7 if meta else 6),'node-label','start' if left else 'middle'))
             if meta:q.append(text(meta,tx,bh/2+21,'node-meta'))
         q.append('</g>');(out if is_container else leaves).append(''.join(q))
-    for e in edges.values():
-        s=port(boxes[e['source']],e['sourceSide'],e.get('sourceOffset',0));t=port(boxes[e['target']],e['targetSide'],e.get('targetOffset',0));sx,sy=s;tx,ty=t
+    for e in sorted(edges.values(),key=lambda edge:'branchFrom' in edge):
+        s=port(boxes[e['source']],e['sourceSide'],e.get('sourceOffset',0));t=port(boxes[e['target']],e['targetSide'],e.get('targetOffset',0))
+        branch=e.get('branchFrom')
+        if branch:
+            trunk=edges[branch];a=port(boxes[trunk['source']],trunk['sourceSide'],trunk.get('sourceOffset',0));b=port(boxes[trunk['target']],trunk['targetSide'],trunk.get('targetOffset',0));u=e['branchAt'];v=1-u
+            if trunk['route']=='line':s=tuple(v*a[i]+u*b[i] for i in range(2))
+            else:
+                c,d=trunk['curve'];s=tuple(v**3*a[i]+3*v*v*u*(a[i]+c[i])+3*v*u*u*(b[i]+d[i])+u**3*b[i] for i in range(2))
+        sx,sy=s;tx,ty=t
         lx,ly=(sx+tx)/2,(sy+ty)/2;route=e['route']
         if route=='curve':
             a,b=e['curve'];d=f'M {pt(s)} C {pt((sx+a[0],sy+a[1]))} {pt((tx+b[0],ty+b[1]))} {pt(t)}'
+        elif route=='orthogonal':
+            if e['sourceSide'] in ('left','right'):
+                if e['sourceSide']==e['targetSide']:
+                    lx=min(sx,tx)-pad-hg if e['sourceSide']=='left' else max(sx,tx)+pad+hg
+                d=f'M {pt(s)} H {lx:g} V {ty:g} H {tx:g}'
+            else:d=f'M {pt(s)} V {ly:g} H {tx:g} V {ty:g}'
         elif route=='return':
             y=ty-px('height-caption')-pad;r=min(px('gap-route'),abs(sx-tx)/4,max(8,(y-sy)/2));d=f'M {pt(s)} C {sx:g} {y:g} {sx-r:g} {y:g} {sx-r*2:g} {y:g} L {tx+r*2:g} {y:g} C {tx+r:g} {y:g} {tx:g} {y:g} {pt(t)}';ly=y
         elif route=='elbow':
             r=min(px('padding'),(ty-sy)/2,(tx-sx)/2);d=f'M {pt(s)} L {sx:g} {ty-r:g} Q {sx:g} {ty:g} {sx+r:g} {ty:g} L {pt(t)}';ly=ty
         else:d=f'M {pt(s)} L {pt(t)}'
-        out.append(f'<g id="{e["id"]}" class="diagram-edge flow-{e["flow"]}" data-source="{e["source"]}" data-target="{e["target"]}" data-kind="{e["flow"]}"><path class="edge-path" d="{d}"'+(' marker-end="url(#arrow)"' if e['arrow'] else '')+'/>')
+        branch_attr=f' data-branch-from="{branch}"' if branch else ''
+        out.append(f'<g id="{e["id"]}" class="diagram-edge flow-{e["flow"]}" data-source="{e["source"]}" data-target="{e["target"]}" data-kind="{e["flow"]}"{branch_attr}><path class="edge-path" d="{d}"'+(f' marker-end="url(#{e["flow"] if e["flow"] in marker_shapes else "arrow"})"' if e['arrow'] else '')+'/>')
+        if branch:out.append(f'<circle class="edge-junction" cx="{sx:g}" cy="{sy:g}" r="{px("junction-radius"):g}"/>')
         if e.get('label'):
             if abs(sx-tx)<1:out.append(text(e['label'],lx+12,ly+5,'guard'))
             else:out.append(text(e['label'],lx,ly-11,'guard','middle'))
