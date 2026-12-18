@@ -380,14 +380,14 @@
   "annotations": [
     {
       "id": "annotation-37",
-      "text": "01 RDBMS",
+      "text": "RDBMS",
       "className": "edgeText db",
       "owner": "vip",
       "position": "above"
     },
     {
       "id": "annotation-38",
-      "text": "02 Redis",
+      "text": "Redis",
       "className": "edgeText redis",
       "owner": "session",
       "position": "above"

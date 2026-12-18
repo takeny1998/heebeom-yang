@@ -102,7 +102,7 @@
 <section aria-labelledby="oms-ha-heading-2" class="case-section operations-ha"><h3 id="oms-ha-heading-2">단일 AZ 장애에 대비한 고가용성 설계</h3>
 <figure class="ha-infra-compact"><img alt="OMS AWS 운영 인프라: 세 가용 영역, VPC, ALB, WAS, MariaDB, Redis Sentinel, MHA와 Overlay VIP" src="assets/oms-infrastructure-v43.svg"/></figure>
 <p>예상 트래픽과 제한된 예산을 고려해 단일 AZ 장애 대응을 목표로 설계했습니다.</p>
-<ul class="operations-decisions"><li><strong>01 RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. 특히 AWS의 SDN 환경을 고려해 라우팅 테이블의 대상 변경을 통한 Overlay VIP 전환을 구현했습니다.</li><li><strong>02 Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
+<ul class="operations-decisions"><li><strong>RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. 특히 AWS의 SDN 환경을 고려해 라우팅 테이블의 대상 변경을 통한 Overlay VIP 전환을 구현했습니다.</li><li><strong>Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
 </section>
 <section aria-labelledby="oms-ha-heading-4" class="operations-result"><h3 id="oms-ha-heading-4">운영 결과</h3>
 <p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>

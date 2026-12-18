@@ -703,6 +703,19 @@
       "visualPages": [
         4
       ]
+    },
+    "P04-LABELS-V10-001": {
+      "changeType": "operations-label-simplification",
+      "allowedFiles": [
+        "index.html",
+        "diagrams/definitions/aws.json",
+        "assets/oms-infrastructure-v43.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
+      ]
     }
   }
 }
