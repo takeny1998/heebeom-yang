@@ -1,0 +1,552 @@
+{
+  "id": "aws",
+  "nodes": [
+    {
+      "id": "app-a",
+      "kind": "container",
+      "style": "private",
+      "theme": "subnet-app",
+      "label": "private-subnet1-a1",
+      "meta": "",
+      "icon": "tabler-lock",
+      "parent": "az-0"
+    },
+    {
+      "id": "spring-a",
+      "kind": "component",
+      "style": "component",
+      "theme": "neutral",
+      "label": "Spring Boot",
+      "meta": "",
+      "icon": "tabler-code",
+      "parent": "app-a",
+      "size": "component"
+    },
+    {
+      "id": "data-a",
+      "kind": "container",
+      "style": "private",
+      "theme": "subnet-data",
+      "label": "private-subnet2-a1",
+      "meta": "",
+      "icon": "tabler-lock",
+      "parent": "az-0"
+    },
+    {
+      "id": "rdb-a",
+      "kind": "component",
+      "style": "component",
+      "theme": "db",
+      "label": "MariaDB",
+      "meta": "",
+      "icon": "tabler-database",
+      "parent": "data-a",
+      "size": "component"
+    },
+    {
+      "id": "redis-a",
+      "kind": "component",
+      "style": "component",
+      "theme": "redis",
+      "label": "Redis / Sentinel",
+      "meta": "",
+      "icon": "tabler-stack-2",
+      "parent": "data-a",
+      "size": "component"
+    },
+    {
+      "id": "az-0",
+      "kind": "container",
+      "style": "az",
+      "theme": "neutral",
+      "label": "ap-northeast-2a",
+      "meta": "",
+      "icon": "tabler-box",
+      "parent": "vpc"
+    },
+    {
+      "id": "app-b",
+      "kind": "container",
+      "style": "private",
+      "theme": "subnet-app",
+      "label": "private-subnet1-a2",
+      "meta": "",
+      "icon": "tabler-lock",
+      "parent": "az-1"
+    },
+    {
+      "id": "spring-b",
+      "kind": "component",
+      "style": "component",
+      "theme": "neutral",
+      "label": "Spring Boot",
+      "meta": "",
+      "icon": "tabler-code",
+      "parent": "app-b",
+      "size": "component"
+    },
+    {
+      "id": "data-b",
+      "kind": "container",
+      "style": "private",
+      "theme": "subnet-data",
+      "label": "private-subnet2-a2",
+      "meta": "",
+      "icon": "tabler-lock",
+      "parent": "az-1"
+    },
+    {
+      "id": "rdb-b",
+      "kind": "component",
+      "style": "component",
+      "theme": "db",
+      "label": "MariaDB",
+      "meta": "",
+      "icon": "tabler-database",
+      "parent": "data-b",
+      "size": "component"
+    },
+    {
+      "id": "redis-b",
+      "kind": "component",
+      "style": "component",
+      "theme": "redis",
+      "label": "Redis / Sentinel",
+      "meta": "",
+      "icon": "tabler-stack-2",
+      "parent": "data-b",
+      "size": "component"
+    },
+    {
+      "id": "az-1",
+      "kind": "container",
+      "style": "az",
+      "theme": "neutral",
+      "label": "ap-northeast-2b",
+      "meta": "",
+      "icon": "tabler-box",
+      "parent": "vpc"
+    },
+    {
+      "id": "data-c",
+      "kind": "container",
+      "style": "private",
+      "theme": "subnet-data",
+      "label": "private-subnet2-a3",
+      "meta": "",
+      "icon": "tabler-lock",
+      "parent": "az-2"
+    },
+    {
+      "id": "mha-c",
+      "kind": "component",
+      "style": "component",
+      "theme": "db",
+      "label": "MHA Manager",
+      "meta": "",
+      "icon": "tabler-arrows-exchange",
+      "parent": "data-c",
+      "size": "component"
+    },
+    {
+      "id": "sentinel-c",
+      "kind": "component",
+      "style": "component",
+      "theme": "redis",
+      "label": "Sentinel",
+      "meta": "",
+      "icon": "tabler-shield-check",
+      "parent": "data-c",
+      "size": "component"
+    },
+    {
+      "id": "az-2",
+      "kind": "container",
+      "style": "az",
+      "theme": "neutral",
+      "label": "ap-northeast-2c",
+      "meta": "",
+      "icon": "tabler-box",
+      "parent": "vpc"
+    },
+    {
+      "id": "alb",
+      "kind": "component",
+      "style": "resource",
+      "theme": "alb",
+      "label": "server-alb",
+      "meta": "",
+      "icon": "tabler-topology-star-3",
+      "parent": "vpc",
+      "size": "resource"
+    },
+    {
+      "id": "vip",
+      "kind": "component",
+      "style": "endpoint",
+      "theme": "db",
+      "label": "Overlay VIP",
+      "meta": "192.168.0.10/32",
+      "icon": "tabler-target",
+      "parent": "vpc",
+      "size": "endpoint"
+    },
+    {
+      "id": "session",
+      "kind": "component",
+      "style": "endpoint",
+      "theme": "redis",
+      "label": "Redis Discovery",
+      "meta": "redis-sentinel://…#mymaster",
+      "icon": "tabler-stack-2",
+      "parent": "vpc",
+      "size": "endpoint"
+    },
+    {
+      "id": "vpc",
+      "kind": "container",
+      "style": "vpc",
+      "theme": "neutral",
+      "label": "VPC",
+      "meta": "10.0.0.0/16",
+      "icon": "tabler-cloud",
+      "parent": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "http-b",
+      "source": "alb",
+      "target": "spring-b",
+      "flow": "http",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "http-a",
+      "source": "alb",
+      "target": "spring-a",
+      "flow": "http",
+      "arrow": true,
+      "sourceSide": "top",
+      "targetSide": "left",
+      "curve": [
+        [
+          0,
+          -152
+        ],
+        [
+          -75,
+          0
+        ]
+      ],
+      "route": "curve"
+    },
+    {
+      "id": "jdbc-a",
+      "source": "spring-a",
+      "target": "vip",
+      "flow": "db",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "jdbc-b",
+      "source": "spring-b",
+      "target": "vip",
+      "flow": "db",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "sourceOffset": -14,
+      "curve": [
+        [
+          38,
+          0
+        ],
+        [
+          -22,
+          0
+        ]
+      ],
+      "route": "curve"
+    },
+    {
+      "id": "jdbc-target",
+      "source": "vip",
+      "target": "rdb-a",
+      "flow": "db",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "session-b",
+      "source": "spring-b",
+      "target": "session",
+      "flow": "redis",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "session-a",
+      "source": "spring-a",
+      "target": "session",
+      "flow": "redis",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "sourceOffset": 14,
+      "curve": [
+        [
+          38,
+          0
+        ],
+        [
+          -22,
+          0
+        ]
+      ],
+      "route": "curve"
+    },
+    {
+      "id": "session-redis",
+      "source": "session",
+      "target": "redis-a",
+      "flow": "redis",
+      "arrow": false,
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "curve": [
+        [
+          10,
+          -240
+        ],
+        [
+          0,
+          90
+        ]
+      ],
+      "route": "curve"
+    },
+    {
+      "id": "db-replication",
+      "source": "rdb-a",
+      "target": "rdb-b",
+      "flow": "dbrep",
+      "arrow": false,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "mha-control",
+      "source": "mha-c",
+      "target": "rdb-b",
+      "flow": "mha",
+      "arrow": false,
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "route": "line"
+    },
+    {
+      "id": "redis-replication",
+      "source": "redis-a",
+      "target": "redis-b",
+      "flow": "redisrep",
+      "arrow": false,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "quorum-b",
+      "source": "redis-b",
+      "target": "sentinel-c",
+      "flow": "quorum",
+      "arrow": false,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "annotation-37",
+      "text": "RDBMS",
+      "className": "edgeText db",
+      "owner": "vip",
+      "position": "above"
+    },
+    {
+      "id": "annotation-38",
+      "text": "Redis",
+      "className": "edgeText redis",
+      "owner": "session",
+      "position": "above"
+    },
+    {
+      "id": "annotation-39",
+      "text": "Replication",
+      "className": "edgeText dbrep",
+      "owner": "db-replication",
+      "position": "right"
+    },
+    {
+      "id": "annotation-40",
+      "text": "Replication",
+      "className": "edgeText redisrep",
+      "owner": "redis-replication",
+      "position": "right"
+    },
+    {
+      "id": "annotation-41",
+      "text": "Quorum",
+      "className": "edgeText quorum",
+      "owner": "quorum-b",
+      "position": "right"
+    },
+    {
+      "id": "annotation-42",
+      "text": "MHA failover",
+      "className": "edgeText mha",
+      "owner": "mha-control",
+      "position": "right"
+    }
+  ],
+  "asset": "assets/oms-infrastructure-v43.svg",
+  "title": "OMS AWS 운영 인프라",
+  "layout": {
+    "node": "vpc",
+    "content": {
+      "layout": "column",
+      "items": [
+        {
+          "layout": "row",
+          "items": [
+            {
+              "slot": "resource"
+            },
+            {
+              "node": "az-0",
+              "content": {
+                "layout": "row",
+                "items": [
+                  {
+                    "node": "app-a",
+                    "content": {
+                      "layout": "row",
+                      "items": [
+                        "spring-a"
+                      ]
+                    }
+                  },
+                  {
+                    "node": "vip",
+                    "inset": "inner"
+                  },
+                  {
+                    "node": "data-a",
+                    "content": {
+                      "layout": "row",
+                      "items": [
+                        "rdb-a",
+                        "redis-a"
+                      ]
+                    },
+                    "stretch": false
+                  }
+                ],
+                "gap": "route",
+                "align": "bottom"
+              },
+              "stretch": true
+            }
+          ],
+          "gap": "route",
+          "align": "bottom"
+        },
+        {
+          "layout": "row",
+          "items": [
+            {
+              "node": "alb",
+              "inset": "outer"
+            },
+            {
+              "node": "az-1",
+              "content": {
+                "layout": "row",
+                "items": [
+                  {
+                    "node": "app-b",
+                    "content": {
+                      "layout": "row",
+                      "items": [
+                        "spring-b"
+                      ]
+                    }
+                  },
+                  {
+                    "node": "session",
+                    "inset": "inner"
+                  },
+                  {
+                    "node": "data-b",
+                    "content": {
+                      "layout": "row",
+                      "items": [
+                        "rdb-b",
+                        "redis-b"
+                      ]
+                    },
+                    "stretch": false
+                  }
+                ],
+                "gap": "route",
+                "align": "bottom"
+              },
+              "stretch": true
+            }
+          ],
+          "gap": "route",
+          "align": "bottom"
+        },
+        {
+          "layout": "row",
+          "items": [
+            {
+              "slot": "resource"
+            },
+            {
+              "node": "az-2",
+              "content": {
+                "node": "data-c",
+                "content": {
+                  "layout": "row",
+                  "items": [
+                    "mha-c",
+                    "sentinel-c"
+                  ],
+                  "align": "end"
+                },
+                "stretch": true
+              },
+              "stretch": true
+            }
+          ],
+          "gap": "route",
+          "align": "bottom"
+        }
+      ],
+      "gap": "section"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "types": {
+    "container": [
+      "vpc",
+      "az",
+      "private",
+      "vm"
+    ],
+    "partition": [
+      "lane"
+    ],
+    "component": [
+      "component",
+      "resource",
+      "endpoint"
+    ],
+    "action": [
+      "action"
+    ],
+    "decision": [
+      "decision"
+    ],
+    "initial": [
+      "initial"
+    ],
+    "final": [
+      "final"
+    ]
+  },
+  "themes": [
+    "neutral",
+    "db",
+    "redis",
+    "blue",
+    "green",
+    "alb",
+    "subnet-app",
+    "subnet-data"
+  ],
+  "sizes": [
+    "component",
+    "resource",
+    "endpoint",
+    "action",
+    "wide",
+    "decision",
+    "terminal"
+  ],
+  "flows": [
+    "http",
+    "db",
+    "redis",
+    "dbrep",
+    "redisrep",
+    "mha",
+    "quorum",
+    "control"
+  ],
+  "annotations": [
+    "meta",
+    "endLabel",
+    "edgeText db",
+    "edgeText redis",
+    "edgeText dbrep",
+    "edgeText redisrep",
+    "edgeText mha",
+    "edgeText quorum"
+  ],
+  "gap": [
+    "normal",
+    "section",
+    "flow",
+    "route"
+  ],
+  "align": [
+    "center",
+    "end",
+    "bottom"
+  ],
+  "route": [
+    "line",
+    "curve",
+    "return",
+    "elbow"
+  ],
+  "sides": [
+    "left",
+    "right",
+    "top",
+    "bottom"
+  ],
+  "paddingTolerance": 1,
+  "typeSizes": {
+    "component": [
+      "component",
+      "resource",
+      "endpoint"
+    ],
+    "action": [
+      "action",
+      "wide"
+    ],
+    "decision": [
+      "decision"
+    ],
+    "initial": [
+      "terminal"
+    ],
+    "final": [
+      "terminal"
+    ]
+  }
+}

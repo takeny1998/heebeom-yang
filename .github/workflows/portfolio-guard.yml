@@ -1,10 +1,10 @@
 name: 포트폴리오 전수 검문
 on:
   pull_request:
-    paths: ['index.html','style.css','assets/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
   push:
     branches: [main, 'guard/**']
-    paths: ['index.html','style.css','assets/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
 permissions:
   contents: read
 
@@ -29,6 +29,9 @@ jobs:
             echo "head=${{ github.sha }}" >> "$GITHUB_OUTPUT"
           fi
       - run: PYTHONPATH=scripts python scripts/portfolio_guard.py --root . --base-sha "${{ steps.sha.outputs.base }}" --head-sha "${{ steps.sha.outputs.head }}"
+      - name: 도식 공통 디자인 계약 검문
+        if: always()
+        run: python scripts/diagram_guard.py --base-sha "${{ steps.sha.outputs.base }}"
 
   self-test:
     name: 검문기 고의 변형 테스트
@@ -39,6 +42,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: PYTHONPATH=scripts python scripts/portfolio_guard.py --root . --self-test
+      - name: 도식 스타일 고의 변형 검문
+        if: always()
+        run: python scripts/diagram_guard.py --self-test
 
   render:
     name: 전체 페이지 렌더 및 전후 비교
@@ -69,7 +75,13 @@ jobs:
           else
             python -m playwright install chromium
           fi
+      - name: 공통 도식 재생성 일치 검문
+        run: python diagrams/render.py --check
+      - name: 최종 SVG 독립 렌더 및 고의 변형 검문
+        if: always()
+        run: python scripts/diagram_guard.py --render --self-test --base-sha "${{ steps.sha.outputs.base }}"
       - name: 1~9쪽 변경 전후 렌더 비교
+        if: always()
         run: PYTHONPATH=scripts python scripts/render_compare.py --root . --base-sha "${{ steps.sha.outputs.base }}" --artifact-dir artifacts/compare
       - if: always()
         uses: actions/upload-artifact@v4
