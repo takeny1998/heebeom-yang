@@ -116,13 +116,11 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
 .sql-analysis-figure figcaption{margin-top:.4mm;}
-.sql-evidence{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.2mm;margin-top:1.2mm;}
+.sql-evidence{display:grid;align-items:stretch;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.2mm;margin-top:1.2mm;}
 .sql-evidence-card{min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
-.sql-evidence-title{font-size:var(--font-caption);font-weight:700;padding:1.1mm 1.7mm;margin:0;border-bottom:.6pt solid #c2d2dd;color:#24465a;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}
-.sql-plan .sql-evidence-title{background:#24485e;color:#f7fafb;border-color:#456477;}
-.sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
+.sql-plan .sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
 .sql-result-block{margin:1mm 0 .5mm;padding:1mm 0 1.8mm;border-top:.7pt solid #c5d2d9;border-bottom:.7pt solid #c5d2d9;}
 .sql-result-block h3{margin:1.7mm 0 .8mm;}
 .sql-result-block p{margin:.5mm 0 1.3mm;}
@@ -150,4 +148,4 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 /* 공통 코드 강조 역할: 글꼴 크기 변경 없음 */
 .sql-evidence-card pre .code-keyword{font-weight:700;color:#1c5a72;}
 .sql-plan pre .code-keyword{color:#e4c88d;}
-.sql-evidence{align-items:start;}
+
