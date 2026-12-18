@@ -100,12 +100,6 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .market-result h3{margin:.2mm 0 .15mm;}
 .market-result p{line-height:1.25;margin:0;}
 
-.personalization-figure{margin:.8mm 0 .55mm;flex:0 0 auto;overflow:visible;}
-.personalization-figure img.v69-restyled-personalization{width:106%;max-width:none;height:auto;max-height:171mm;object-fit:contain;margin-left:-3%;}
-.member-lead{line-height:1.42;margin-bottom:.45mm;}
-.member-decision h3,.member-result h3{margin:.85mm 0 .35mm;}
-.member-decision p,.member-result p{line-height:1.33;margin:0;}
-.member-result{margin-top:.7mm;padding-top:.55mm;}
 
 .sql-case h3{margin:2mm 0 1.2mm;}
 .sql-case>p{margin-bottom:1.1mm;}

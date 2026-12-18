@@ -918,6 +918,19 @@
       "visualPages": [
         9
       ]
+    },
+    "P08-COMMON-STYLE-001": {
+      "changeType": "remove-member-page-layout-overrides-and-apply-shared-diagram-style-preserving-geometry",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
     }
   }
 }

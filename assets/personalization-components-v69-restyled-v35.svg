@@ -1,2 +1,356 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="수익성 기회 분배와 회원별 수익 재계산 및 알림 전달 UML 컴포넌트 다이어그램 인쇄 배치" baseProfile="full" data-source-revision="V14 + parent queue + UML component label simplification + visible open flow arrows + request spacing 2026-12-16" height="1545" role="img" version="1.1" viewBox="0 0 1430 1545" width="1430"><defs/><rect fill="#eef5f1" height="320" id="component-Opportunity" stroke="#9fb5c1" stroke-width="2.2" width="270" x="25" y="50"/><line stroke="#9fb5c1" stroke-width="1.7" x1="25" x2="295" y1="148" y2="148"/><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="component-stereotype-Opportunity" x="38" y="86">«component»</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" id="component-name-Opportunity" x="38" y="123">Opportunity</text><rect fill="none" height="19" stroke="#36586a" stroke-width="1.6" width="15" x="260" y="79"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="253" y="83"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="253" y="91"/><rect fill="#f1f5f7" height="650" id="component-RabbitMQ" stroke="#9fb5c1" stroke-width="2.2" width="365" x="320" y="50"/><line stroke="#9fb5c1" stroke-width="1.7" x1="320" x2="685" y1="148" y2="148"/><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="component-stereotype-RabbitMQ" x="333" y="86">«component»</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" id="component-name-RabbitMQ" x="333" y="123">RabbitMQ</text><rect fill="none" height="19" stroke="#36586a" stroke-width="1.6" width="15" x="650" y="79"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="83"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="91"/><rect fill="#f3f6f7" height="1455" id="component-Member" stroke="#9fb5c1" stroke-width="2.2" width="690" x="715" y="50"/><line stroke="#9fb5c1" stroke-width="1.7" x1="715" x2="1405" y1="148" y2="148"/><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="component-stereotype-Member" x="728" y="86">«component»</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" id="component-name-Member" x="728" y="123">Member</text><rect fill="none" height="19" stroke="#36586a" stroke-width="1.6" width="15" x="1370" y="79"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="1363" y="83"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="1363" y="91"/><rect fill="#eef4f7" height="455" id="component-Product" stroke="#9fb5c1" stroke-width="2.2" width="365" x="320" y="730"/><line stroke="#9fb5c1" stroke-width="1.7" x1="320" x2="685" y1="828" y2="828"/><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="component-stereotype-Product" x="333" y="766">«component»</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" id="component-name-Product" x="333" y="803">Product</text><rect fill="none" height="19" stroke="#36586a" stroke-width="1.6" width="15" x="650" y="759"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="763"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="771"/><rect fill="#f1f5f7" height="305" id="component-Discord-API" stroke="#9fb5c1" stroke-width="2.2" width="365" x="320" y="1200"/><line stroke="#9fb5c1" stroke-width="1.7" x1="320" x2="685" y1="1298" y2="1298"/><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="component-stereotype-Discord-API" x="333" y="1236">«component»</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="29" font-weight="700" id="component-name-Discord-API" x="333" y="1273">Discord API</text><rect fill="none" height="19" stroke="#36586a" stroke-width="1.6" width="15" x="650" y="1229"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="1233"/><rect fill="white" height="4" stroke="#36586a" stroke-width="1.4" width="9" x="643" y="1241"/><rect fill="white" height="120" id="part-pub" stroke="#36586a" stroke-width="2.4" width="223" x="47" y="187.5"/><rect fill="white" height="125" id="part-ex" stroke="#36586a" stroke-width="2.4" width="323" x="341" y="185"/><rect fill="white" height="315" id="part-qs" stroke="#36586a" stroke-width="2.4" width="323" x="341" y="345"/><rect fill="white" height="315" id="part-recv" stroke="#36586a" stroke-width="2.4" width="285" x="745" y="345"/><rect fill="white" height="155" id="part-cond" stroke="#36586a" stroke-width="2.4" width="283" x="1092" y="425"/><rect fill="white" height="140" id="part-req" stroke="#36586a" stroke-width="2.4" width="283" x="1092" y="650"/><rect fill="white" height="114" id="part-policy" stroke="#36586a" stroke-width="2.4" width="323" x="341" y="864"/><rect fill="white" height="130" id="part-calc" stroke="#36586a" stroke-width="2.4" width="323" x="341" y="1034"/><rect fill="white" height="170" id="part-judge" stroke="#36586a" stroke-width="2.4" width="283" x="1092" y="1014"/><rect fill="white" height="115" id="part-out" stroke="#36586a" stroke-width="2.4" width="283" x="1092" y="1357"/><rect fill="white" height="121" id="part-send" stroke="#36586a" stroke-width="2.4" width="285" x="745" y="1354"/><rect fill="white" height="115" id="part-api" stroke="#36586a" stroke-width="2.4" width="323" x="341" y="1357"/><rect data-uml-type="Component" fill="#eef4f7" height="39" id="qs-instance-1" stroke="#9fb5c1" stroke-width="1.2" width="287" x="359" y="395"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="qs-instance-text-1" x="370" y="424">회원₁ 구독 큐</text><rect data-uml-type="Component" fill="#eef4f7" height="39" id="qs-instance-2" stroke="#9fb5c1" stroke-width="1.2" width="287" x="359" y="455"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="qs-instance-text-2" x="370" y="484">회원₂ 구독 큐</text><rect data-uml-type="Component" fill="#eef4f7" height="39" id="qs-instance-3" stroke="#9fb5c1" stroke-width="1.2" width="287" x="359" y="545"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="qs-instance-text-3" x="370" y="574">회원ₙ 구독 큐</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="qs-ellipsis" x="494.5" y="529">⋮</text><rect data-uml-type="Component" fill="#eef4f7" height="39" id="recv-instance-1" stroke="#9fb5c1" stroke-width="1.2" width="249" x="763" y="395"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="recv-instance-text-1" x="774" y="424">회원₁ 후보 수신</text><rect data-uml-type="Component" fill="#eef4f7" height="39" id="recv-instance-2" stroke="#9fb5c1" stroke-width="1.2" width="249" x="763" y="455"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="recv-instance-text-2" x="774" y="484">회원₂ 후보 수신</text><rect data-uml-type="Component" fill="#eef4f7" height="39" id="recv-instance-3" stroke="#9fb5c1" stroke-width="1.2" width="249" x="763" y="545"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="recv-instance-text-3" x="774" y="574">회원ₙ 후보 수신</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="recv-ellipsis" x="879.5" y="529">⋮</text><polyline data-geometry-role="complete" data-meaning="수익성 기회 발행" data-uml-type="InformationFlow" fill="none" id="flow-01" data-source="component-Opportunity" data-target="part-pub" points="270,247.5 341,247.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-01" points="327.0,240.5 341,247.5 327.0,254.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Fanout Exchange에서 상위 구독 큐로 분배" data-uml-type="InformationFlow" fill="none" id="flow-02" data-source="part-ex" data-target="qs-instance-1" points="502.5,310 502.5,345" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-02" points="495.5,331.0 502.5,345 509.5,331.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="회원1 구독 큐에서 수신" data-uml-type="InformationFlow" fill="none" id="flow-03" data-source="qs-instance-1" data-target="recv-instance-1" points="646,414.5 763,414.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-03" points="749.0,407.5 763,414.5 749.0,421.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="회원2 구독 큐에서 수신" data-uml-type="InformationFlow" fill="none" id="flow-04" data-source="qs-instance-2" data-target="recv-instance-2" points="646,474.5 763,474.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-04" points="749.0,467.5 763,474.5 749.0,481.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="회원n 구독 큐에서 수신" data-uml-type="InformationFlow" fill="none" id="flow-05" data-source="qs-instance-3" data-target="recv-instance-3" points="646,564.5 763,564.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-05" points="749.0,557.5 763,564.5 749.0,571.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="수신 후 회원 조건 구성" data-uml-type="InformationFlow" fill="none" id="flow-06" data-source="part-recv" data-target="part-cond" points="1030,502.5 1092,502.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-06" points="1078.0,495.5 1092,502.5 1078.0,509.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="조건 구성 후 계산 요청" data-uml-type="InformationFlow" fill="none" id="flow-07" data-source="part-cond" data-target="part-req" points="1233.5,580 1233.5,650" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-07" points="1226.5,636.0 1233.5,650 1240.5,636.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Member에서 Product 계산 요청" data-uml-type="InformationFlow" fill="none" id="flow-08" data-source="part-req" data-target="part-calc" points="1092,720 255,720 255,1099 341,1099" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-08" points="327.0,1092.0 341,1099 327.0,1106.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="정책에서 계산으로" data-uml-type="InformationFlow" fill="none" id="flow-09" data-source="part-policy" data-target="part-calc" points="502.5,978 502.5,1034" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-09" points="495.5,1020.0 502.5,1034 509.5,1020.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Product 계산 결과 Member 판정" data-uml-type="InformationFlow" fill="none" id="flow-10" data-source="part-calc" data-target="part-judge" points="664,1099 1092,1099" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-10" points="1078.0,1092.0 1092,1099 1078.0,1106.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Member 알림 판정에서 Outbox 기록" data-uml-type="InformationFlow" fill="none" id="flow-11" data-source="part-judge" data-target="part-out" points="1233.5,1184 1233.5,1357" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-11" points="1226.5,1343.0 1233.5,1357 1240.5,1343.0" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Member Outbox에서 Sender" data-uml-type="InformationFlow" fill="none" id="flow-12" data-source="part-out" data-target="part-send" points="1092,1414.5 1030,1414.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-12" points="1044.0,1407.5 1030,1414.5 1044.0,1421.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><polyline data-geometry-role="complete" data-meaning="Member Sender에서 Discord API" data-uml-type="InformationFlow" fill="none" id="flow-13" data-source="part-send" data-target="part-api" points="745,1414.5 664,1414.5" stroke="#36586a" stroke-dasharray="9,7" stroke-width="2.5"/><polyline data-uml-type="InformationFlowArrowhead" fill="none" id="flow-arrow-13" points="678.0,1407.5 664,1414.5 678.0,1421.5" stroke="#36586a" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.8"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="pub-caption" x="62" y="229">수익성 기회</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="pub-id" x="62" y="286">pub: Publisher</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="ex-caption" x="355" y="231">수익 알림 분배</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="ex-id" x="355" y="281">ex: FanoutExchange</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="qs-caption" x="356" y="381">회원/채널별 구독 큐</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="qs-id" x="356" y="640">qs: Queue[0..*]</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="recv-caption" x="758" y="380">회원별 후보 수신</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="recv-id" x="758" y="640">recv: Receiver[0..*]</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="cond-caption-1" x="1104" y="466">회원별 할인과 적립</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="cond-caption-2" x="1104" y="499">조건 구성</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="cond-id" x="1104" y="561">cond: Composer</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="req-caption-1" x="1104" y="692">회원 조건으로</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="req-caption-2" x="1104" y="725">수익 재계산 요청</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="req-id" x="1104" y="776">req: Requester</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="policy-caption-1" x="354" y="899">상품 가격과</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="policy-caption-2" x="354" y="929">할인 정책</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="policy-id" x="354" y="968">policy: BenefitPolicy</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="calc-caption-1" x="354" y="1071">혜택을 반영해</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="calc-caption-2" x="354" y="1105">회원별 예상 수익 계산</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="calc-id" x="354" y="1152">calc: ProfitCalculator</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="judge-caption-1" x="1104" y="1062">최소 수익 기준으로</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="judge-caption-2" x="1104" y="1095">알림 여부 판정</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="judge-id" x="1104" y="1167">judge: Evaluator</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="out-caption" x="1104" y="1399">적격 알림 요청 저장</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="out-id" x="1104" y="1451">out: Writer</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="send-caption-1" x="758" y="1397">저장된 요청을</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="send-caption-2" x="758" y="1431">Discord에 발송</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="send-id" x="758" y="1465">send: Sender</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="700" id="api-caption" x="353" y="1400">DM 메시지 전송 API</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="api-id" x="353" y="1450">api: MessageEndpoint</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="flow-label-request" x="846" y="700">«flow» 계산 요청</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="flow-label-profit" x="802" y="1071">«flow» 회원별 예상 수익</text><text fill="#526473" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="flow-legend" x="35" y="575">점선 화살표 = «flow»</text><path d="M25 391 H277 L295 409 V483 H25 Z" fill="#f8fafb" id="note-1" stroke="#9fb5c1" stroke-width="1.75"/><polyline fill="none" points="277,391 277,409 295,409" stroke="#9fb5c1" stroke-width="1.75"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-1-text-0" x="37" y="427">Optimal 한 조건으로</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-1-text-1" x="37" y="459">계산한 기회</text><path d="M1092 205 H1357 L1375 223 V307 H1092 Z" fill="#f8fafb" id="note-2" stroke="#9fb5c1" stroke-width="1.75"/><polyline fill="none" points="1357,205 1357,223 1375,223" stroke="#9fb5c1" stroke-width="1.75"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-2-text-0" x="1104" y="241">회원마다 보유한</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-2-text-1" x="1104" y="273">결제수단과 등급 등 설정</text><path d="M745 1190 H1012 L1030 1208 V1281 H745 Z" fill="#f8fafb" id="note-3" stroke="#9fb5c1" stroke-width="1.75"/><polyline fill="none" points="1012,1190 1012,1208 1030,1208" stroke="#9fb5c1" stroke-width="1.75"/><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-3-text-0" x="757" y="1226">적격한 경우에만</text><text fill="#20313e" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" font-size="25.5" font-weight="400" id="note-3-text-1" x="757" y="1258">전달 요청 저장</text><line stroke="#9fb5c1" stroke-dasharray="5,6" stroke-width="1.5" x1="158.5" x2="158.5" y1="307.5" y2="391"/><line stroke="#9fb5c1" stroke-dasharray="5,6" stroke-width="1.5" x1="1233.5" x2="1233.5" y1="307" y2="425"/><polyline fill="none" points="1030,1235 1055,1235 1055,1380 1092,1380" stroke="#9fb5c1" stroke-dasharray="5,6" stroke-width="1.5"/></svg>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="수익성 기회 분배와 회원별 수익 재계산 및 알림 전달 UML 컴포넌트 다이어그램 인쇄 배치" baseProfile="full" data-source-revision="V14 + parent queue + UML component label simplification + visible open flow arrows + request spacing 2026-12-16" height="1090.58823529" role="img" version="1.1" viewBox="0 0 1009.41176471 1090.58823529" width="1009.41176471"><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #f5f5f5;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
+
+/* Common UML classifier, module and dependency roles. */
+:root {
+  --size-classifier: 272px;
+  --classifier-line: 23px;
+  --classifier-detail-line: 19px;
+  --classifier-gap: 4px;
+}
+.module { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.module-inner { fill:var(--subnet-app-bg); stroke:var(--subnet-app-border); stroke-width:var(--stroke-default); }
+.header-module { --header-background:var(--az-bg); }
+.header-module-inner { --header-background:var(--subnet-app-bg); }
+.theme-focus { --component-fill:var(--db-bg); --component-stroke:var(--db-border); --component-text:var(--db-text); }
+.theme-focus .component-icon { color:var(--db-text); }
+.diagram-node > .node-stereotype { font-size:var(--font-meta); fill:var(--color-muted); }
+.diagram-node > .node-member,.diagram-node > .node-member-focus { font-size:var(--font-meta); fill:var(--component-text); }
+.diagram-node > .node-member-focus { font-weight:var(--weight-node); }
+.diagram-node > .node-step { font-size:var(--font-edge); font-weight:var(--weight-edge); fill:var(--color-accent); }
+.member-divider { stroke:var(--component-stroke); stroke-width:var(--stroke-thin); }
+.flow-dependency > .edge-path,.flow-realization > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.flow-mediated > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:3 5; }
+.uml-dependency-marker,.uml-mediated-marker { fill:none; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.uml-mediated-marker { stroke:var(--color-soft); }
+.uml-realization-marker { fill:white; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.layout-row.align-start { align-items:flex-start; }
+.layout-node.size-classifier { width:var(--size-classifier); padding:var(--node-padding); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:var(--classifier-gap); }
+.classifier-name { line-height:var(--classifier-line); }
+.classifier-stereotype,.classifier-members { font-size:var(--font-meta); font-weight:400; line-height:var(--classifier-detail-line); }
+.classifier-members { padding-top:var(--classifier-gap); border-top:1px solid transparent; }
+.classifier-stereotype { display:flex; justify-content:space-between; }
+.classifier-stereotype .step { font-size:var(--font-edge); font-weight:var(--weight-edge); }
+
+/* Shared edge branch marker uses the relation color, not a diagram-specific style. */
+:root { --junction-radius: 2.5px; }
+.edge-junction { fill:var(--flow); stroke:none; }
+.flow-mediated > .edge-junction { fill:var(--color-soft); }
+
+/* Non-directional model context, not a UML call or implementation dependency. */
+.flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
+</style></defs>
+<rect class="diagram-paper" width="1009.41176471" height="1090.58823529"/>
+<g class="diagram-container"><rect height="225.88235294" id="component-Opportunity" width="190.58823529" x="17.64705882" y="35.29411765" class="container-surface" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="var(--stroke-default)"/></g>
+<line x1="17.64705882" x2="208.23529412" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="component-stereotype-Opportunity" x="26.82352941" y="60.70588235" class="meta">«component»</text>
+<text id="component-name-Opportunity" x="26.82352941" y="86.82352941" class="head">Opportunity</text>
+<rect height="13.41176471" width="10.58823529" x="183.52941176" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="178.58823529" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="178.58823529" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<g class="diagram-container"><rect height="458.82352941" id="component-RabbitMQ" width="257.64705882" x="225.88235294" y="35.29411765" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
+<line x1="225.88235294" x2="483.52941176" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="component-stereotype-RabbitMQ" x="235.05882353" y="60.70588235" class="meta">«component»</text>
+<text id="component-name-RabbitMQ" x="235.05882353" y="86.82352941" class="head">RabbitMQ</text>
+<rect height="13.41176471" width="10.58823529" x="458.82352941" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<g class="diagram-container"><rect height="1027.05882353" id="component-Member" width="487.05882353" x="504.70588235" y="35.29411765" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
+<line x1="504.70588235" x2="991.76470588" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="component-stereotype-Member" x="513.88235294" y="60.70588235" class="meta">«component»</text>
+<text id="component-name-Member" x="513.88235294" y="86.82352941" class="head">Member</text>
+<rect height="13.41176471" width="10.58823529" x="967.05882353" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="962.11764706" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="962.11764706" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<g class="diagram-container"><rect height="321.17647059" id="component-Product" width="257.64705882" x="225.88235294" y="515.29411765" class="container-surface" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="var(--stroke-default)"/></g>
+<line x1="225.88235294" x2="483.52941176" y1="584.47058824" y2="584.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="component-stereotype-Product" x="235.05882353" y="540.70588235" class="meta">«component»</text>
+<text id="component-name-Product" x="235.05882353" y="566.82352941" class="head">Product</text>
+<rect height="13.41176471" width="10.58823529" x="458.82352941" y="535.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="538.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="544.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<g class="diagram-container"><rect height="215.29411765" id="component-Discord-API" width="257.64705882" x="225.88235294" y="847.05882353" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
+<line x1="225.88235294" x2="483.52941176" y1="916.23529412" y2="916.23529412" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="component-stereotype-Discord-API" x="235.05882353" y="872.47058824" class="meta">«component»</text>
+<text id="component-name-Discord-API" x="235.05882353" y="898.58823529" class="head">Discord API</text>
+<rect height="13.41176471" width="10.58823529" x="458.82352941" y="867.52941176" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="870.35294118" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<rect height="2.82352941" width="6.35294118" x="453.88235294" y="876" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
+<g class="diagram-node theme-neutral"><rect height="84.70588235" id="part-pub" width="157.41176471" x="33.17647059" y="132.35294118" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="88.23529412" id="part-ex" width="228" x="240.70588235" y="130.58823529" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="222.35294118" id="part-qs" width="228" x="240.70588235" y="243.52941176" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="222.35294118" id="part-recv" width="201.17647059" x="525.88235294" y="243.52941176" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="109.41176471" id="part-cond" width="199.76470588" x="770.82352941" y="300" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="98.82352941" id="part-req" width="199.76470588" x="770.82352941" y="458.82352941" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="80.47058824" id="part-policy" width="228" x="240.70588235" y="609.88235294" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="91.76470588" id="part-calc" width="228" x="240.70588235" y="729.88235294" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="120" id="part-judge" width="199.76470588" x="770.82352941" y="715.76470588" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-out" width="199.76470588" x="770.82352941" y="957.88235294" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="85.41176471" id="part-send" width="201.17647059" x="525.88235294" y="955.76470588" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-api" width="228" x="240.70588235" y="957.88235294" class="node-surface"/></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-1" width="202.58823529" x="253.41176471" y="278.82352941" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="qs-instance-text-1" x="261.17647059" y="299.29411765" class="node-label">회원₁ 구독 큐</text></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-2" width="202.58823529" x="253.41176471" y="321.17647059" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="qs-instance-text-2" x="261.17647059" y="341.64705882" class="node-label">회원₂ 구독 큐</text></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-3" width="202.58823529" x="253.41176471" y="384.70588235" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="qs-instance-text-3" x="261.17647059" y="405.17647059" class="node-label">회원ₙ 구독 큐</text></g>
+<g class="diagram-node theme-neutral"><text id="qs-ellipsis" x="349.05882353" y="373.41176471" class="node-label">⋮</text></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-1" width="175.76470588" x="538.58823529" y="278.82352941" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="recv-instance-text-1" x="546.35294118" y="299.29411765" class="node-label">회원₁ 후보 수신</text></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-2" width="175.76470588" x="538.58823529" y="321.17647059" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="recv-instance-text-2" x="546.35294118" y="341.64705882" class="node-label">회원₂ 후보 수신</text></g>
+<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-3" width="175.76470588" x="538.58823529" y="384.70588235" class="node-surface"/></g>
+<g class="diagram-node theme-neutral"><text id="recv-instance-text-3" x="546.35294118" y="405.17647059" class="node-label">회원ₙ 후보 수신</text></g>
+<g class="diagram-node theme-neutral"><text id="recv-ellipsis" x="620.82352941" y="373.41176471" class="node-label">⋮</text></g>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="수익성 기회 발행" data-uml-type="InformationFlow" id="flow-01" data-source="component-Opportunity" data-target="part-pub" points="190.58823529,174.70588235 240.70588235,174.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-01" points="230.82352941,169.76470588 240.70588235,174.70588235 230.82352941,179.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Fanout Exchange에서 상위 구독 큐로 분배" data-uml-type="InformationFlow" id="flow-02" data-source="part-ex" data-target="qs-instance-1" points="354.70588235,218.82352941 354.70588235,243.52941176" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-02" points="349.76470588,233.64705882 354.70588235,243.52941176 359.64705882,233.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원1 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-03" data-source="qs-instance-1" data-target="recv-instance-1" points="456,292.58823529 538.58823529,292.58823529" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-03" points="528.70588235,287.64705882 538.58823529,292.58823529 528.70588235,297.52941176" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원2 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-04" data-source="qs-instance-2" data-target="recv-instance-2" points="456,334.94117647 538.58823529,334.94117647" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-04" points="528.70588235,330 538.58823529,334.94117647 528.70588235,339.88235294" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원n 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-05" data-source="qs-instance-3" data-target="recv-instance-3" points="456,398.47058824 538.58823529,398.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-05" points="528.70588235,393.52941176 538.58823529,398.47058824 528.70588235,403.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="수신 후 회원 조건 구성" data-uml-type="InformationFlow" id="flow-06" data-source="part-recv" data-target="part-cond" points="727.05882353,354.70588235 770.82352941,354.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-06" points="760.94117647,349.76470588 770.82352941,354.70588235 760.94117647,359.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="조건 구성 후 계산 요청" data-uml-type="InformationFlow" id="flow-07" data-source="part-cond" data-target="part-req" points="870.70588235,409.41176471 870.70588235,458.82352941" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-07" points="865.76470588,448.94117647 870.70588235,458.82352941 875.64705882,448.94117647" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member에서 Product 계산 요청" data-uml-type="InformationFlow" id="flow-08" data-source="part-req" data-target="part-calc" points="770.82352941,508.23529412 180,508.23529412 180,775.76470588 240.70588235,775.76470588" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-08" points="230.82352941,770.82352941 240.70588235,775.76470588 230.82352941,780.70588235" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="정책에서 계산으로" data-uml-type="InformationFlow" id="flow-09" data-source="part-policy" data-target="part-calc" points="354.70588235,690.35294118 354.70588235,729.88235294" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-09" points="349.76470588,720 354.70588235,729.88235294 359.64705882,720" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Product 계산 결과 Member 판정" data-uml-type="InformationFlow" id="flow-10" data-source="part-calc" data-target="part-judge" points="468.70588235,775.76470588 770.82352941,775.76470588" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-10" points="760.94117647,770.82352941 770.82352941,775.76470588 760.94117647,780.70588235" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member 알림 판정에서 Outbox 기록" data-uml-type="InformationFlow" id="flow-11" data-source="part-judge" data-target="part-out" points="870.70588235,835.76470588 870.70588235,957.88235294" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-11" points="865.76470588,948 870.70588235,957.88235294 875.64705882,948" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member Outbox에서 Sender" data-uml-type="InformationFlow" id="flow-12" data-source="part-out" data-target="part-send" points="770.82352941,998.47058824 727.05882353,998.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-12" points="736.94117647,993.52941176 727.05882353,998.47058824 736.94117647,1003.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member Sender에서 Discord API" data-uml-type="InformationFlow" id="flow-13" data-source="part-send" data-target="part-api" points="525.88235294,998.47058824 468.70588235,998.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-13" points="478.58823529,993.52941176 468.70588235,998.47058824 478.58823529,1003.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-node theme-neutral"><text id="pub-caption" x="43.76470588" y="161.64705882" class="node-label">수익성 기회</text></g>
+<text id="pub-id" x="43.76470588" y="201.88235294" class="meta">pub: Publisher</text>
+<g class="diagram-node theme-neutral"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
+<text id="ex-id" x="250.58823529" y="198.35294118" class="meta">ex: FanoutExchange</text>
+<g class="diagram-node theme-neutral"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
+<text id="qs-id" x="251.29411765" y="451.76470588" class="meta">qs: Queue[0..*]</text>
+<g class="diagram-node theme-neutral"><text id="recv-caption" x="535.05882353" y="268.23529412" class="node-label">회원별 후보 수신</text></g>
+<text id="recv-id" x="535.05882353" y="451.76470588" class="meta">recv: Receiver[0..*]</text>
+<g class="diagram-node theme-neutral"><text id="cond-caption-1" x="779.29411765" y="328.94117647" class="node-label">회원별 할인과 적립</text></g>
+<g class="diagram-node theme-neutral"><text id="cond-caption-2" x="779.29411765" y="352.23529412" class="node-label">조건 구성</text></g>
+<text id="cond-id" x="779.29411765" y="396" class="meta">cond: Composer</text>
+<g class="diagram-node theme-neutral"><text id="req-caption-1" x="779.29411765" y="488.47058824" class="node-label">회원 조건으로</text></g>
+<g class="diagram-node theme-neutral"><text id="req-caption-2" x="779.29411765" y="511.76470588" class="node-label">수익 재계산 요청</text></g>
+<text id="req-id" x="779.29411765" y="547.76470588" class="meta">req: Requester</text>
+<g class="diagram-node theme-neutral"><text id="policy-caption-1" x="249.88235294" y="634.58823529" class="node-label">상품 가격과</text></g>
+<g class="diagram-node theme-neutral"><text id="policy-caption-2" x="249.88235294" y="655.76470588" class="node-label">할인 정책</text></g>
+<text id="policy-id" x="249.88235294" y="683.29411765" class="meta">policy: BenefitPolicy</text>
+<g class="diagram-node theme-neutral"><text id="calc-caption-1" x="249.88235294" y="756" class="node-label">혜택을 반영해</text></g>
+<g class="diagram-node theme-neutral"><text id="calc-caption-2" x="249.88235294" y="780" class="node-label">회원별 예상 수익 계산</text></g>
+<text id="calc-id" x="249.88235294" y="813.17647059" class="meta">calc: ProfitCalculator</text>
+<g class="diagram-node theme-neutral"><text id="judge-caption-1" x="779.29411765" y="749.64705882" class="node-label">최소 수익 기준으로</text></g>
+<g class="diagram-node theme-neutral"><text id="judge-caption-2" x="779.29411765" y="772.94117647" class="node-label">알림 여부 판정</text></g>
+<text id="judge-id" x="779.29411765" y="823.76470588" class="meta">judge: Evaluator</text>
+<g class="diagram-node theme-neutral"><text id="out-caption" x="779.29411765" y="987.52941176" class="node-label">적격 알림 요청 저장</text></g>
+<text id="out-id" x="779.29411765" y="1024.23529412" class="meta">out: Writer</text>
+<g class="diagram-node theme-neutral"><text id="send-caption-1" x="535.05882353" y="986.11764706" class="node-label">저장된 요청을</text></g>
+<g class="diagram-node theme-neutral"><text id="send-caption-2" x="535.05882353" y="1010.11764706" class="node-label">Discord에 발송</text></g>
+<text id="send-id" x="535.05882353" y="1034.11764706" class="meta">send: Sender</text>
+<g class="diagram-node theme-neutral"><text id="api-caption" x="249.17647059" y="988.23529412" class="node-label">DM 메시지 전송 API</text></g>
+<text id="api-id" x="249.17647059" y="1023.52941176" class="meta">api: MessageEndpoint</text>
+<text id="flow-label-request" x="597.17647059" y="494.11764706" class="edgeText">«flow» 계산 요청</text>
+<text id="flow-label-profit" x="566.11764706" y="756" class="edgeText">«flow» 회원별 예상 수익</text>
+<text id="flow-legend" x="24.70588235" y="405.88235294" class="meta">점선 화살표 = «flow»</text>
+<path d="M17.64705882 276 H195.52941176 L208.23529412 288.70588235 V340.94117647 H17.64705882 Z" id="note-1" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
+<polyline points="195.52941176,276 195.52941176,288.70588235 208.23529412,288.70588235" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="note-1-text-0" x="26.11764706" y="301.41176471" class="meta">Optimal 한 조건으로</text>
+<text id="note-1-text-1" x="26.11764706" y="324" class="meta">계산한 기회</text>
+<path d="M770.82352941 144.70588235 H957.88235294 L970.58823529 157.41176471 V216.70588235 H770.82352941 Z" id="note-2" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
+<polyline points="957.88235294,144.70588235 957.88235294,157.41176471 970.58823529,157.41176471" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="note-2-text-0" x="779.29411765" y="170.11764706" class="meta">회원마다 보유한</text>
+<text id="note-2-text-1" x="779.29411765" y="192.70588235" class="meta">결제수단과 등급 등 설정</text>
+<path d="M525.88235294 840 H714.35294118 L727.05882353 852.70588235 V904.23529412 H525.88235294 Z" id="note-3" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
+<polyline points="714.35294118,840 714.35294118,852.70588235 727.05882353,852.70588235" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
+<text id="note-3-text-0" x="534.35294118" y="865.41176471" class="meta">적격한 경우에만</text>
+<text id="note-3-text-1" x="534.35294118" y="888" class="meta">전달 요청 저장</text>
+<line x1="111.88235294" x2="111.88235294" y1="217.05882353" y2="276" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
+<line x1="870.70588235" x2="870.70588235" y1="216.70588235" y2="300" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
+<polyline points="727.05882353,871.76470588 744.70588235,871.76470588 744.70588235,974.11764706 770.82352941,974.11764706" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
+</svg>
