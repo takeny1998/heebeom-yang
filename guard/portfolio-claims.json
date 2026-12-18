@@ -1030,6 +1030,17 @@
       "visualPages": [
         8
       ]
+    },
+    "P08-RECALC-CURVE-001": {
+      "changeType": "round-recalculation-request-route-with-bezier-curves-preserve-endpoints-and-arrow",
+      "allowedFiles": [
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
     }
   }
 }
