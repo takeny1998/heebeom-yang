@@ -906,6 +906,18 @@
         8,
         9
       ]
+    },
+    "P09-PLAN-ABBREVIATED-GRID-001": {
+      "changeType": "abbreviate-explain-identifiers-and-restore-two-column-height",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
     }
   }
 }
