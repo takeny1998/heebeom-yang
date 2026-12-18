@@ -500,7 +500,7 @@
         ],
         "h3": [
           "실행 경계와 모듈 컨벤션을 활용한 병목 추적",
-          "왕복 감소보다 SQL 형상 고정을 우선",
+          "동적 쿼리 발견 및 SQL 최적화",
           "고정 JPQL로 SQL 형상과 결과 귀속 단순화"
         ],
         "h4": []
@@ -535,13 +535,15 @@
             "anchors": [
               "모듈 컨벤션",
               "SQL 생성 지점",
-              "SQL 형상 고정을 우선해 고정 JPQL"
+              "세미 조인으로 변환되지 못하고",
+              "식별 키별 고정 JPQL"
             ]
           },
           {
             "id": "P09-RESULT-001",
             "role": "result",
             "anchors": [
+              "FirstMatch 세미 조인이 적용",
               "34.824ms → 0.202ms",
               "결과 재분류를 제거"
             ]
@@ -761,6 +763,18 @@
     },
     "P09-SQL-PANEL-001": {
       "changeType": "equal-height-code-panels",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
+    },
+    "P09-SEMIJOIN-001": {
+      "changeType": "semijoin-optimization-narrative-and-typography-selector-correction",
       "allowedFiles": [
         "index.html",
         "style.css",

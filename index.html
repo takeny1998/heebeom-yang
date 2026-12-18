@@ -142,5 +142,5 @@
   → <span class="code-keyword">Select #2~#33: dependent subquery × 32</span>
       → Filter: LOCATE(b.binding, ?) &gt; 0
           → Index lookup on b
-(fk_catalog_binding_entry)</pre></div></div><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행계획에 종속 서브쿼리 32개가 나타났습니다.</p><p>입력마다 SQL 구조가 달라 준비 문장의 재사용이 어려웠고, 반복 종속 서브쿼리는 실행 비용도 키울 수 있다고 판단했습니다. <strong>DB 왕복 감소보다 SQL 형상 고정을 우선해 고정 JPQL을 선택했습니다.</strong></p></section>
+(fk_catalog_binding_entry)</pre></div></div><h3 id="srs-sql-explain">동적 쿼리 발견 및 SQL 최적화</h3><p>AI가 DB 호출 횟수를 줄이기 위해 N개의 조회 조건을 하나의 동적 쿼리로 통합한 것을 확인했습니다. 실행계획을 분석한 결과, OR로 결합된 N개의 서브쿼리가 세미 조인으로 변환되지 못하고 종속 서브쿼리로 남는 구조임을 파악했습니다.</p><p>이를 식별 키별 고정 JPQL로 변경해 세미 조인 변환을 유도했습니다. 그 결과 <strong>FirstMatch 세미 조인이 적용되었으며, 입력 규모에 따른 SQL 준비 비용 증가를 억제했습니다.</strong></p></section>
 <section aria-labelledby="srs-sql-outcome" class="sql-result-block"><h3 id="srs-sql-outcome">고정 JPQL로 SQL 형상과 결과 귀속 단순화</h3><p class="sql-result-metric"><strong>입력 128개, SQL 준비 시간</strong><span>34.824ms → 0.202ms</span></p><p>가변 OR 조건 생성과 JVM의 식별 키별 결과 재분류를 제거했습니다. 집합 조회가 필요한 경로만 벌크 조회를 유지했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>09 / 09</span></footer></section></article></main></body></html>
