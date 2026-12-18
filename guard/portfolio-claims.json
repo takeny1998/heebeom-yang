@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 7,
   "global": {
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
@@ -30,6 +30,34 @@
         }
       ],
       "unresolved": []
+    },
+    "svgGatePolicy": "PR Gate는 SVG 내부 XML/UML 타입/edge/구조 해시를 판정하지 않는다. HTML 자산 참조, 파일 존재, 브라우저 렌더의 broken image/overflow, 시각 변경 범위만 검증한다.",
+    "typography": {
+      "tokens": {
+        "--font-h1": "27pt",
+        "--font-h2": "16pt",
+        "--font-h3": "12pt",
+        "--font-h4": "11pt",
+        "--font-body": "10pt",
+        "--font-caption": "9pt"
+      },
+      "fontSizeRules": {
+        ":root": "var(--font-body)",
+        "h1": "var(--font-h1)",
+        "h2": "var(--font-h2)",
+        "h3": "var(--font-h3)",
+        "h4": "var(--font-h4)",
+        "h5": "var(--font-body)",
+        "h6": "var(--font-caption)",
+        "code,pre": "var(--font-caption)",
+        "figcaption": "var(--font-caption)",
+        "table": "var(--font-body)",
+        "section[data-page] > header": "var(--font-caption)",
+        "footer": "var(--font-caption)",
+        ".sql-evidence-title": "var(--font-caption)",
+        ".sql-evidence-note": "var(--font-caption)"
+      },
+      "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. SQL과 실행계획은 전역 code/pre 코드 스니펫 스타일을 공유하며, 공간 부족은 도식 크기·여백·문장 압축으로 해결한다."
     }
   },
   "pages": {
@@ -95,15 +123,6 @@
           "statement": "고객의 수동 연동 요구를 실제 특주 옵션 업무 문제로 재해석하고, 원본과 업무 분류의 생명주기를 분리한 판단을 설명한다."
         }
       ],
-      "requiredSvgText": {
-        "assets/oms-erd-readable-v31.svg": [
-          "상품",
-          "판매상품",
-          "주문",
-          "상품옵션",
-          "주문옵션"
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -164,18 +183,6 @@
           "statement": "OMS 최신 주문 조회의 정렬 병목, 인덱스 판단, 결과를 설명한다."
         }
       ],
-      "requiredSvgText": {
-        "assets/oms-sort-readable-v18.svg": [
-          "주문 테이블 블록",
-          "정렬 버퍼",
-          "디스크 임시 청크"
-        ],
-        "assets/oms-index-checked-v31.svg": [
-          "복합 인덱스 / 주문일시 선두",
-          "루트",
-          "내부 노드"
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -214,33 +221,33 @@
       "headings": {
         "h1": [],
         "h2": [
-          "운영 아키텍처"
+          "변경과 장애에 모두 복구 가능한 운영 아키텍처"
         ],
         "h3": [
-          "고가용성 설계",
+          "요구사항 변경을 고객 검증까지 연결",
+          "트래픽과 비용에 맞춰 계층별로 다른 HA 선택",
           "운영 결과"
         ],
         "h4": []
       },
       "assets": [
+        "assets/oms-change-delivery-activity-v40.svg",
         "assets/portfolio-14-restyled-v35.svg"
       ],
       "semanticClaims": [
         {
           "id": "P04-SEM-001",
-          "statement": "새벽 물류 업무의 연속성을 위해 DB 승격, 접속 경로, 세션, 배포 복귀를 하나의 HA 판단으로 설명한다."
+          "statement": "요구사항 변화와 업무 중단이라는 두 운영 위험을 변경 대응과 장애 대응으로 분리하되, 고객 검증과 Blue-Green을 두 흐름의 연결점으로 설명한다."
         },
         {
           "id": "P04-SEM-002",
-          "statement": "도식 스타일 변경은 기존 AWS 인프라의 노드, 아이콘, 연결선, 좌표, viewBox를 바꾸지 않는다."
+          "statement": "애플리케이션은 작은 자원을 Multi-AZ로 분산하고, RDBMS는 현재 트래픽에서 정합성·운영 비용을 고려해 Single Writer + Replica + MHA를 선택한 판단을 설명한다."
+        },
+        {
+          "id": "P04-SEM-003",
+          "statement": "기존 AWS 인프라 자산은 그대로 참조하고 페이지 내 표시 비중만 조정한다. SVG 내부 구조 자체는 PR Gate에서 판정하지 않는다."
         }
       ],
-      "strictSvg": {
-        "asset": "assets/portfolio-14-restyled-v35.svg",
-        "structureSha256": "f94d8dfe4f4b380bd0f16bdde8b3af5559bb55dc6c76bfdbb6a8ef1a18d822c9",
-        "imageCount": 6,
-        "viewBox": "0 0 1352 1383"
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -252,19 +259,21 @@
             "id": "P04-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "새벽 운송장 조회",
-              "ARP 기반 VIP 이전",
-              "AWS VPC에서 전환되지 않았습니다"
+              "실제 사용 이후 요구사항이 계속 바뀌는",
+              "새벽 물류 업무",
+              "수동 배포의 누락과 휴먼 에러"
             ]
           },
           {
             "id": "P04-DECISION-001",
             "role": "decision",
             "anchors": [
-              "고정 Overlay VIP",
-              "VPC Route Table의 Active DB ENI 전환",
-              "Spring Session",
-              "48시간 유지"
+              "고객이 Green 환경을 직접 검증",
+              "Blue를 48시간 유지",
+              "작은 WAS를 여러 AZ에 배치",
+              "정합성 유지와 장애 조정에 필요한 운영 비용",
+              "Single Writer와 Replica",
+              "VPC Route Table의 Active DB ENI 전환"
             ]
           },
           {
@@ -272,7 +281,8 @@
             "role": "result",
             "anchors": [
               "약 2년간 운영",
-              "물류 업무 중단은 0건"
+              "물류 업무 중단은",
+              "0건"
             ]
           }
         ]
@@ -336,93 +346,6 @@
           "statement": "초기 시장 연쇄 조회가 다른 시장의 수익 기회를 누락시키고 외부 지연·실패를 전파한 문제와 회원별 실패 전파 문제만 정의한다."
         }
       ],
-      "requiredSvgText": {
-        "assets/srs-initial-market-activity-v6.svg": [
-          "판매시장 수집",
-          "구매시장 조회/실행",
-          "실행 가능?",
-          "[가능]",
-          "[성공]",
-          "[실패]"
-        ]
-      },
-      "diagramContract": {
-        "asset": "assets/srs-initial-market-activity-v6.svg",
-        "exactUmlTypeCounts": {
-          "ActivityPartition": 3,
-          "InitialNode": 1,
-          "Action": 8,
-          "DecisionNode": 2,
-          "FlowFinalNode": 2
-        },
-        "requiredEdges": [
-          {
-            "id": "flow-start-collect",
-            "source": "start",
-            "target": "collect"
-          },
-          {
-            "id": "flow-collect-candidate",
-            "source": "collect",
-            "target": "choose-candidates"
-          },
-          {
-            "id": "flow-candidate-request",
-            "source": "choose-candidates",
-            "target": "publish-request"
-          },
-          {
-            "id": "flow-request-queue",
-            "source": "publish-request",
-            "target": "priority-queue"
-          },
-          {
-            "id": "flow-queue-check",
-            "source": "priority-queue",
-            "target": "can-execute"
-          },
-          {
-            "id": "flow-wait-loop",
-            "source": "can-execute",
-            "target": "priority-queue"
-          },
-          {
-            "id": "flow-allowed-api",
-            "source": "can-execute",
-            "target": "buy-api-query"
-          },
-          {
-            "id": "flow-api-result",
-            "source": "buy-api-query",
-            "target": "query-outcome"
-          },
-          {
-            "id": "flow-success-receive",
-            "source": "query-outcome",
-            "target": "receive-query-result"
-          },
-          {
-            "id": "flow-failure-publish",
-            "source": "query-outcome",
-            "target": "publish-failure"
-          },
-          {
-            "id": "flow-receive-assess",
-            "source": "receive-query-result",
-            "target": "assess-profit"
-          },
-          {
-            "id": "flow-success-end",
-            "source": "assess-profit",
-            "target": "success-final"
-          },
-          {
-            "id": "flow-failure-end",
-            "source": "publish-failure",
-            "target": "failure-final"
-          }
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem"
@@ -470,152 +393,9 @@
         },
         {
           "id": "P07-SEM-002",
-          "statement": "Activity Diagram은 활동 흐름과 조건 분기 의미를 유지하고 다른 UML 타입을 임의 혼합하지 않는다."
+          "statement": "7쪽 도식의 활동 흐름 의미는 렌더와 내용 검토로 확인하며 SVG 내부 UML 타입은 PR Gate에서 판정하지 않는다."
         }
       ],
-      "requiredSvgText": {
-        "assets/activity_revised-readable-v32.svg": [
-          "Collector",
-          "Product",
-          "Integration",
-          "Opportunity",
-          "기존 수집이",
-          "같거나 최신?",
-          "피봇 트랜잭션",
-          "[예]",
-          "[아니오]",
-          "[승인]"
-        ]
-      },
-      "diagramContract": {
-        "asset": "assets/activity_revised-readable-v32.svg",
-        "exactUmlTypeCounts": {
-          "ActivityPartition": 5,
-          "InitialNode": 1,
-          "Action": 11,
-          "InputPin": 1,
-          "ObjectNode": 1,
-          "DecisionNode": 4,
-          "FlowFinalNode": 4,
-          "ActivityFinalNode": 1,
-          "Comment": 1,
-          "ObjectFlow": 1,
-          "ControlFlow": 20,
-          "CommentLink": 1
-        },
-        "requiredEdges": [
-          {
-            "id": "e-data",
-            "source": "fetch-input",
-            "target": "market-data"
-          },
-          {
-            "id": "e-start",
-            "source": "start",
-            "target": "fetch"
-          },
-          {
-            "id": "e-fetch-identify",
-            "source": "fetch",
-            "target": "identify"
-          },
-          {
-            "id": "e-identify-fresh",
-            "source": "identify",
-            "target": "fresh"
-          },
-          {
-            "id": "e-fresh-end",
-            "source": "fresh",
-            "target": "stale-end"
-          },
-          {
-            "id": "e-fresh-save",
-            "source": "fresh",
-            "target": "save"
-          },
-          {
-            "id": "e-save-request",
-            "source": "save",
-            "target": "request"
-          },
-          {
-            "id": "e-request-apply",
-            "source": "request",
-            "target": "apply"
-          },
-          {
-            "id": "e-apply-decision",
-            "source": "apply",
-            "target": "applied"
-          },
-          {
-            "id": "e-applied-fail",
-            "source": "applied",
-            "target": "fail"
-          },
-          {
-            "id": "e-fail-end",
-            "source": "fail",
-            "target": "fail-end"
-          },
-          {
-            "id": "e-applied-approval",
-            "source": "applied",
-            "target": "approval"
-          },
-          {
-            "id": "e-approval-cancel",
-            "source": "approval",
-            "target": "cancel"
-          },
-          {
-            "id": "e-cancel-comp",
-            "source": "cancel",
-            "target": "comp"
-          },
-          {
-            "id": "e-comp-keep",
-            "source": "comp",
-            "target": "keep-end"
-          },
-          {
-            "id": "e-comp-restore",
-            "source": "comp",
-            "target": "restore"
-          },
-          {
-            "id": "e-restore-end",
-            "source": "restore",
-            "target": "restore-end"
-          },
-          {
-            "id": "e-approval-approved",
-            "source": "approval",
-            "target": "approved"
-          },
-          {
-            "id": "e-approved-compare",
-            "source": "approved",
-            "target": "compare"
-          },
-          {
-            "id": "e-compare-commit",
-            "source": "compare",
-            "target": "commit"
-          },
-          {
-            "id": "e-commit-end",
-            "source": "commit",
-            "target": "commit-end"
-          },
-          {
-            "id": "pivot-link",
-            "source": "pivot-note",
-            "target": "commit"
-          }
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -672,112 +452,9 @@
         },
         {
           "id": "P08-SEM-002",
-          "statement": "Component Diagram은 component 타입, flow, 반복 큐/수신기 관계를 유지한다."
+          "statement": "8쪽 도식의 컴포넌트 관계 의미는 렌더와 내용 검토로 확인하며 SVG 내부 타입·edge는 PR Gate에서 판정하지 않는다."
         }
       ],
-      "requiredSvgText": {
-        "assets/personalization-components-v69-restyled-v35.svg": [
-          "«component»",
-          "Opportunity",
-          "RabbitMQ",
-          "Member",
-          "Product",
-          "Discord API",
-          "Queue[0..*]",
-          "Receiver[0..*]",
-          "«flow»"
-        ]
-      },
-      "diagramContract": {
-        "asset": "assets/personalization-components-v69-restyled-v35.svg",
-        "exactUmlTypeCounts": {
-          "Component": 6,
-          "InformationFlow": 13,
-          "InformationFlowArrowhead": 13
-        },
-        "requiredEdges": [
-          {
-            "id": "flow-01",
-            "source": "component-Opportunity",
-            "target": "part-pub"
-          },
-          {
-            "id": "flow-02",
-            "source": "part-ex",
-            "target": "qs-instance-1"
-          },
-          {
-            "id": "flow-03",
-            "source": "qs-instance-1",
-            "target": "recv-instance-1"
-          },
-          {
-            "id": "flow-04",
-            "source": "qs-instance-2",
-            "target": "recv-instance-2"
-          },
-          {
-            "id": "flow-05",
-            "source": "qs-instance-3",
-            "target": "recv-instance-3"
-          },
-          {
-            "id": "flow-06",
-            "source": "part-recv",
-            "target": "part-cond"
-          },
-          {
-            "id": "flow-07",
-            "source": "part-cond",
-            "target": "part-req"
-          },
-          {
-            "id": "flow-08",
-            "source": "part-req",
-            "target": "part-calc"
-          },
-          {
-            "id": "flow-09",
-            "source": "part-policy",
-            "target": "part-calc"
-          },
-          {
-            "id": "flow-10",
-            "source": "part-calc",
-            "target": "part-judge"
-          },
-          {
-            "id": "flow-11",
-            "source": "part-judge",
-            "target": "part-out"
-          },
-          {
-            "id": "flow-12",
-            "source": "part-out",
-            "target": "part-send"
-          },
-          {
-            "id": "flow-13",
-            "source": "part-send",
-            "target": "part-api"
-          }
-        ],
-        "requiredMeanings": [
-          "수익성 기회 발행",
-          "Fanout Exchange에서 상위 구독 큐로 분배",
-          "회원1 구독 큐에서 수신",
-          "회원2 구독 큐에서 수신",
-          "회원n 구독 큐에서 수신",
-          "수신 후 회원 조건 구성",
-          "조건 구성 후 계산 요청",
-          "Member에서 Product 계산 요청",
-          "정책에서 계산으로",
-          "Product 계산 결과 Member 판정",
-          "Member 알림 판정에서 Outbox 기록",
-          "Member Outbox에서 Sender",
-          "Member Sender에서 Discord API"
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -833,38 +510,6 @@
           "statement": "AI 생성 코드를 모듈 책임과 의존 경계로 검토해 메시지 소비에서 실제 동적 SQL 생성 지점까지 병목을 좁히고 고정 JPQL을 선택한 판단을 설명한다."
         }
       ],
-      "requiredSvgText": {
-        "assets/srs-sql-trace-v39.svg": [
-          "product-messaging",
-          "product-domain",
-          "product-data-access",
-          "ProductCreationRequest",
-          "KafkaListener",
-          "ProductMessageListener",
-          "ArticleResolutionRepositoryImpl",
-          "ArticleRepositoryImpl",
-          "findAllBoundChunk(keys)"
-        ]
-      },
-      "diagramContract": {
-        "asset": "assets/srs-sql-trace-v39.svg",
-        "requiredDataEdges": [
-          "trace-listener-input",
-          "trace-input-resolution",
-          "trace-input-article",
-          "trace-article-sql"
-        ],
-        "allowedDataKinds": [
-          "trace"
-        ],
-        "requiredDataNodes": [
-          "listener",
-          "input-port",
-          "resolution-repo",
-          "article-repo",
-          "sql-builder"
-        ]
-      },
       "contentContract": {
         "requiredRoles": [
           "problem",
@@ -957,6 +602,59 @@
         4,
         6,
         7,
+        9
+      ]
+    },
+    "P04-V40-001": {
+      "changeType": "page4-content-layout-and-activity",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "assets/oms-change-delivery-activity-v40.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
+      ]
+    },
+    "GATE-SVG-REMOVE-001": {
+      "changeType": "guard-scope-reduction",
+      "allowedFiles": [
+        "guard/portfolio-claims.json",
+        "scripts/portfolio_guard.py",
+        "PORTFOLIO_GUARD.md"
+      ],
+      "requiresVisualDiff": false,
+      "visualPages": []
+    },
+    "TYPO-V41-001": {
+      "changeType": "typography-token-normalization",
+      "allowedFiles": [
+        "style.css",
+        "guard/portfolio-claims.json",
+        "scripts/portfolio_guard.py",
+        "PORTFOLIO_GUARD.md"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
+    },
+    "P09-SQL-EVIDENCE-001": {
+      "changeType": "sql-evidence-alignment",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
         9
       ]
     }

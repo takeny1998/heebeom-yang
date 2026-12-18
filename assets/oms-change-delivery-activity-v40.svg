@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="520" viewBox="0 0 1500 520" data-diagram-type="uml-activity">
+  <title>OMS 변경 대응과 고객 검증 배포 흐름</title>
+  <desc>요구사항 변경부터 코드 수정, 자동 빌드와 Green 배포, 고객 검증, 트래픽 전환, Blue 유지와 복귀까지의 UML Activity Diagram.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="9" markerHeight="9" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#526d80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="520" fill="#ffffff"/>
+
+  <g id="lane-dev" data-uml-type="ActivityPartition">
+    <rect x="20" y="25" width="1460" height="135" rx="14" fill="#f7fafc" stroke="#b9cbd6" stroke-width="2"/>
+    <text x="48" y="58" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#24465a">개발</text>
+  </g>
+  <g id="lane-cicd" data-uml-type="ActivityPartition">
+    <rect x="20" y="180" width="1460" height="135" rx="14" fill="#f2f6f9" stroke="#b9cbd6" stroke-width="2"/>
+    <text x="48" y="213" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#24465a">CI/CD</text>
+  </g>
+  <g id="lane-ops" data-uml-type="ActivityPartition">
+    <rect x="20" y="335" width="1460" height="160" rx="14" fill="#f7fafc" stroke="#b9cbd6" stroke-width="2"/>
+    <text x="48" y="368" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#24465a">검증 · 운영</text>
+  </g>
+
+  <circle id="start" data-uml-type="InitialNode" cx="105" cy="105" r="12" fill="#263b49"/>
+
+  <g id="change" data-uml-type="Action">
+    <rect x="155" y="72" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="245" y="113" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">요구사항 변경</text>
+  </g>
+  <g id="push" data-uml-type="Action">
+    <rect x="390" y="72" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="480" y="113" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">코드 수정 · Push</text>
+  </g>
+
+  <g id="build" data-uml-type="Action">
+    <rect x="620" y="207" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="710" y="248" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">Build · Test</text>
+  </g>
+  <g id="green" data-uml-type="Action">
+    <rect x="855" y="207" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="945" y="248" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">Green 배포</text>
+  </g>
+
+  <g id="verify" data-uml-type="Action">
+    <rect x="1090" y="377" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="1180" y="404" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#20313e">고객 실제 업무 검증</text>
+    <text x="1180" y="429" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" fill="#526473">Green 환경</text>
+  </g>
+  <g id="approve" data-uml-type="DecisionNode">
+    <polygon points="1322,410 1370,370 1418,410 1370,450" fill="#fffaf4" stroke="#b7792f" stroke-width="2.4"/>
+    <text x="1370" y="415" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" font-weight="700" fill="#8b5a24">승인?</text>
+  </g>
+
+  <g id="switch" data-uml-type="Action">
+    <rect x="855" y="377" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="945" y="404" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#20313e">ALB → Green 전환</text>
+    <text x="945" y="429" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" fill="#526473">운영 트래픽 전환</text>
+  </g>
+  <g id="hold" data-uml-type="Action">
+    <rect x="620" y="377" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="710" y="404" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#20313e">Blue 48시간 유지</text>
+    <text x="710" y="429" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" fill="#526473">복귀 가능 상태</text>
+  </g>
+  <g id="issue" data-uml-type="DecisionNode">
+    <polygon points="520,410 568,370 616,410 568,450" fill="#fffaf4" stroke="#b7792f" stroke-width="2.4"/>
+    <text x="568" y="415" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" font-weight="700" fill="#8b5a24">문제?</text>
+  </g>
+  <g id="rollback" data-uml-type="Action">
+    <rect x="285" y="377" width="180" height="66" rx="12" fill="#ffffff" stroke="#b7792f" stroke-width="2.2"/>
+    <text x="375" y="404" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#20313e">Blue 복귀</text>
+    <text x="375" y="429" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" fill="#526473">트래픽 원복</text>
+  </g>
+  <g id="retire" data-uml-type="Action">
+    <rect x="55" y="377" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
+    <text x="145" y="404" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="19" font-weight="700" fill="#20313e">Blue 종료</text>
+    <text x="145" y="429" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="17" fill="#526473">변경 확정</text>
+  </g>
+
+  <circle id="success-end" data-uml-type="FlowFinalNode" cx="145" cy="470" r="13" fill="none" stroke="#263b49" stroke-width="2.6"/>
+  <circle cx="145" cy="470" r="7" fill="#263b49"/>
+  <circle id="rollback-end" data-uml-type="FlowFinalNode" cx="375" cy="470" r="13" fill="none" stroke="#263b49" stroke-width="2.6"/>
+  <circle cx="375" cy="470" r="7" fill="#263b49"/>
+
+  <path id="e-start-change" data-uml-type="ControlFlow" data-source="start" data-target="change" d="M117 105 H155" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-change-push" data-uml-type="ControlFlow" data-source="change" data-target="push" d="M335 105 H390" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-push-build" data-uml-type="ControlFlow" data-source="push" data-target="build" d="M570 105 H590 V240 H620" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-build-green" data-uml-type="ControlFlow" data-source="build" data-target="green" d="M800 240 H855" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-green-verify" data-uml-type="ControlFlow" data-source="green" data-target="verify" d="M1035 240 H1062 V410 H1090" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-verify-approve" data-uml-type="ControlFlow" data-source="verify" data-target="approve" d="M1270 410 H1322" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-approve-switch" data-uml-type="ControlFlow" data-source="approve" data-target="switch" d="M1322 410 H1035" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <text x="1245" y="397" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="16" fill="#526d80">[예]</text>
+  <path id="e-approve-change" data-uml-type="ControlFlow" data-source="approve" data-target="change" d="M1370 370 V52 H245 V72" fill="none" stroke="#8a9aa4" stroke-width="2.2" stroke-dasharray="8 6" marker-end="url(#arrow)"/>
+  <text x="1295" y="352" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="16" fill="#526d80">[아니오]</text>
+  <path id="e-switch-hold" data-uml-type="ControlFlow" data-source="switch" data-target="hold" d="M855 410 H800" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-hold-issue" data-uml-type="ControlFlow" data-source="hold" data-target="issue" d="M620 410 H616" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-issue-rollback" data-uml-type="ControlFlow" data-source="issue" data-target="rollback" d="M520 410 H465" fill="none" stroke="#b7792f" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <text x="486" y="397" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="16" fill="#8b5a24">[예]</text>
+  <path id="e-rollback-end" data-uml-type="ControlFlow" data-source="rollback" data-target="rollback-end" d="M375 443 V457" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <path id="e-issue-retire" data-uml-type="ControlFlow" data-source="issue" data-target="retire" d="M568 450 V480 H235 V410" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+  <text x="500" y="472" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="16" fill="#526d80">[아니오]</text>
+  <path id="e-retire-end" data-uml-type="ControlFlow" data-source="retire" data-target="success-end" d="M145 443 V457" fill="none" stroke="#526d80" stroke-width="2.6" marker-end="url(#arrow)"/>
+</svg>
