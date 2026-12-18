@@ -1064,6 +1064,19 @@
       "visualPages": [
         8
       ]
+    },
+    "P07-COMMON-DIAGRAM-LAYOUT-001": {
+      "changeType": "normalize-activity-diagram-to-shared-design-and-remove-page-specific-layout-overrides",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "assets/activity_revised-readable-v32.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }
