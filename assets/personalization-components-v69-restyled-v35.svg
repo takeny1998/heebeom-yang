@@ -254,9 +254,9 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <rect height="2.82352941" width="6.35294118" x="453.88235294" y="870.35294118" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
 <rect height="2.82352941" width="6.35294118" x="453.88235294" y="876" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
 <g class="diagram-node theme-neutral"><rect height="84.70588235" id="part-pub" width="157.41176471" x="33.17647059" y="132.35294118" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="88.23529412" id="part-ex" width="228" x="240.70588235" y="130.58823529" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="222.35294118" id="part-qs" width="228" x="240.70588235" y="243.52941176" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="222.35294118" id="part-recv" width="201.17647059" x="525.88235294" y="243.52941176" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><rect height="88.23529412" id="part-ex" width="228" x="240.70588235" y="130.58823529" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><rect height="222.35294118" id="part-qs" width="228" x="240.70588235" y="243.52941176" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><rect height="222.35294118" id="part-recv" width="201.17647059" x="525.88235294" y="243.52941176" class="node-surface"/></g>
 <g class="diagram-node theme-neutral"><rect height="109.41176471" id="part-cond" width="199.76470588" x="770.82352941" y="300" class="node-surface"/></g>
 <g class="diagram-node theme-neutral"><rect height="98.82352941" id="part-req" width="199.76470588" x="770.82352941" y="458.82352941" class="node-surface"/></g>
 <g class="diagram-node theme-neutral"><rect height="80.47058824" id="part-policy" width="228" x="240.70588235" y="609.88235294" class="node-surface"/></g>
@@ -265,19 +265,19 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-out" width="199.76470588" x="770.82352941" y="957.88235294" class="node-surface"/></g>
 <g class="diagram-node theme-neutral"><rect height="85.41176471" id="part-send" width="201.17647059" x="525.88235294" y="955.76470588" class="node-surface"/></g>
 <g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-api" width="228" x="240.70588235" y="957.88235294" class="node-surface"/></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-1" width="202.58823529" x="253.41176471" y="278.82352941" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="qs-instance-text-1" x="261.17647059" y="299.29411765" class="node-label">회원₁ 구독 큐</text></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-2" width="202.58823529" x="253.41176471" y="321.17647059" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="qs-instance-text-2" x="261.17647059" y="341.64705882" class="node-label">회원₂ 구독 큐</text></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-3" width="202.58823529" x="253.41176471" y="384.70588235" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="qs-instance-text-3" x="261.17647059" y="405.17647059" class="node-label">회원ₙ 구독 큐</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-1" width="202.58823529" x="253.41176471" y="278.82352941" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="qs-instance-text-1" x="261.17647059" y="299.29411765" class="node-label">회원₁ 구독 큐</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-2" width="202.58823529" x="253.41176471" y="321.17647059" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="qs-instance-text-2" x="261.17647059" y="341.64705882" class="node-label">회원₂ 구독 큐</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-3" width="202.58823529" x="253.41176471" y="384.70588235" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="qs-instance-text-3" x="261.17647059" y="405.17647059" class="node-label">회원ₙ 구독 큐</text></g>
 <g class="diagram-node theme-neutral"><text id="qs-ellipsis" x="349.05882353" y="373.41176471" class="node-label">⋮</text></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-1" width="175.76470588" x="538.58823529" y="278.82352941" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="recv-instance-text-1" x="546.35294118" y="299.29411765" class="node-label">회원₁ 후보 수신</text></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-2" width="175.76470588" x="538.58823529" y="321.17647059" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="recv-instance-text-2" x="546.35294118" y="341.64705882" class="node-label">회원₂ 후보 수신</text></g>
-<g class="diagram-node theme-blue"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-3" width="175.76470588" x="538.58823529" y="384.70588235" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><text id="recv-instance-text-3" x="546.35294118" y="405.17647059" class="node-label">회원ₙ 후보 수신</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-1" width="175.76470588" x="538.58823529" y="278.82352941" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="recv-instance-text-1" x="546.35294118" y="299.29411765" class="node-label">회원₁ 후보 수신</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-2" width="175.76470588" x="538.58823529" y="321.17647059" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="recv-instance-text-2" x="546.35294118" y="341.64705882" class="node-label">회원₂ 후보 수신</text></g>
+<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-3" width="175.76470588" x="538.58823529" y="384.70588235" class="node-surface"/></g>
+<g class="diagram-node theme-focus"><text id="recv-instance-text-3" x="546.35294118" y="405.17647059" class="node-label">회원ₙ 후보 수신</text></g>
 <g class="diagram-node theme-neutral"><text id="recv-ellipsis" x="620.82352941" y="373.41176471" class="node-label">⋮</text></g>
 <g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="수익성 기회 발행" data-uml-type="InformationFlow" id="flow-01" data-source="component-Opportunity" data-target="part-pub" points="190.58823529,174.70588235 240.70588235,174.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
 <polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-01" points="230.82352941,169.76470588 240.70588235,174.70588235 230.82352941,179.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
@@ -307,11 +307,11 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-13" points="478.58823529,993.52941176 468.70588235,998.47058824 478.58823529,1003.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
 <g class="diagram-node theme-neutral"><text id="pub-caption" x="43.76470588" y="161.64705882" class="node-label">수익성 기회</text></g>
 <text id="pub-id" x="43.76470588" y="201.88235294" class="meta">pub: Publisher</text>
-<g class="diagram-node theme-neutral"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
+<g class="diagram-node theme-focus"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
 <text id="ex-id" x="250.58823529" y="198.35294118" class="meta">ex: FanoutExchange</text>
-<g class="diagram-node theme-neutral"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
+<g class="diagram-node theme-focus"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
 <text id="qs-id" x="251.29411765" y="451.76470588" class="meta">qs: Queue[0..*]</text>
-<g class="diagram-node theme-neutral"><text id="recv-caption" x="535.05882353" y="268.23529412" class="node-label">회원별 후보 수신</text></g>
+<g class="diagram-node theme-focus"><text id="recv-caption" x="535.05882353" y="268.23529412" class="node-label">회원별 후보 수신</text></g>
 <text id="recv-id" x="535.05882353" y="451.76470588" class="meta">recv: Receiver[0..*]</text>
 <g class="diagram-node theme-neutral"><text id="cond-caption-1" x="779.29411765" y="328.94117647" class="node-label">회원별 할인과 적립</text></g>
 <g class="diagram-node theme-neutral"><text id="cond-caption-2" x="779.29411765" y="352.23529412" class="node-label">조건 구성</text></g>

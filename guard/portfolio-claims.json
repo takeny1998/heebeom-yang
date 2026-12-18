@@ -442,8 +442,7 @@
         ],
         "h3": [
           "핵심 문제와 설계 방향",
-          "메시지 분배 방식과 트랜잭션 경계",
-          "검증 결과"
+          "메시지 분배 방식과 트랜잭션 경계"
         ],
         "h4": []
       },
@@ -472,17 +471,17 @@
             "role": "problem",
             "anchors": [
               "5,400가지 조합",
-              "전체 회원을 일괄 처리할 경우 트랜잭션이 장기화"
+              "회원 전체를 일괄 처리할 경우 트랜잭션 장기화"
             ]
           },
           {
             "id": "P08-DECISION-001",
             "role": "decision",
             "anchors": [
-              "시장 기준의 수익 기회를 먼저 확정하고 회원별 수익 계산을 후속 처리로 분리",
-              "가상 회원 1,000명과 수익 기회 8건",
+              "시장 기준의 수익 기회만 공통으로 확정하고 회원별 수익은 별도로 계산",
+              "가상 회원 1,000명과 수익 기회 8건의 동시 발생",
               "Kafka 일괄 처리, Kafka 기반 작업 관리, RabbitMQ Fanout",
-              "회원별 트랜잭션을 독립시키면서 작업 분배를 메시지 브로커에 위임"
+              "회원별 트랜잭션을 분리하고 작업 분배를 브로커에 위임"
             ]
           },
           {
@@ -990,6 +989,18 @@
       "changeType": "place-user-specified-copy-immediately-below-diagram",
       "allowedFiles": [
         "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
+    },
+    "P08-FANOUT-FOCUS-001": {
+      "changeType": "consolidate-design-and-comparison-into-two-blocks-highlight-fanout-queue-receiver-with-shared-focus-theme",
+      "allowedFiles": [
+        "index.html",
+        "assets/personalization-components-v69-restyled-v35.svg",
         "guard/portfolio-claims.json"
       ],
       "requiresVisualDiff": true,
