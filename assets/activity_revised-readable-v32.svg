@@ -290,18 +290,18 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
     <text x="771.61619847" y="266.15833637" text-anchor="middle" class="node-label">판매가 갱신</text>
   </g>
   <g id="applied" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="771.61619847,302.07953302 862.24005837,354.61510398 771.61619847,407.15067494 680.99233856,354.61510398" class="decision" stroke-linejoin="round"/>
-    <text x="771.61619847" y="350.47792777" text-anchor="middle" class="node-label">가격 반영</text>
-    <text x="771.61619847" y="372.54286757" text-anchor="middle" class="node-label">성공?</text>
+    <polygon points="771.61619847,285.18496899 862.24005837,337.72053995 771.61619847,390.25611091 680.99233856,337.72053995" class="decision" stroke-linejoin="round"/>
+    <text x="771.61619847" y="333.58336374" text-anchor="middle" class="node-label">가격 반영</text>
+    <text x="771.61619847" y="355.64830354" text-anchor="middle" class="node-label">성공?</text>
   </g>
   <g id="fail" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="329.66070777" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="350.47792777" text-anchor="middle" class="node-label">가격 반영 실패</text>
-    <text x="469.53666545" y="372.54286756" text-anchor="middle" class="node-label">작업 취소</text>
+    <rect x="374.31594309" y="312.76614374" width="190.44144473" height="49.90879241" class="node-surface"/>
+    <text x="469.53666545" y="333.58336374" text-anchor="middle" class="node-label">가격 반영 실패</text>
+    <text x="469.53666545" y="355.64830353" text-anchor="middle" class="node-label">작업 취소</text>
   </g>
   <g id="fail-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="342.79460051" cy="354.61510398" r="7.55198833" class="final-ring"/>
-    <path d="M339.44545786 351.26596133 L346.14374316 357.96424663 M339.44545786 357.96424663 L346.14374316 351.26596133" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
+    <circle cx="342.79460051" cy="337.72053995" r="7.55198833" class="final-ring"/>
+    <path d="M339.44545786 334.3713973 L346.14374316 341.0696826 M339.44545786 341.0696826 L346.14374316 334.3713973" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
   </g>
   <g id="approval" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
     <polygon points="167.45713243,514.46442905 258.08099234,567 167.45713243,619.53557096 76.83327253,567" class="decision" stroke-linejoin="round"/>
@@ -309,37 +309,37 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
     <text x="167.45713243" y="584.92776359" text-anchor="middle" class="node-label">여전히 최신?</text>
   </g>
   <g id="cancel" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="569.6825976" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="590.49981759" text-anchor="middle" class="node-label">가격 변경</text>
-    <text x="469.53666545" y="612.56475739" text-anchor="middle" class="node-label">취소 요청</text>
+    <rect x="374.31594309" y="578.12987961" width="190.44144473" height="49.90879241" class="node-surface"/>
+    <text x="469.53666545" y="598.9470996" text-anchor="middle" class="node-label">가격 변경</text>
+    <text x="469.53666545" y="621.0120394" text-anchor="middle" class="node-label">취소 요청</text>
   </g>
   <g id="comp" data-uml-type="DecisionNode" class="diagram-node theme-neutral">
-    <polygon points="771.61619847,542.10142284 862.24005837,594.6369938 771.61619847,647.17256476 680.99233856,594.6369938" class="decision" stroke-linejoin="round"/>
-    <text x="771.61619847" y="590.49981759" text-anchor="middle" class="node-label">취소 대상</text>
-    <text x="771.61619847" y="612.56475739" text-anchor="middle" class="node-label">현재 적용?</text>
+    <polygon points="771.61619847,550.54870486 862.24005837,603.08427582 771.61619847,655.61984678 680.99233856,603.08427582" class="decision" stroke-linejoin="round"/>
+    <text x="771.61619847" y="598.94709961" text-anchor="middle" class="node-label">취소 대상</text>
+    <text x="771.61619847" y="621.0120394" text-anchor="middle" class="node-label">현재 적용?</text>
   </g>
   <g id="keep-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="899.67165268" cy="594.6369938" r="7.55198833" class="final-ring"/>
-    <path d="M896.32251003 591.28785115 L903.02079533 597.98613645 M896.32251003 597.98613645 L903.02079533 591.28785115" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
+    <circle cx="899.67165268" cy="603.08427582" r="7.55198833" class="final-ring"/>
+    <path d="M896.32251003 599.73513317 L903.02079533 606.43341847 M896.32251003 606.43341847 L903.02079533 599.73513317" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
   </g>
   <g id="restore" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="676.06712879" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="696.88434879" text-anchor="middle" class="node-label">변경 전 가격</text>
-    <text x="771.61619847" y="718.94928859" text-anchor="middle" class="node-label">복원</text>
+    <rect x="676.3954761" y="667.61984678" width="190.44144473" height="49.90879241" class="node-surface"/>
+    <text x="771.61619847" y="688.43706678" text-anchor="middle" class="node-label">변경 전 가격</text>
+    <text x="771.61619847" y="710.50200658" text-anchor="middle" class="node-label">복원</text>
   </g>
   <g id="restore-end" data-uml-type="FlowFinalNode" class="diagram-node theme-neutral">
-    <circle cx="899.67165268" cy="701.021525" r="7.55198833" class="final-ring"/>
-    <path d="M896.32251003 697.67238235 L903.02079533 704.37066765 M896.32251003 704.37066765 L903.02079533 697.67238235" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
+    <circle cx="899.67165268" cy="692.57424299" r="7.55198833" class="final-ring"/>
+    <path d="M896.32251003 689.22510034 L903.02079533 695.92338564 M896.32251003 695.92338564 L903.02079533 689.22510034" fill="none" stroke="var(--flow)" stroke-width="var(--stroke-default)"/>
   </g>
   <g id="approved" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="374.31594309" y="860.9266691" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="469.53666545" y="881.74388909" text-anchor="middle" class="node-label">반영 승인 및</text>
-    <text x="469.53666545" y="903.80882889" text-anchor="middle" class="node-label">수익 비교 요청</text>
+    <rect x="374.31594309" y="877.82123313" width="190.44144473" height="49.90879241" class="node-surface"/>
+    <text x="469.53666545" y="898.63845312" text-anchor="middle" class="node-label">반영 승인 및</text>
+    <text x="469.53666545" y="920.70339292" text-anchor="middle" class="node-label">수익 비교 요청</text>
   </g>
   <g id="compare" data-uml-type="Action" class="diagram-node theme-neutral">
-    <rect x="676.3954761" y="860.9266691" width="190.44144473" height="49.90879241" class="node-surface"/>
-    <text x="771.61619847" y="881.74388909" text-anchor="middle" class="node-label">동일 상품/사이즈</text>
-    <text x="771.61619847" y="903.80882889" text-anchor="middle" class="node-label">유효 가격 비교</text>
+    <rect x="676.3954761" y="877.82123313" width="190.44144473" height="49.90879241" class="node-surface"/>
+    <text x="771.61619847" y="898.63845312" text-anchor="middle" class="node-label">동일 상품/사이즈</text>
+    <text x="771.61619847" y="920.70339292" text-anchor="middle" class="node-label">유효 가격 비교</text>
   </g>
   <g id="commit" data-uml-type="Action" class="diagram-node theme-neutral">
     <rect x="676.3954761" y="939.73002554" width="190.44144473" height="49.90879241" class="node-surface"/>
@@ -363,24 +363,24 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
   <polygon id="e-fresh-end-fixed-arrowhead" points="56.8040861,351.33163079 49.58044509,355.27179861 56.8040861,359.21196644" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fresh-save" data-source="fresh" data-target="save" points="167.45713243,407.80736957 167.45713243,432.76176578" data-uml-type="ControlFlow" class="edge-path"/></g>
   <polygon id="e-fresh-save-fixed-arrowhead" points="163.51696461,425.53812477 167.45713243,432.76176578 171.39730026,425.53812477" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-save-request" data-source="save" data-target="request" points="262.6778548,457.71616199 318.49689894,457.71616199 318.49689894,248.23057278 374.31594309,248.23057278" data-uml-type="ControlFlow" class="edge-path"/></g>
   <polygon id="e-save-request-fixed-arrowhead" points="367.09230208,252.17074061 374.31594309,248.23057278 367.09230208,244.29040495" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-request-apply" data-source="request" data-target="apply" points="564.75738782,248.23057278 676.3954761,248.23057278" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-request-apply-fixed-arrowhead" points="669.17183509,252.17074061 676.3954761,248.23057278 669.17183509,244.29040495" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-apply-decision" data-source="apply" data-target="applied" points="771.61619847,273.18496899 771.61619847,302.07953302" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-apply-decision-fixed-arrowhead" points="767.67603064,294.85589201 771.61619847,302.07953302 775.5563663,294.85589201" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-fail" data-source="applied" data-target="fail" points="680.99233856,354.61510398 564.75738782,354.61510398" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-applied-fail-fixed-arrowhead" points="571.98102883,350.67493615 564.75738782,354.61510398 571.98102883,358.55527181" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fail-end" data-source="fail" data-target="fail-end" points="374.31594309,354.61510398 350.34658884,354.61510398" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-fail-end-fixed-arrowhead" points="357.57022985,350.67493615 350.34658884,354.61510398 357.57022985,358.55527181" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-approval" data-source="applied" data-target="approval" data-uml-type="ControlFlow" points="771.61619847,407.15067494 771.61619847,505 285,505 285,567 258.08099234,567" class="edge-path"/></g><polygon id="e-applied-approval-fixed-arrowhead" points="265.30463335,563.05983217 258.08099234,567 265.30463335,570.94016783" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-cancel" data-source="approval" data-target="cancel" points="212.76906238,593.26778548 318.49689894,593.26778548 318.49689894,594.6369938 374.31594309,594.6369938" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-approval-cancel-fixed-arrowhead" points="367.09230208,598.57716163 374.31594309,594.6369938 367.09230208,590.69682597" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-cancel-comp" data-source="cancel" data-target="comp" points="564.75738782,594.6369938 680.99233856,594.6369938" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-cancel-comp-fixed-arrowhead" points="673.76869755,598.57716163 680.99233856,594.6369938 673.76869755,590.69682597" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-keep" data-source="comp" data-target="keep-end" points="862.24005837,594.6369938 892.11966436,594.6369938" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-comp-keep-fixed-arrowhead" points="884.89602335,598.57716163 892.11966436,594.6369938 884.89602335,590.69682597" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-restore" data-source="comp" data-target="restore" points="771.61619847,647.17256476 771.61619847,676.06712879" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-comp-restore-fixed-arrowhead" points="767.67603064,668.84348778 771.61619847,676.06712879 775.5563663,668.84348778" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-restore-end" data-source="restore" data-target="restore-end" points="866.83692083,701.02152499 892.11966436,701.02152499" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-restore-end-fixed-arrowhead" points="884.89602335,704.96169282 892.11966436,701.02152499 884.89602335,697.08135716" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-approved" data-source="approval" data-target="approved" data-uml-type="ControlFlow" points="167.45713243,619.53557096 167.45713243,885.8810653 374.31594309,885.8810653" class="edge-path"/></g><polygon id="e-approval-approved-fixed-arrowhead" points="367.09230208,889.82123313 374.31594309,885.8810653 367.09230208,881.94089748" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approved-compare" data-source="approved" data-target="compare" points="564.75738781,885.8810653 676.3954761,885.8810653" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-approved-compare-fixed-arrowhead" points="669.1718351,889.82123313 676.3954761,885.8810653 669.1718351,881.94089748" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-compare-commit" data-source="compare" data-target="commit" points="771.61619847,910.83546151 771.61619847,939.73002554" data-uml-type="ControlFlow" class="edge-path"/></g>
-  <polygon id="e-compare-commit-fixed-arrowhead" points="767.67603065,932.50638453 771.61619847,939.73002554 775.55636629,932.50638453" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-commit-end" data-source="commit" data-target="commit-end" points="771.61619847,989.63881795 771.61619847,1013.6081722" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-request-apply-fixed-arrowhead" points="669.17183509,252.17074061 676.3954761,248.23057278 669.17183509,244.29040495" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-apply-decision" data-source="apply" data-target="applied" points="771.61619847,273.18496899 771.61619847,285.18496899" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-apply-decision-fixed-arrowhead" points="767.67603064,277.96132798 771.61619847,285.18496899 775.5563663,277.96132798" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-fail" data-source="applied" data-target="fail" points="680.99233856,337.72053995 564.75738782,337.72053995" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-applied-fail-fixed-arrowhead" points="571.98102883,333.78037212 564.75738782,337.72053995 571.98102883,341.66070778" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-fail-end" data-source="fail" data-target="fail-end" points="374.31594309,337.72053995 350.34658884,337.72053995" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-fail-end-fixed-arrowhead" points="357.57022985,333.78037212 350.34658884,337.72053995 357.57022985,341.66070778" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-applied-approval" data-source="applied" data-target="approval" data-uml-type="ControlFlow" points="771.61619847,390.25611091 771.61619847,505 285,505 285,567 258.08099234,567" class="edge-path"/></g><polygon id="e-applied-approval-fixed-arrowhead" points="265.30463335,563.05983217 258.08099234,567 265.30463335,570.94016783" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-cancel" data-source="approval" data-target="cancel" points="212.76906238,593.26778548 318.49689894,593.26778548 318.49689894,603.08427582 374.31594309,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-approval-cancel-fixed-arrowhead" points="367.09230208,607.02444365 374.31594309,603.08427582 367.09230208,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-cancel-comp" data-source="cancel" data-target="comp" points="564.75738782,603.08427582 680.99233856,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-cancel-comp-fixed-arrowhead" points="673.76869755,607.02444365 680.99233856,603.08427582 673.76869755,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-keep" data-source="comp" data-target="keep-end" points="862.24005837,603.08427582 892.11966436,603.08427582" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-comp-keep-fixed-arrowhead" points="884.89602335,607.02444365 892.11966436,603.08427582 884.89602335,599.14410799" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-comp-restore" data-source="comp" data-target="restore" points="771.61619847,655.61984678 771.61619847,667.61984678" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-comp-restore-fixed-arrowhead" points="767.67603064,660.39620576 771.61619847,667.61984678 775.5563663,660.39620576" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-restore-end" data-source="restore" data-target="restore-end" points="866.83692083,692.57424298 892.11966436,692.57424298" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-restore-end-fixed-arrowhead" points="884.89602335,696.51441081 892.11966436,692.57424298 884.89602335,688.63407515" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approval-approved" data-source="approval" data-target="approved" data-uml-type="ControlFlow" points="167.45713243,619.53557095 167.45713243,902.77562933 374.31594309,902.77562933" class="edge-path"/></g><polygon id="e-approval-approved-fixed-arrowhead" points="367.09230208,906.71579716 374.31594309,902.77562933 367.09230208,898.83546151" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-approved-compare" data-source="approved" data-target="compare" points="564.75738782,902.77562933 676.3954761,902.77562933" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-approved-compare-fixed-arrowhead" points="669.17183509,906.71579716 676.3954761,902.77562933 669.17183509,898.83546151" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-compare-commit" data-source="compare" data-target="commit" points="771.61619847,927.73002554 771.61619847,939.73002554" data-uml-type="ControlFlow" class="edge-path"/></g>
+  <polygon id="e-compare-commit-fixed-arrowhead" points="767.67603064,932.50638453 771.61619847,939.73002554 775.5563663,932.50638453" class="arrow-marker"/><g class="diagram-edge"><polyline id="e-commit-end" data-source="commit" data-target="commit-end" points="771.61619847,989.63881795 771.61619847,1013.6081722" data-uml-type="ControlFlow" class="edge-path"/></g>
   <polygon id="e-commit-end-fixed-arrowhead" points="767.67603065,1006.38453119 771.61619847,1013.6081722 775.55636629,1006.38453119" class="arrow-marker"/><polyline id="pivot-link" data-source="pivot-note" data-target="commit" points="577.23458592,965.34111638 676.3954761,965.34111638" stroke-dasharray="7 7" data-uml-type="CommentLink" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
   <text id="guard-e-fresh-end" x="57.13243342" y="334.91426487" text-anchor="middle" class="guard">[예]</text>
   <text id="guard-e-fresh-save" x="211.45567311" y="421.59795695" text-anchor="middle" class="guard">[아니오]</text>
-  <text id="guard-e-applied-fail" x="615.32287486" y="340.61510398" text-anchor="middle" class="guard">[실패]</text>
-  <text id="guard-e-applied-approval" x="814.30134987" y="435.15067494" text-anchor="middle" class="guard">[성공]</text>
-  <text id="guard-e-approval-cancel" x="344" y="580.6369938" text-anchor="middle" class="guard">[거절]</text>
-  <text id="guard-e-comp-keep" x="876.68734039" y="579.6369938" text-anchor="middle" class="guard">[다름]</text>
-  <text id="guard-e-comp-restore" x="817.58482306" y="667.06712879" text-anchor="middle" class="guard">[같음]</text>
-  <text id="guard-e-approval-approved" x="202.91864283" y="752.70831813" text-anchor="middle" class="guard">[승인]</text>
+  <text id="guard-e-applied-fail" x="615.32287486" y="323.72053995" text-anchor="middle" class="guard">[실패]</text>
+  <text id="guard-e-applied-approval" x="814.30134987" y="418.25611091" text-anchor="middle" class="guard">[성공]</text>
+  <text id="guard-e-approval-cancel" x="344" y="589.08427582" text-anchor="middle" class="guard">[거절]</text>
+  <text id="guard-e-comp-keep" x="876.68734039" y="588.08427582" text-anchor="middle" class="guard">[다름]</text>
+  <text id="guard-e-comp-restore" x="817.58482306" y="662.61984678" text-anchor="middle" class="guard">[같음]</text>
+  <text id="guard-e-approval-approved" x="202.91864283" y="761.15560014" text-anchor="middle" class="guard">[승인]</text>
 </svg>

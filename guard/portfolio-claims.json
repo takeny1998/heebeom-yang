@@ -1088,6 +1088,17 @@
       "visualPages": [
         7
       ]
+    },
+    "P07-OPPORTUNITY-COMPACT-PAIRS-001": {
+      "changeType": "compact-each-opportunity-node-pair-and-equalize-between-pair-gaps",
+      "allowedFiles": [
+        "assets/activity_revised-readable-v32.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }
