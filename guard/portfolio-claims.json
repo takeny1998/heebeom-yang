@@ -526,8 +526,7 @@
             "role": "problem",
             "anchors": [
               "코드 변경에 따른 부작용과 영향 범위를 통제",
-              "MariaDB CPU 사용률이 최대 369%",
-              "3.16% 이하"
+              "MariaDB CPU 사용률이 최대 369%"
             ]
           },
           {
@@ -535,7 +534,7 @@
             "role": "decision",
             "anchors": [
               "서브모듈별 책임과 의존 관계",
-              "SQL 생성 지점",
+              "데이터 조회 과정에 문제가 있을 것으로 판단",
               "세미 조인으로 변환되지 못해",
               "식별 키별 고정 JPQL"
             ]
@@ -545,9 +544,8 @@
             "role": "result",
             "anchors": [
               "FirstMatch 세미 조인으로 변환",
-              "상품 생성 요청 398건",
-              "총 2,029건",
-              "최고 23.96%"
+              "약 2,000건",
+              "최고 369%보다 낮은 23.96%"
             ]
           }
         ]
@@ -789,6 +787,17 @@
     },
     "P09-OPERATION-RESULT-001": {
       "changeType": "ai-code-impact-and-operational-observation-narrative",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
+    },
+    "P09-CPU-NARRATIVE-001": {
+      "changeType": "refine-bottleneck-judgment-and-validation-result",
       "allowedFiles": [
         "index.html",
         "guard/portfolio-claims.json"
