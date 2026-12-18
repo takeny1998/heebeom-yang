@@ -116,7 +116,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
 .sql-analysis-figure figcaption{margin-top:.4mm;}
-.sql-evidence{display:grid;align-items:stretch;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:2.2mm;margin-top:1.2mm;}
+.sql-evidence{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2mm;margin-top:1.2mm;}
 .sql-evidence-card{min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}

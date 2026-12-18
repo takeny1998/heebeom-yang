@@ -326,7 +326,17 @@
       "arrow": false,
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "line"
+      "route": "curve",
+      "curve": [
+        [
+          16,
+          0
+        ],
+        [
+          -16,
+          0
+        ]
+      ]
     }
   ],
   "annotations": [],
@@ -389,7 +399,7 @@
                       "domain-service",
                       "domain-impl"
                     ],
-                    "gap": "normal"
+                    "gap": "route"
                   },
                   "article"
                 ],

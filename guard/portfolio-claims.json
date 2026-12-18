@@ -819,6 +819,20 @@
       "visualPages": [
         9
       ]
+    },
+    "P09-PLAN-COMPARISON-001": {
+      "changeType": "compare-before-after-execution-plans-and-refine-core-layout",
+      "allowedFiles": [
+        "diagrams/definitions/srs-module-hierarchy.json",
+        "assets/srs-module-hierarchy-restored.svg",
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
     }
   }
 }
