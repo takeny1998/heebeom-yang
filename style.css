@@ -16,7 +16,7 @@
 body { margin:0; background:#e9eef2; }
 main { margin:0; }
 section[data-page] {
-  width:210mm; height:297mm; margin:7mm auto; padding:12mm 16mm 26mm; position:relative;
+  width:210mm; height:297mm; margin:7mm auto; padding:12mm 16mm 18mm; position:relative;
   background:white; display:flex; flex-direction:column; break-after:page;
 }
 section[data-page]:last-child { break-after:auto; }
@@ -110,7 +110,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-case h3{margin:2mm 0 1.2mm;}
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
-.sql-evidence{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2mm;margin-top:1.2mm;}
+.sql-evidence{display:flex;flex-direction:column;gap:1.2mm;margin-top:1.2mm;}
 .sql-evidence>figure{margin:0;min-width:0;}
 .sql-evidence-card{flex:1;min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;text-align:left;}
