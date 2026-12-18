@@ -1,5 +1,5 @@
 {
-  "version": 6,
+  "version": 7,
   "global": {
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
@@ -31,7 +31,36 @@
       ],
       "unresolved": []
     },
-    "svgGatePolicy": "PR Gate는 SVG 내부 XML/UML 타입/edge/구조 해시를 판정하지 않는다. HTML 자산 참조, 파일 존재, 브라우저 렌더의 broken image/overflow, 시각 변경 범위만 검증한다."
+    "svgGatePolicy": "PR Gate는 SVG 내부 XML/UML 타입/edge/구조 해시를 판정하지 않는다. HTML 자산 참조, 파일 존재, 브라우저 렌더의 broken image/overflow, 시각 변경 범위만 검증한다.",
+    "typography": {
+      "tokens": {
+        "--font-h1": "27pt",
+        "--font-h2": "16pt",
+        "--font-h3": "12pt",
+        "--font-h4": "11pt",
+        "--font-body": "10pt",
+        "--font-caption": "9pt",
+        "--font-evidence": "8pt"
+      },
+      "fontSizeRules": {
+        ":root": "var(--font-body)",
+        "h1": "var(--font-h1)",
+        "h2": "var(--font-h2)",
+        "h3": "var(--font-h3)",
+        "h4": "var(--font-h4)",
+        "h5": "var(--font-body)",
+        "h6": "var(--font-caption)",
+        "code,pre": "var(--font-caption)",
+        "figcaption": "var(--font-caption)",
+        "table": "var(--font-body)",
+        "section[data-page] > header": "var(--font-caption)",
+        "footer": "var(--font-caption)",
+        ".sql-evidence-title": "var(--font-caption)",
+        ".sql-evidence-card pre": "var(--font-evidence)",
+        ".sql-evidence-note": "var(--font-evidence)"
+      },
+      "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. 공간 부족은 도식 크기·여백·문장 압축으로 해결한다."
+    }
   },
   "pages": {
     "1": {
@@ -600,6 +629,24 @@
       ],
       "requiresVisualDiff": false,
       "visualPages": []
+    },
+    "TYPO-V41-001": {
+      "changeType": "typography-token-normalization",
+      "allowedFiles": [
+        "style.css",
+        "guard/portfolio-claims.json",
+        "scripts/portfolio_guard.py",
+        "PORTFOLIO_GUARD.md"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        1,
+        4,
+        5,
+        7,
+        8,
+        9
+      ]
     }
   }
 }
