@@ -1077,6 +1077,17 @@
       "visualPages": [
         7
       ]
+    },
+    "P07-OPPORTUNITY-EQUAL-PAIR-SPACING-001": {
+      "changeType": "align-three-opportunity-pairs-with-equal-inner-and-inter-pair-spacing-adjust-only-linked-nodes-and-routes",
+      "allowedFiles": [
+        "assets/activity_revised-readable-v32.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }
