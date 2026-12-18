@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1471" height="896" viewBox="0 0 1471 896" role="img" aria-label="OMS AWS 운영 인프라"><!-- Tabler Icons, MIT License, copyright (c) 2020-2026 Paweł Kuna. See accompanying icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #f5f5f5;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><symbol xmlns="http://www.w3.org/2000/svg" id="tabler-arrows-exchange" viewBox="0 0 24 24" class="tabler-symbol"><path d="M7 10h14l-4 -4" /><path d="M17 14h-14l4 4" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-box" viewBox="0 0 24 24" class="tabler-symbol"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-cloud" viewBox="0 0 24 24" class="tabler-symbol"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-code" viewBox="0 0 24 24" class="tabler-symbol"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-database" viewBox="0 0 24 24" class="tabler-symbol"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /><path d="M4 6v6a8 3 0 0 0 16 0v-6" /><path d="M4 12v6a8 3 0 0 0 16 0v-6" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-lock" viewBox="0 0 24 24" class="tabler-symbol"><path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6" /><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M8 11v-4a4 4 0 1 1 8 0v4" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-server" viewBox="0 0 24 24" class="tabler-symbol"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2" /><path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2" /><path d="M7 8l0 .01" /><path d="M7 16l0 .01" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-shield-check" viewBox="0 0 24 24" class="tabler-symbol"><path d="M11.46 20.846a12 12 0 0 1 -7.96 -14.846a12 12 0 0 0 8.5 -3a12 12 0 0 0 8.5 3a12 12 0 0 1 -.09 7.06" /><path d="M15 19l2 2l4 -4" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-stack-2" viewBox="0 0 24 24" class="tabler-symbol"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-target" viewBox="0 0 24 24" class="tabler-symbol"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-topology-star-3" viewBox="0 0 24 24" class="tabler-symbol"><path d="M10 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M18 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M10 5a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M6 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M18 19a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M14 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M22 12a2 2 0 1 0 -4 0a2 2 0 0 0 4 0" /><path d="M6 12h4" /><path d="M14 12h4" /><path d="M15 7l-2 3" /><path d="M9 7l2 3" /><path d="M11 14l-2 3" /><path d="M13 14l2 3" /></symbol>
+</defs>
+<rect class="diagram-paper" width="1471" height="896"/>
+<g id="vpc" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="" transform="translate(16 16)"><rect class="container-surface vpc" width="1439" height="864"/></g>
+<g id="az-0" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="vpc" transform="translate(226 82)"><rect class="container-surface az" width="1199" height="232"/></g>
+<g id="az-1" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="vpc" transform="translate(226 350)"><rect class="container-surface az" width="1199" height="232"/></g>
+<g id="az-2" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="vpc" transform="translate(226 618)"><rect class="container-surface az" width="1199" height="232"/></g>
+<g id="app-a" class="diagram-container kind-container theme-subnet-app" data-kind="container" data-parent="az-0" transform="translate(256 128)"><rect class="container-surface private" width="334" height="170"/></g>
+<g id="data-a" class="diagram-container kind-container theme-subnet-data" data-kind="container" data-parent="az-0" transform="translate(923 128)"><rect class="container-surface private" width="472" height="170"/></g>
+<g id="app-b" class="diagram-container kind-container theme-subnet-app" data-kind="container" data-parent="az-1" transform="translate(256 396)"><rect class="container-surface private" width="334" height="170"/></g>
+<g id="data-b" class="diagram-container kind-container theme-subnet-data" data-kind="container" data-parent="az-1" transform="translate(923 396)"><rect class="container-surface private" width="472" height="170"/></g>
+<g id="app-c" class="diagram-container kind-container theme-subnet-app" data-kind="container" data-parent="az-2" transform="translate(256 664)"><rect class="container-surface private" width="334" height="170"/></g>
+<g id="data-c" class="diagram-container kind-container theme-subnet-data" data-kind="container" data-parent="az-2" transform="translate(923 664)"><rect class="container-surface private" width="472" height="170"/></g>
+<g id="was-a" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="app-a" transform="translate(272 174)"><rect class="container-surface vm" width="302" height="108"/></g>
+<g id="ec2-a" class="diagram-container kind-virtual-container theme-mixed" data-kind="virtual-container" data-parent="data-a" transform="translate(939 174)"><text class="meta" x="220.0" y="32.0" text-anchor="middle">EC2 10.0.176.10</text></g>
+<g id="was-b" class="diagram-container kind-container theme-neutral" data-kind="container" data-parent="app-b" transform="translate(272 442)"><rect class="container-surface vm" width="302" height="108"/></g>
+<g id="ec2-b" class="diagram-container kind-virtual-container theme-mixed" data-kind="virtual-container" data-parent="data-b" transform="translate(939 442)"><text class="meta" x="220.0" y="32.0" text-anchor="middle">EC2 10.0.192.10</text></g>
+<g id="ec2-c" class="diagram-container kind-virtual-container theme-mixed" data-kind="virtual-container" data-parent="data-c" transform="translate(939 710)"><text class="meta" x="220.0" y="32.0" text-anchor="middle">EC2 10.0.208.10</text></g>
+<g id="http-b" class="diagram-edge flow-http" data-source="alb" data-target="spring-b" data-kind="http"><path class="edge-path" d="M 194 511.0 L 325.0 511.0" marker-end="url(#arrow)"/>
+</g>
+<g id="http-a" class="diagram-edge flow-http" data-source="alb" data-target="spring-a" data-kind="http"><path class="edge-path" d="M 120.0 488.0 C 120.0 279.75 250.0 243.0 325.0 243.0" marker-end="url(#arrow)"/>
+</g>
+<g id="jdbc-a" class="diagram-edge flow-db" data-source="spring-a" data-target="vip" data-kind="db"><path class="edge-path" d="M 521.0 243.0 L 636 243.0"/>
+</g>
+<g id="jdbc-b" class="diagram-edge flow-db" data-source="spring-b" data-target="vip" data-kind="db"><path class="edge-path" d="M 521.0 497.0 C 621.0 497.0 606 243.0 636 243.0"/>
+</g>
+<g id="jdbc-target" class="diagram-edge flow-db" data-source="vip" data-target="rdb-a" data-kind="db"><path class="edge-path" d="M 887 243.0 L 955.0 243.0"/>
+</g>
+<g id="session-b" class="diagram-edge flow-redis" data-source="spring-b" data-target="session" data-kind="redis"><path class="edge-path" d="M 521.0 511.0 L 636 511.0"/>
+</g>
+<g id="session-a" class="diagram-edge flow-redis" data-source="spring-a" data-target="session" data-kind="redis"><path class="edge-path" d="M 521.0 257.0 C 621.0 257.0 606 511.0 636 511.0"/>
+</g>
+<g id="session-redis" class="diagram-edge flow-redis" data-source="session" data-target="redis-a" data-kind="redis"><path class="edge-path" d="M 887 511.0 C 932 271.0 1265.0 426.0 1265.0 266.0"/>
+</g>
+<g id="db-replication" class="diagram-edge flow-dbrep" data-source="rdb-a" data-target="rdb-b" data-kind="dbrep"><path class="edge-path" d="M 1053.0 266.0 L 1053.0 488.0"/>
+</g>
+<g id="mha-control" class="diagram-edge flow-mha" data-source="mha-c" data-target="rdb-b" data-kind="mha"><path class="edge-path" d="M 1053.0 756 L 1053.0 534.0"/>
+</g>
+<g id="redis-replication" class="diagram-edge flow-redisrep" data-source="redis-a" data-target="redis-b" data-kind="redisrep"><path class="edge-path" d="M 1265.0 266.0 L 1265.0 488.0"/>
+</g>
+<g id="quorum-b" class="diagram-edge flow-quorum" data-source="redis-b" data-target="sentinel-c" data-kind="quorum"><path class="edge-path" d="M 1265.0 534.0 L 1265.0 756"/>
+</g>
+<g class="container-header header-vpc theme-neutral" data-owner="vpc" transform="translate(16 16)"><use class="component-icon" href="#tabler-cloud" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">VPC</text><text class="meta" x="95" y="31.0" text-anchor="start">10.0.0.0/16</text></g>
+<g class="container-header header-az theme-neutral" data-owner="az-0" transform="translate(226 82)"><use class="component-icon" href="#tabler-box" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">ap-northeast-2a</text></g>
+<g class="container-header header-az theme-neutral" data-owner="az-1" transform="translate(226 350)"><use class="component-icon" href="#tabler-box" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">ap-northeast-2b</text></g>
+<g class="container-header header-az theme-neutral" data-owner="az-2" transform="translate(226 618)"><use class="component-icon" href="#tabler-box" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">ap-northeast-2c</text></g>
+<g class="container-header header-private theme-subnet-app" data-owner="app-a" transform="translate(256 128)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet1-a1</text><text class="meta" x="318.0" y="31.0" text-anchor="end">10.0.128.0/20</text></g>
+<g class="container-header header-private theme-subnet-data" data-owner="data-a" transform="translate(923 128)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet2-a1</text><text class="meta" x="456.0" y="31.0" text-anchor="end">10.0.176.0/20</text></g>
+<g class="container-header header-private theme-subnet-app" data-owner="app-b" transform="translate(256 396)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet1-a2</text><text class="meta" x="318.0" y="31.0" text-anchor="end">10.0.144.0/20</text></g>
+<g class="container-header header-private theme-subnet-data" data-owner="data-b" transform="translate(923 396)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet2-a2</text><text class="meta" x="456.0" y="31.0" text-anchor="end">10.0.192.0/20</text></g>
+<g class="container-header header-private theme-subnet-app" data-owner="app-c" transform="translate(256 664)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet1-a3</text><text class="meta" x="318.0" y="31.0" text-anchor="end">10.0.160.0/20</text></g>
+<g class="container-header header-private theme-subnet-data" data-owner="data-c" transform="translate(923 664)"><use class="component-icon" href="#tabler-lock" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">private-subnet2-a3</text><text class="meta" x="456.0" y="31.0" text-anchor="end">10.0.208.0/20</text></g>
+<g class="container-header header-vm theme-neutral" data-owner="was-a" transform="translate(272 174)"><use class="component-icon" href="#tabler-server" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">was-primary-a</text><text class="meta" x="286.0" y="31.0" text-anchor="end">10.0.128.10</text></g>
+<g class="container-header header-vm theme-neutral" data-owner="was-b" transform="translate(272 442)"><use class="component-icon" href="#tabler-server" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="head" x="44.0" y="32.0" text-anchor="start">was-secondary-b</text><text class="meta" x="286.0" y="31.0" text-anchor="end">10.0.144.10</text></g>
+<g id="spring-a" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="was-a" transform="translate(325.0 220.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-code" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">Spring Boot</text></g>
+<g id="rdb-a" class="diagram-node kind-component theme-db" data-kind="component" data-parent="ec2-a" transform="translate(955.0 220.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-database" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">MariaDB</text></g>
+<g id="redis-a" class="diagram-node kind-component theme-redis" data-kind="component" data-parent="ec2-a" transform="translate(1167.0 220.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-stack-2" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">Redis / Sentinel</text></g>
+<g id="spring-b" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="was-b" transform="translate(325.0 488.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-code" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">Spring Boot</text></g>
+<g id="rdb-b" class="diagram-node kind-component theme-db" data-kind="component" data-parent="ec2-b" transform="translate(955.0 488.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-database" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">MariaDB</text></g>
+<g id="redis-b" class="diagram-node kind-component theme-redis" data-kind="component" data-parent="ec2-b" transform="translate(1167.0 488.0)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-stack-2" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">Redis / Sentinel</text></g>
+<g id="mha-c" class="diagram-node kind-component theme-db" data-kind="component" data-parent="ec2-c" transform="translate(955 756)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-arrows-exchange" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">MHA Manager</text></g>
+<g id="sentinel-c" class="diagram-node kind-component theme-redis" data-kind="component" data-parent="ec2-c" transform="translate(1167 756)"><rect class="node-surface component" width="196" height="46"/><use class="component-icon" href="#tabler-shield-check" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">Sentinel</text></g>
+<g id="alb" class="diagram-node kind-component theme-alb" data-kind="component" data-parent="vpc" transform="translate(46 488.0)"><rect class="node-surface resource" width="148" height="46"/><use class="component-icon" href="#tabler-topology-star-3" x="12.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="28.0" text-anchor="start">server-alb</text></g>
+<g id="vip" class="diagram-node kind-component theme-db" data-kind="component" data-parent="vpc" transform="translate(636 213.0)"><rect class="node-surface endpoint" width="251" height="60"/><use class="component-icon" href="#tabler-target" x="12.0" y="18.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="23.0" text-anchor="start">Overlay VIP</text><text class="node-meta" x="46.0" y="51.0" text-anchor="start">192.168.0.10/32</text></g>
+<g id="session" class="diagram-node kind-component theme-redis" data-kind="component" data-parent="vpc" transform="translate(636 481.0)"><rect class="node-surface endpoint" width="251" height="60"/><use class="component-icon" href="#tabler-stack-2" x="12.0" y="18.0" width="24.0" height="24.0"/><text class="node-label" x="46.0" y="23.0" text-anchor="start">Redis Discovery</text><text class="node-meta" x="46.0" y="51.0" text-anchor="start">redis-sentinel://…#mymaster</text></g>
+<g id="annotation-37" class="diagram-annotation" data-owner=""><text class="edgeText db" x="636.0" y="201.0" text-anchor="start">01 RDBMS</text></g>
+<g id="annotation-38" class="diagram-annotation" data-owner=""><text class="edgeText redis" x="636.0" y="469.0" text-anchor="start">02 Redis</text></g>
+<g id="annotation-39" class="diagram-annotation" data-owner=""><text class="edgeText dbrep" x="1063.0" y="337.0" text-anchor="start">Replication</text></g>
+<g id="annotation-40" class="diagram-annotation" data-owner=""><text class="edgeText redisrep" x="1275.0" y="337.0" text-anchor="start">Replication</text></g>
+<g id="annotation-41" class="diagram-annotation" data-owner=""><text class="edgeText quorum" x="1275.0" y="605.0" text-anchor="start">Quorum</text></g>
+<g id="annotation-42" class="diagram-annotation" data-owner=""><text class="edgeText mha" x="1063.0" y="605.0" text-anchor="start">MHA failover</text></g>
+</svg>

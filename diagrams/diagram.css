@@ -1,0 +1,115 @@
+/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #f5f5f5;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }

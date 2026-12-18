@@ -224,28 +224,31 @@
           "변경과 장애에 모두 복구 가능한 운영 아키텍처"
         ],
         "h3": [
-          "요구사항 변경을 고객 검증까지 연결",
-          "트래픽과 비용에 맞춰 계층별로 다른 HA 선택",
+          "고객 검증을 통한 운영 전환",
+          "단일 AZ 장애에 대비한 고가용성 설계",
           "운영 결과"
         ],
-        "h4": []
+        "h4": [
+          "01 RDBMS",
+          "02 Redis"
+        ]
       },
       "assets": [
-        "assets/oms-change-delivery-activity-v40.svg",
-        "assets/portfolio-14-restyled-v35.svg"
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-infrastructure-v43.svg"
       ],
       "semanticClaims": [
         {
           "id": "P04-SEM-001",
-          "statement": "요구사항 변화와 업무 중단이라는 두 운영 위험을 변경 대응과 장애 대응으로 분리하되, 고객 검증과 Blue-Green을 두 흐름의 연결점으로 설명한다."
+          "statement": "실사용 이후의 요구사항 변경과 배포 실패·요구 오해에 따른 복구를 고객 검증 기반 Blue-Green 활동도로 설명한다. 48시간 Blue 유지와 복귀 경로는 도식에서 표현한다."
         },
         {
           "id": "P04-SEM-002",
-          "statement": "애플리케이션은 작은 자원을 Multi-AZ로 분산하고, RDBMS는 현재 트래픽에서 정합성·운영 비용을 고려해 Single Writer + Replica + MHA를 선택한 판단을 설명한다."
+          "statement": "제한된 예산과 트래픽을 고려한 단일 AZ 장애 대응을 목표로 삼고, RDBMS의 쓰기 정합성 및 장애 조정 비용과 Redis 장애 판정 정족수에 대한 판단을 각각 설명한다. AWS 도식에서 MHA, Overlay VIP, Redis Sentinel과 계층 구조를 표현한다."
         },
         {
           "id": "P04-SEM-003",
-          "statement": "기존 AWS 인프라 자산은 그대로 참조하고 페이지 내 표시 비중만 조정한다. SVG 내부 구조 자체는 PR Gate에서 판정하지 않는다."
+          "statement": "승인된 수동 배치와 공통 도식 CSS 및 Tabler Icons를 적용한 두 SVG를 참조한다. SVG 내부의 의미 및 기하학적 검증은 PR Gate의 통과 조건으로 재도입하지 않는다. 실제 AZ 장애를 경험한 결과로 업무 중단 없는 운영을 해석하지 않는다."
         }
       ],
       "contentContract": {
@@ -259,30 +262,30 @@
             "id": "P04-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "실제 사용 이후 요구사항이 계속 바뀌는",
-              "새벽 물류 업무",
-              "수동 배포의 누락과 휴먼 에러"
+              "풀필먼트 시스템",
+              "실제 사용 이후에도 요구사항이 계속 바뀌는",
+              "배포 자체의 실패",
+              "요구사항을 잘못 이해해 다시 수정"
             ]
           },
           {
             "id": "P04-DECISION-001",
             "role": "decision",
             "anchors": [
-              "고객이 Green 환경을 직접 검증",
-              "Blue를 48시간 유지",
-              "작은 WAS를 여러 AZ에 배치",
-              "정합성 유지와 장애 조정에 필요한 운영 비용",
-              "Single Writer와 Replica",
-              "VPC Route Table의 Active DB ENI 전환"
+              "고객의 검증을 운영 전환의 기준",
+              "단일 AZ 장애",
+              "정합성 유지와 장애 조정에 필요한 비용",
+              "Overlay VIP와 라우팅 대상 전환",
+              "장애 판정에 필요한 정족수"
             ]
           },
           {
             "id": "P04-RESULT-001",
             "role": "result",
             "anchors": [
-              "약 2년간 운영",
-              "물류 업무 중단은",
-              "0건"
+              "약 2년간 업무 중단 없이 시스템을 운영",
+              "UI/UX 색상 체계의 전면 개편",
+              "동적 정렬 기능 추가"
             ]
           }
         ]
@@ -656,6 +659,23 @@
       "requiresVisualDiff": true,
       "visualPages": [
         9
+      ]
+    },
+    "P04-OMS-OPERATIONS-V43-001": {
+      "changeType": "oms-operations-page-revision",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json",
+        "assets/oms-infrastructure-v43.svg",
+        "assets/oms-deployment-v43.svg",
+        "diagrams/diagram.css",
+        "diagrams/icons/tabler-symbols.svg",
+        "assets/icons/LICENSE"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
       ]
     }
   }

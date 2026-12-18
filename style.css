@@ -135,8 +135,14 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-change h3,.operations-ha h3{margin:.8mm 0 .45mm;}
 .operations-change>p,.operations-ha>p{line-height:1.30;margin:0 0 .45mm;}
 .deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
-.deployment-activity img{display:block;width:100%;height:auto;max-height:42mm;object-fit:contain;}
+.deployment-activity img{display:block;width:100%;height:auto;max-height:56mm;object-fit:contain;}
 .deployment-activity figcaption{margin-top:.25mm;color:#526473;}
 .ha-infra-compact{margin:.7mm 0 .8mm;flex:0 0 auto;}
-.ha-infra-compact img{display:block;width:100%;height:auto;max-height:96mm;object-fit:contain;}
+.ha-infra-compact img{display:block;width:100%;height:auto;max-height:99mm;object-fit:contain;}
 .ha-infra-compact figcaption{margin-top:.25mm;color:#526473;}
+
+/* 운영 아키텍처의 계층별 설계 판단 */
+.operations-decisions{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin:.6mm 0 .8mm;}
+.operations-decisions>section{min-width:0;}
+.operations-decisions h4{margin:.8mm 0 .45mm;line-height:1.35;}
+.operations-decisions p{line-height:1.30;margin:0;}
