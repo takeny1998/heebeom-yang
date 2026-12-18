@@ -9,8 +9,8 @@ from playwright.sync_api import sync_playwright
 
 def embedded(root: Path) -> str:
     soup=BeautifulSoup((root/'index.html').read_text(encoding='utf-8'),'html.parser')
-    css=(root/'style.css').read_text(encoding='utf-8')
     for link in soup.select('link[rel="stylesheet"]'):
+        css=(root/link['href']).read_text(encoding='utf-8')
         style=soup.new_tag('style'); style.string=css; link.replace_with(style)
     for img in soup.select('img[src]'):
         file=root/img['src']
@@ -62,6 +62,10 @@ def render(root:Path,output_dir:Path):
         })""")
         for n in range(1,10): page.locator(f'section[data-page="{n}"]').screenshot(path=str(output_dir/f'page-{n}.png'))
         page.pdf(path=str(output_dir.parent/'final-portfolio.pdf'),format='A4',print_background=True,prefer_css_page_size=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
+        if (root/'styles/vendor/pico-2.1.1.classless.min.css').exists():
+            info['documentStyles']=page.evaluate("""() => Object.fromEntries(['h1','h2','h3','h4','p','li','figcaption'].map(tag => [tag,[...new Set([...document.querySelectorAll('section[data-page] '+tag)].map(e=>{const s=getComputedStyle(e);return JSON.stringify({fontSize:s.fontSize,lineHeight:s.lineHeight,fontFamily:s.fontFamily,marginBottom:s.marginBottom});}))].map(JSON.parse)]))""")
+        pdfinfo=subprocess.check_output(['pdfinfo',str(output_dir.parent/'final-portfolio.pdf')],text=True)
+        info['pdfPageCount']=int(re.search(r'^Pages:\s+(\d+)',pdfinfo,re.M).group(1))
         browser.close(); return info
 
 def compare_page(before_path:Path,after_path:Path,artifact_dir:Path,n:int):
@@ -90,6 +94,9 @@ def main():
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
     for name,info in (('before',before_info),('after',after_info)):
+        if info.get('pdfPageCount')!=9: failures.append(f"{name} pdfPageCount={info.get('pdfPageCount')}")
+        inconsistent={k:v for k,v in info.get('documentStyles',{}).items() if len(v)>1}
+        if inconsistent: failures.append(f"{name} inconsistent document styles={inconsistent}")
         if info['count']!=9: failures.append(f"{name} pageCount={info['count']}")
         if info['broken']: failures.append(f"{name} broken={info['broken']!r}")
         bad=[v for v in info['overflow'] if v['x']>1 or v['y']>1]

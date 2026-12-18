@@ -44,3 +44,8 @@ PR Gate는 검증 가능한 항목만 유지한다.
 - `scripts/diagram_guard.py`는 생성기와 독립적으로 최종 SVG를 검문한다. 정상 산출물과 고의 변형에 대한 검문은 동일한 코드로 실행한다.
 - `guard/legacy-diagrams.json`의 기존 7개 도식은 순차 이전 대상으로 관리한다. 신규 SVG 참조를 이 목록에 추가해 디자인 계약을 우회할 수 없다.
 - 기존 claims, self-test, render 및 final-gate에 공통 도식 검문을 통합하며 `diagrams/**` 변경도 CI 실행 조건에 포함한다. 세부 적용 범위와 실행법은 `diagrams/README.md`를 따른다.
+
+
+## 문서 라이브러리 전용 검증 브랜치
+
+문서 전용 `style.css` 및 페이지 선택자 원장을 제거하고 Pico CSS Classless 2.1.1과 Paper CSS 0.4.1 원본만 참조한다. 라이브러리 원본은 MIT 라이선스와 함께 보존한다. `document_guard.py`는 승인된 CSS 원본 Git Blob 해시, 스타일시트 목록, HTML 클래스와 속성 허용 목록을 검사한다. 기존 문서 콘텐츠와 도식 계약은 유지한다. 기존 27/16/12/11/10/9pt 자체 토큰은 라이브러리 기본값으로 대체되며, 9쪽 인쇄가 넘치면 실패한다. CSS 재정의로 실패를 숨기지 않는다.

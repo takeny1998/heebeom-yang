@@ -10,30 +10,8 @@ def git(root,*args):
     if p.returncode: raise RuntimeError(p.stderr.strip() or p.stdout.strip())
     return p.stdout
 def page(html,n):
-    m=re.search(rf'<section[^>]*data-page=["\']{n}["\'][\s\S]*?(?=<section[^>]*data-page=["\']{n+1}["\']|</article>|</main>)',html)
+    m=re.search(rf'<section[^>]*data-page=["\']{n}["\'][\s\S]*?(?=<section[^>]*data-page=["\']{n+1}["\']|</article>|</main>|</body>)',html)
     return m.group(0) if m else ''
-def page_selectors(css):
-    css=re.sub(r'/\*.*?\*/','',css,flags=re.S); out=set()
-    for m in re.finditer(r'([^{}]+)\{',css):
-        raw=m.group(1).strip()
-        if raw.startswith('@'): continue
-        for sel in raw.split(','):
-            s=' '.join(sel.split())
-            if re.search(r'#[A-Za-z]|\[data-page=["\']?\d|\.page-\d',s): out.add(s)
-    return sorted(out)
-def typography_rules(css):
-    css=re.sub(r'/\*.*?\*/','',css,flags=re.S)
-    out={}
-    for m in re.finditer(r'([^{}]+)\{([^{}]*)\}',css):
-        selector=' '.join(m.group(1).strip().split()).replace(', ',',')
-        body=m.group(2)
-        fm=re.search(r'font-size\s*:\s*([^;]+);',body)
-        if fm: out[selector]=fm.group(1).strip()
-    return out
-def typography_tokens(css):
-    root=re.search(r':root\s*\{([^{}]*)\}',css,re.S)
-    if not root: return {}
-    return {k:v.strip() for k,v in re.findall(r'(--font-[\w-]+)\s*:\s*([^;]+);',root.group(1))}
 def result(ok,id,msg,kind='machine'):
     label='DECLARED' if kind=='semantic' else ('PASS' if ok else 'FAIL')
     print(label,id,f'[{kind}]',msg)
@@ -45,17 +23,8 @@ def content_missing(fragment,contract):
     for claim in contract.get('claims',[]): out[claim['id']]=[a for a in claim.get('anchors',[]) if norm(a) not in txt]
     return out
 def validate(root,meta):
-    results=[]; html=(root/'index.html').read_text(encoding='utf-8'); css=(root/'style.css').read_text(encoding='utf-8')
+    results=[]; html=(root/'index.html').read_text(encoding='utf-8')
     results.append(result(not re.search(r'\sstyle\s*=|<style\b',html,re.I),'GLOBAL-HTML-001','inline style/tag 없음'))
-    baseline_file=root/meta['global']['baselinePageSpecificSelectorsFile']; base=json.loads(baseline_file.read_text(encoding='utf-8'))['selectors']
-    cur=page_selectors(css); added=sorted(set(cur)-set(base))
-    results.append(result(not added,'GLOBAL-CSS-001',f'newPageSpecific={added} baselineDebt={len(base)} current={len(cur)}'))
-    typo=meta['global'].get('typography',{})
-    actual_tokens=typography_tokens(css); expected_tokens=typo.get('tokens',{})
-    actual_rules=typography_rules(css); expected_rules=typo.get('fontSizeRules',{})
-    token_ok=actual_tokens==expected_tokens
-    rule_ok=actual_rules==expected_rules
-    results.append(result(token_ok and rule_ok,'GLOBAL-TYPOGRAPHY-001',f'tokens={actual_tokens} rules={actual_rules}'))
     sections=re.findall(r'<section[^>]*data-page=["\'](\d+)["\']',html)
     results.append(result(sections==[str(i) for i in range(1,10)],'GLOBAL-PAGES-001',f'pages={sections}'))
     ledger=meta['global'].get('logicLedger',{}); unresolved=ledger.get('unresolved',[]); bad_excluded=[x.get('id') for x in ledger.get('excludedMaterials',[]) if not norm(x.get('reason',''))]
@@ -99,21 +68,13 @@ def validate_contracts(root,meta,base,head):
 def self_test(root):
     meta=json.loads((root/'guard/portfolio-claims.json').read_text(encoding='utf-8'))
     html=(root/'index.html').read_text(encoding='utf-8')
-    css=(root/'style.css').read_text(encoding='utf-8')
     sec=page(html,2)
     contract=meta['pages']['2'].get('contentContract',{})
     base_missing=content_missing(sec,contract)
     mutated=sec.replace('특주 옵션','')
     mutated_missing=content_missing(mutated,contract)
     content_ok=not any(base_missing.values()) and any(mutated_missing.values())
-    typo=meta['global'].get('typography',{})
-    good_tokens=typography_tokens(css)==typo.get('tokens',{})
-    good_rules=typography_rules(css)==typo.get('fontSizeRules',{})
-    mutated_css=css+'\n.fake-component{font-size:8.55pt;}\n'
-    mutation_detected=typography_rules(mutated_css)!=typo.get('fontSizeRules',{})
-    ok1=result(content_ok,'SELF-content-claim',f'baseMissing={base_missing} mutatedMissing={mutated_missing}','self-test')
-    ok2=result(good_tokens and good_rules and mutation_detected,'SELF-typography-token',f'baseTokens={good_tokens} baseRules={good_rules} mutationDetected={mutation_detected}','self-test')
-    return bool(ok1 & ok2)
+    return result(content_ok,'SELF-content-claim',f'baseMissing={base_missing} mutatedMissing={mutated_missing}','self-test')
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument('--root',default='.'); ap.add_argument('--base-sha'); ap.add_argument('--head-sha'); ap.add_argument('--self-test',action='store_true'); a=ap.parse_args(); root=Path(a.root).resolve(); meta=json.loads((root/'guard/portfolio-claims.json').read_text(encoding='utf-8'))
     if a.self_test: ok=self_test(root)

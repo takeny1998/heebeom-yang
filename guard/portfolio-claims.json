@@ -1,7 +1,6 @@
 {
   "version": 7,
   "global": {
-    "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
       1,
       5
@@ -32,33 +31,7 @@
       "unresolved": []
     },
     "svgGatePolicy": "PR Gate는 SVG 내부 XML/UML 타입/edge/구조 해시를 판정하지 않는다. HTML 자산 참조, 파일 존재, 브라우저 렌더의 broken image/overflow, 시각 변경 범위만 검증한다.",
-    "typography": {
-      "tokens": {
-        "--font-h1": "27pt",
-        "--font-h2": "16pt",
-        "--font-h3": "12pt",
-        "--font-h4": "11pt",
-        "--font-body": "10pt",
-        "--font-caption": "9pt"
-      },
-      "fontSizeRules": {
-        ":root": "var(--font-body)",
-        "h1": "var(--font-h1)",
-        "h2": "var(--font-h2)",
-        "h3": "var(--font-h3)",
-        "h4": "var(--font-h4)",
-        "h5": "var(--font-body)",
-        "h6": "var(--font-caption)",
-        "code,pre": "var(--font-caption)",
-        "figcaption": "var(--font-caption)",
-        "table": "var(--font-body)",
-        "section[data-page] > header": "var(--font-caption)",
-        "footer": "var(--font-caption)",
-        ".sql-evidence-title": "var(--font-caption)",
-        ".sql-evidence-note": "var(--font-caption)"
-      },
-      "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. SQL과 실행계획은 전역 code/pre 코드 스니펫 스타일을 공유하며, 공간 부족은 도식 크기·여백·문장 압축으로 해결한다."
-    }
+    "documentStylePolicy": "Pico CSS Classless 2.1.1과 Paper CSS 0.4.1 원본만 문서에 적용. 개별 CSS와 인라인 스타일, 임의 클래스 및 표현 속성을 금지. A4 9쪽 콘텐츠 계약은 유지. 도식 CSS는 독립 계약으로 유지."
   },
   "pages": {
     "1": {
@@ -715,6 +688,36 @@
       "requiresVisualDiff": true,
       "visualPages": [
         4
+      ]
+    },
+    "DOCUMENT-LIBRARY-ONLY-001": {
+      "changeType": "document-library-only-migration",
+      "allowedFiles": [
+        "index.html",
+        "scripts/document_guard.py",
+        "scripts/portfolio_guard.py",
+        "scripts/render_compare.py",
+        ".github/workflows/portfolio-guard.yml",
+        "PORTFOLIO_GUARD.md",
+        "styles/vendor/pico-2.1.1.classless.min.css",
+        "styles/vendor/paper-0.4.1.min.css",
+        "styles/vendor/PICO-LICENSE.md",
+        "styles/vendor/PAPER-LICENSE",
+        "style.css",
+        "guard/css-page-specific-baseline.json",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
       ]
     }
   }

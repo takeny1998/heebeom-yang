@@ -1,10 +1,10 @@
 name: 포트폴리오 전수 검문
 on:
   pull_request:
-    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','style.css','styles/**','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
   push:
     branches: [main, 'guard/**']
-    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','style.css','styles/**','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
 permissions:
   contents: read
 
@@ -29,6 +29,9 @@ jobs:
             echo "head=${{ github.sha }}" >> "$GITHUB_OUTPUT"
           fi
       - run: PYTHONPATH=scripts python scripts/portfolio_guard.py --root . --base-sha "${{ steps.sha.outputs.base }}" --head-sha "${{ steps.sha.outputs.head }}"
+      - name: 문서 라이브러리 원본 및 HTML 계약 검문
+        if: always()
+        run: python scripts/document_guard.py
       - name: 도식 공통 디자인 계약 검문
         if: always()
         run: python scripts/diagram_guard.py --base-sha "${{ steps.sha.outputs.base }}"
@@ -42,6 +45,9 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - run: PYTHONPATH=scripts python scripts/portfolio_guard.py --root . --self-test
+      - name: 문서 스타일 고의 변형 검문
+        if: always()
+        run: python scripts/document_guard.py --self-test
       - name: 도식 스타일 고의 변형 검문
         if: always()
         run: python scripts/diagram_guard.py --self-test
@@ -66,7 +72,7 @@ jobs:
       - name: 렌더 환경 설치
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get install -y fonts-noto-cjk poppler-utils
           fc-match "Noto Sans CJK KR" | tee /tmp/portfolio-font.txt
           grep -qi "NotoSansCJK" /tmp/portfolio-font.txt
           python -m pip install --disable-pip-version-check playwright==1.49.1 pillow==11.0.0 beautifulsoup4==4.12.3
