@@ -308,6 +308,7 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <g class="diagram-node theme-neutral"><text id="pub-caption" x="43.76470588" y="161.64705882" class="node-label">수익성 기회</text></g>
 <text id="pub-id" x="43.76470588" y="201.88235294" class="meta">pub: Publisher</text>
 <g class="diagram-node theme-focus"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
+<g class="diagram-node theme-focus"><text id="fanout-reference-1" x="456" y="163.05882353" class="node-step" text-anchor="end">(1)</text></g>
 <text id="ex-id" x="250.58823529" y="198.35294118" class="meta">ex: FanoutExchange</text>
 <g class="diagram-node theme-focus"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
 <text id="qs-id" x="251.29411765" y="451.76470588" class="meta">qs: Queue[0..*]</text>

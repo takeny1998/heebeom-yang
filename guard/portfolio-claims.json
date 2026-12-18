@@ -442,7 +442,7 @@
         ],
         "h3": [
           "핵심 문제와 설계 방향",
-          "메시지 분배 방식과 트랜잭션 경계"
+          "(1) 메시지 분배 방식과 트랜잭션 경계"
         ],
         "h4": []
       },
@@ -998,6 +998,18 @@
     },
     "P08-FANOUT-FOCUS-001": {
       "changeType": "consolidate-design-and-comparison-into-two-blocks-highlight-fanout-queue-receiver-with-shared-focus-theme",
+      "allowedFiles": [
+        "index.html",
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
+    },
+    "P08-FANOUT-REFERENCE-001": {
+      "changeType": "link-highlighted-fanout-area-and-section-heading-with-numbered-reference",
       "allowedFiles": [
         "index.html",
         "assets/personalization-components-v69-restyled-v35.svg",
