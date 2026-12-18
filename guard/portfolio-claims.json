@@ -453,7 +453,7 @@
       "semanticClaims": [
         {
           "id": "P08-SEM-001",
-          "statement": "공통 수익 결과와 회원별 계산/알림의 실패 격리 경계를 UML 컴포넌트 구조로 설명한다."
+          "statement": "회원별 혜택 조합과 정책 변경을 고려한 공통 계산 범위, 회원별 작업 분배와 트랜잭션 경계의 비교 실험 및 RabbitMQ Fanout 선택을 설명한다."
         },
         {
           "id": "P08-SEM-002",
@@ -472,22 +472,24 @@
             "role": "problem",
             "anchors": [
               "5,400가지 조합",
-              "Outbox 교착과 16개 처리 흐름 롤백"
+              "전체 회원을 일괄 처리할 경우 트랜잭션이 장기화"
             ]
           },
           {
             "id": "P08-DECISION-001",
             "role": "decision",
             "anchors": [
-              "RabbitMQ Fanout",
-              "회원별 확정과 실패 격리"
+              "시장 기준의 수익 기회만 공통으로 확정",
+              "가상 회원 1,000명과 수익 기회 8건",
+              "Kafka 일괄 처리, Kafka 기반 작업 관리, RabbitMQ Fanout",
+              "회원별 트랜잭션을 독립시키면서 작업 분배를 메시지 브로커에 위임"
             ]
           },
           {
             "id": "P08-RESULT-001",
             "role": "result",
             "anchors": [
-              "공통 수익 결과까지 되돌리는 경로를 제거했습니다"
+              "Outbox 삽입 교착으로 16개 처리 흐름 전체가 롤백"
             ]
           }
         ]
@@ -971,6 +973,17 @@
         7,
         8,
         9
+      ]
+    },
+    "P08-FANOUT-DESIGN-NARRATIVE-001": {
+      "changeType": "reorder-personalization-design-narrative-after-diagram-and-restore-experiment-rationale",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
       ]
     }
   }
