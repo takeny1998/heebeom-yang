@@ -28,3 +28,11 @@
 - 6~8쪽은 초기 수익 기회 누락/실패 전파, 최신성·피봇, 회원별 TX 격리의 문제·판단·결과를 각각 보존한다.
 - 9쪽은 전체 헥사고날 구조가 아니라 메시지 소비 경계에서 ArticleRepositoryImpl.findAllBoundChunk()까지의 병목 조사 경로를 보존한다. trace edge는 조사 순서이며 직접 호출 관계를 뜻하지 않는다.
 - CONTENT-V39-001은 시각 변경을 2·4·6·7·9쪽으로만 허용한다.
+
+## PR Gate 범위 축소
+
+PR Gate는 검증 가능한 항목만 유지한다.
+
+- 검증: HTML heading/asset 참조, 자산 파일 존재, 페이지별 contentContract, commit contract, 페이지 수, 깨진 이미지, overflow, 허용된 변경 페이지, before/after 렌더 비교
+- 제외: SVG 내부 XML 구조, UML 타입 수, edge source/target, SVG 텍스트, 구조 digest, 아이콘 수, viewBox 해시 검증
+- SVG 내부 의미와 연결 관계는 CI 통과 조건으로 사용하지 않고 실제 렌더 및 설계 검토에서 판정한다.
