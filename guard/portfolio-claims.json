@@ -748,6 +748,17 @@
       "visualPages": [
         9
       ]
+    },
+    "P09-EVIDENCE-FIRST-001": {
+      "changeType": "evidence-first-page-layout",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
     }
   }
 }
