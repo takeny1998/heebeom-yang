@@ -7,7 +7,6 @@
   --font-h4:11pt;
   --font-body:10pt;
   --font-caption:9pt;
-  --font-evidence:8pt;
   font-family:"Noto Sans CJK KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   color:#20313e; font-size:var(--font-body); line-height:1.56;
   word-break:keep-all; overflow-wrap:break-word;
@@ -119,10 +118,10 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-evidence{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm;margin-top:1.2mm;}
 .sql-evidence-card{min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-title{font-size:var(--font-caption);font-weight:700;padding:1.1mm 1.7mm;margin:0;border-bottom:.6pt solid #c2d2dd;color:#24465a;}
-.sql-evidence-card pre{font-family:'DejaVu Sans Mono','Noto Sans Mono CJK KR',monospace;font-size:var(--font-evidence);line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
+.sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}
 .sql-plan .sql-evidence-title{background:#24485e;color:#f7fafb;border-color:#456477;}
-.sql-evidence-note{color:#526473;font-size:var(--font-evidence);line-height:1.32;margin:.8mm 0 .1mm;}
+.sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
 .sql-result-block{margin:1mm 0 .5mm;padding:1mm 0 1.8mm;border-top:.7pt solid #c5d2d9;border-bottom:.7pt solid #c5d2d9;}
 .sql-result-block h3{margin:1.7mm 0 .8mm;}
 .sql-result-block p{margin:.5mm 0 1.3mm;}
