@@ -125,3 +125,15 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-result-block>p:last-child{font-size:9.5pt;line-height:1.46;}
 .sql-result-metric{display:flex;justify-content:space-between;gap:3mm;font-size:10pt;}
 .sql-result-metric span{font-weight:700;color:#20313e;white-space:nowrap;}
+
+
+/* V40: OMS 변경 대응 Activity + 런타임 인프라의 역할 분리 */
+.operations-change,.operations-ha{display:flex;flex-direction:column;min-height:0;}
+.operations-change h3,.operations-ha h3{margin:.8mm 0 .45mm;font-size:10pt;}
+.operations-change>p,.operations-ha>p{font-size:8.55pt;line-height:1.30;margin:0 0 .45mm;}
+.deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
+.deployment-activity img{display:block;width:100%;height:auto;max-height:46mm;object-fit:contain;}
+.deployment-activity figcaption{font-size:7.95pt;margin-top:.25mm;color:#526473;}
+.ha-infra-compact{margin:.7mm 0 .8mm;flex:0 0 auto;}
+.ha-infra-compact img{display:block;width:100%;height:auto;max-height:88mm;object-fit:contain;}
+.ha-infra-compact figcaption{font-size:7.95pt;margin-top:.25mm;color:#526473;}

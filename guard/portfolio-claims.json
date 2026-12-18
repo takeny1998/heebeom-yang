@@ -1,5 +1,5 @@
 {
-  "version": 5,
+  "version": 6,
   "global": {
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
@@ -214,25 +214,31 @@
       "headings": {
         "h1": [],
         "h2": [
-          "운영 아키텍처"
+          "변경과 장애에 모두 복구 가능한 운영 아키텍처"
         ],
         "h3": [
-          "고가용성 설계",
+          "요구사항 변경을 고객 검증까지 연결",
+          "트래픽과 비용에 맞춰 계층별로 다른 HA 선택",
           "운영 결과"
         ],
         "h4": []
       },
       "assets": [
+        "assets/oms-change-delivery-activity-v40.svg",
         "assets/portfolio-14-restyled-v35.svg"
       ],
       "semanticClaims": [
         {
           "id": "P04-SEM-001",
-          "statement": "새벽 물류 업무의 연속성을 위해 DB 승격, 접속 경로, 세션, 배포 복귀를 하나의 HA 판단으로 설명한다."
+          "statement": "요구사항 변화와 업무 중단이라는 두 운영 위험을 변경 대응과 장애 대응으로 분리하되, 고객 검증과 Blue-Green을 두 흐름의 연결점으로 설명한다."
         },
         {
           "id": "P04-SEM-002",
-          "statement": "도식 스타일 변경은 기존 AWS 인프라의 노드, 아이콘, 연결선, 좌표, viewBox를 바꾸지 않는다."
+          "statement": "애플리케이션은 작은 자원을 Multi-AZ로 분산하고, RDBMS는 현재 트래픽에서 정합성·운영 비용을 고려해 Single Writer + Replica + MHA를 선택한 판단을 설명한다."
+        },
+        {
+          "id": "P04-SEM-003",
+          "statement": "기존 AWS 인프라 SVG의 노드·아이콘·연결선·좌표·viewBox는 변경하지 않고 페이지 내 표시 크기만 축소한다."
         }
       ],
       "strictSvg": {
@@ -252,19 +258,21 @@
             "id": "P04-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "새벽 운송장 조회",
-              "ARP 기반 VIP 이전",
-              "AWS VPC에서 전환되지 않았습니다"
+              "실제 사용 이후 요구사항이 계속 바뀌는",
+              "새벽 물류 업무",
+              "수동 배포의 누락과 휴먼 에러"
             ]
           },
           {
             "id": "P04-DECISION-001",
             "role": "decision",
             "anchors": [
-              "고정 Overlay VIP",
-              "VPC Route Table의 Active DB ENI 전환",
-              "Spring Session",
-              "48시간 유지"
+              "고객이 Green 환경을 직접 검증",
+              "Blue를 48시간 유지",
+              "작은 WAS를 여러 AZ에 배치",
+              "정합성 유지와 장애 조정에 필요한 운영 비용",
+              "Single Writer와 Replica",
+              "VPC Route Table의 Active DB ENI 전환"
             ]
           },
           {
@@ -272,8 +280,105 @@
             "role": "result",
             "anchors": [
               "약 2년간 운영",
-              "물류 업무 중단은 0건"
+              "물류 업무 중단은",
+              "0건"
             ]
+          }
+        ]
+      },
+      "requiredSvgText": {
+        "assets/oms-change-delivery-activity-v40.svg": [
+          "개발",
+          "CI/CD",
+          "검증 · 운영",
+          "요구사항 변경",
+          "Green 배포",
+          "고객 실제 업무 검증",
+          "Blue 48시간 유지",
+          "Blue 복귀",
+          "Blue 종료"
+        ]
+      },
+      "diagramContract": {
+        "asset": "assets/oms-change-delivery-activity-v40.svg",
+        "exactUmlTypeCounts": {
+          "ActivityPartition": 3,
+          "InitialNode": 1,
+          "Action": 9,
+          "DecisionNode": 2,
+          "FlowFinalNode": 2,
+          "ControlFlow": 14
+        },
+        "requiredEdges": [
+          {
+            "id": "e-start-change",
+            "source": "start",
+            "target": "change"
+          },
+          {
+            "id": "e-change-push",
+            "source": "change",
+            "target": "push"
+          },
+          {
+            "id": "e-push-build",
+            "source": "push",
+            "target": "build"
+          },
+          {
+            "id": "e-build-green",
+            "source": "build",
+            "target": "green"
+          },
+          {
+            "id": "e-green-verify",
+            "source": "green",
+            "target": "verify"
+          },
+          {
+            "id": "e-verify-approve",
+            "source": "verify",
+            "target": "approve"
+          },
+          {
+            "id": "e-approve-switch",
+            "source": "approve",
+            "target": "switch"
+          },
+          {
+            "id": "e-approve-change",
+            "source": "approve",
+            "target": "change"
+          },
+          {
+            "id": "e-switch-hold",
+            "source": "switch",
+            "target": "hold"
+          },
+          {
+            "id": "e-hold-issue",
+            "source": "hold",
+            "target": "issue"
+          },
+          {
+            "id": "e-issue-rollback",
+            "source": "issue",
+            "target": "rollback"
+          },
+          {
+            "id": "e-rollback-end",
+            "source": "rollback",
+            "target": "rollback-end"
+          },
+          {
+            "id": "e-issue-retire",
+            "source": "issue",
+            "target": "retire"
+          },
+          {
+            "id": "e-retire-end",
+            "source": "retire",
+            "target": "success-end"
           }
         ]
       }
@@ -958,6 +1063,19 @@
         6,
         7,
         9
+      ]
+    },
+    "P04-V40-001": {
+      "changeType": "page4-content-layout-and-activity",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "assets/oms-change-delivery-activity-v40.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
       ]
     }
   }
