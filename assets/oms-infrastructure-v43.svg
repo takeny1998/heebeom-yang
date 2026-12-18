@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1316" height="690" viewBox="0 0 1316 690" role="img" aria-label="OMS AWS 운영 인프라"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
-  --color-paper: #f5f5f5;
+  --color-paper: #ffffff;
   --color-paper-2: #ececec;
   --color-ink: #2d3142;
   --color-muted: #4f5d75;

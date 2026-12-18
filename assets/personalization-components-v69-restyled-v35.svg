@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="수익성 기회 분배와 회원별 수익 재계산 및 알림 전달 UML 컴포넌트 다이어그램 인쇄 배치" baseProfile="full" data-source-revision="V14 + parent queue + UML component label simplification + visible open flow arrows + request spacing 2026-12-16" height="1090.58823529" role="img" version="1.1" viewBox="0 0 1009.41176471 1090.58823529" width="1009.41176471"><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
-  --color-paper: #f5f5f5;
+  --color-paper: #ffffff;
   --color-paper-2: #ececec;
   --color-ink: #2d3142;
   --color-muted: #4f5d75;

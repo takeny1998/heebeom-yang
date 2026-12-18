@@ -931,6 +931,29 @@
       "visualPages": [
         8
       ]
+    },
+    "GLOBAL-DIAGRAM-PAPER-WHITE-001": {
+      "changeType": "white-diagram-canvas-preserving-semantic-component-colors-and-geometry",
+      "allowedFiles": [
+        "diagrams/diagram.css",
+        "assets/oms-erd-readable-v31.svg",
+        "assets/oms-index-checked-v31.svg",
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-infrastructure-v43.svg",
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "assets/srs-module-hierarchy-restored.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        2,
+        3,
+        4,
+        6,
+        7,
+        8,
+        9
+      ]
     }
   }
 }
