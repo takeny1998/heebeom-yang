@@ -1052,6 +1052,18 @@
       "visualPages": [
         8
       ]
+    },
+    "P08-FOCUS-HEADING-COLOR-001": {
+      "changeType": "match-numbered-section-heading-color-to-shared-diagram-focus-text",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
     }
   }
 }

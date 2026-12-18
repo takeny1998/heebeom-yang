@@ -24,6 +24,7 @@ section[data-page]:last-child { break-after:auto; }
 h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 3.8mm; font-weight:700; color:#20313e; }
 h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 2.3mm; font-weight:700; color:#1c5a72; border-bottom:0.7pt solid #c5d2d9; padding-bottom:1.2mm; }
 h3 { font-size:var(--font-h3); line-height:1.42; margin:3.05mm 0 1.75mm; font-weight:700; color:#20313e; }
+.diagram-focus-heading { color:#923719; }
 h4 { font-size:var(--font-h4); line-height:1.45; margin:2.4mm 0 1.65mm; font-weight:700; color:#1c5a72; }
 h5 { font-size:var(--font-body); line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
 h6 { font-size:var(--font-caption); line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
