@@ -308,7 +308,6 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <g class="diagram-node theme-neutral"><text id="pub-caption" x="43.76470588" y="161.64705882" class="node-label">수익성 기회</text></g>
 <text id="pub-id" x="43.76470588" y="201.88235294" class="meta">pub: Publisher</text>
 <g class="diagram-node theme-focus"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
-<g class="diagram-node theme-focus"><text id="fanout-reference-1" x="456" y="163.05882353" class="node-step" text-anchor="end">(1)</text></g>
 <text id="ex-id" x="250.58823529" y="198.35294118" class="meta">ex: FanoutExchange</text>
 <g class="diagram-node theme-focus"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
 <text id="qs-id" x="251.29411765" y="451.76470588" class="meta">qs: Queue[0..*]</text>
@@ -354,4 +353,8 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <line x1="111.88235294" x2="111.88235294" y1="217.05882353" y2="276" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
 <line x1="870.70588235" x2="870.70588235" y1="216.70588235" y2="300" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
 <polyline points="727.05882353,871.76470588 744.70588235,871.76470588 744.70588235,974.11764706 770.82352941,974.11764706" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
+<g id="fanout-highlight-boundary" aria-label="(1) 메시지 분배 방식과 트랜잭션 경계">
+<rect x="232" y="120" width="505" height="355" rx="9" ry="9" fill="none" stroke="var(--color-accent)" stroke-width="var(--flow-width)" stroke-dasharray="9 6"/>
+<g class="diagram-node theme-focus"><text id="fanout-reference-1" x="725" y="145" class="node-label" text-anchor="end">(1)</text></g>
+</g>
 </svg>

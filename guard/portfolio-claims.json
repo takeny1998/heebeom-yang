@@ -1019,6 +1019,17 @@
       "visualPages": [
         8
       ]
+    },
+    "P08-FANOUT-DASHED-BOUNDARY-001": {
+      "changeType": "group-three-highlighted-fanout-parts-in-one-numbered-dashed-annotation",
+      "allowedFiles": [
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
     }
   }
 }
