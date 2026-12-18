@@ -19,7 +19,7 @@
   </g>
   <g id="lane-ops" data-uml-type="ActivityPartition">
     <rect x="20" y="335" width="1460" height="160" rx="14" fill="#f7fafc" stroke="#b9cbd6" stroke-width="2"/>
-    <text x="48" y="368" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#24465a">검증 · 운영</text>
+    <text x="48" y="368" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22" font-weight="700" fill="#24465a">검증 및 운영</text>
   </g>
 
   <circle id="start" data-uml-type="InitialNode" cx="105" cy="105" r="12" fill="#263b49"/>
@@ -30,12 +30,12 @@
   </g>
   <g id="push" data-uml-type="Action">
     <rect x="390" y="72" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
-    <text x="480" y="113" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">코드 수정 · Push</text>
+    <text x="480" y="113" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">코드 수정 후 Push</text>
   </g>
 
   <g id="build" data-uml-type="Action">
     <rect x="620" y="207" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
-    <text x="710" y="248" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">Build · Test</text>
+    <text x="710" y="248" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21" font-weight="700" fill="#20313e">Build 및 Test</text>
   </g>
   <g id="green" data-uml-type="Action">
     <rect x="855" y="207" width="180" height="66" rx="12" fill="#ffffff" stroke="#526d80" stroke-width="2.2"/>
