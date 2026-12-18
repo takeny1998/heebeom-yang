@@ -545,7 +545,8 @@
             "anchors": [
               "FirstMatch 세미 조인으로 변환",
               "약 2,000건",
-              "최고 369%보다 낮은 23.96%"
+              "최고 369%보다 낮은 23.96%",
+              "관측성 확보의 필요성"
             ]
           }
         ]
@@ -800,6 +801,18 @@
       "changeType": "refine-bottleneck-judgment-and-validation-result",
       "allowedFiles": [
         "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
+    },
+    "P09-OBSERVABILITY-001": {
+      "changeType": "add-operational-observability-lesson-and-remove-result-separators",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
         "guard/portfolio-claims.json"
       ],
       "requiresVisualDiff": true,

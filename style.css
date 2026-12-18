@@ -121,7 +121,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}
 .sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
-.sql-result-block{margin:1mm 0 .5mm;padding:1mm 0 1.8mm;border-top:.7pt solid #c5d2d9;border-bottom:.7pt solid #c5d2d9;}
+.sql-result-block{margin:1mm 0 .5mm;padding:1mm 0 1.8mm;}
 .sql-result-block h3{margin:1.7mm 0 .8mm;}
 .sql-result-block p{margin:.5mm 0 1.3mm;}
 .sql-result-block>p:last-child{line-height:1.46;}
