@@ -33,8 +33,6 @@ em { font-style:italic; }
 ul,ol { padding-left:5mm; margin:0.7mm 0 1.25mm; }
 li { margin:0 0 0.3mm; padding-left:0.4mm; }
 li::marker { color:#1c5a72; }
-/* 구분선 */
-hr { border:0; border-top:0.85pt solid #c5d2d9; margin:4mm 0 2mm; }
 blockquote { margin:2mm 4mm; padding:0 3mm; border-left:1.2pt solid #c5d2d9; }
 code,pre { font-family:"Noto Sans Mono CJK KR",monospace; font-size:var(--font-caption); }
 pre { white-space:pre-wrap; padding:2mm; margin:2mm 0; }
@@ -42,7 +40,7 @@ a { color:#1c5a72; text-decoration:underline; text-underline-offset:2px; }
 /* 도식의 종횡비를 유지하고 캡션은 이미지 아래에 배치한다. */
 figure { margin:1.5mm 0 1.5mm; text-align:center; break-inside:avoid; display:flex; flex-direction:column; flex:0 1 auto; min-height:0; }
 img { display:block; width:100%; height:auto; max-width:100%; min-height:0; flex:0 1 auto; margin:0 auto; object-fit:contain; }
-figcaption { flex:0 0 auto; text-align:left; font-size:var(--font-caption); margin-top:1.2mm; color:#526473; }
+.diagram-caption { flex:0 0 auto; text-align:center; font-size:var(--font-caption); line-height:1.32; margin-top:.65mm; color:#526473; }
 table { width:100%; border-collapse:collapse; margin:2mm 0 3mm; font-size:var(--font-body); }
 caption { margin-bottom:1mm; text-align:left; font-weight:700; color:#1c5a72; }
 th,td { border-bottom:0.6pt solid #c5d2d9; padding:1.3mm 1.7mm; text-align:left; vertical-align:top; }
@@ -51,7 +49,7 @@ header { margin:0 0 2mm; }
 /* 인쇄 페이지의 머리말만 통일. 내부 프로젝트/절 제목에는 영향 없음. */
 section[data-page] > header { display:flex; justify-content:space-between; align-items:center; font-size:var(--font-caption); color:#526473; border-bottom:0.7pt solid #c5d2d9; padding-bottom:1.3mm; margin:0 0 2mm; }
 /* 인쇄 페이지의 꼬리말 */
-footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:var(--font-caption); color:#526473; padding-top:2mm; margin-top:0; border-top:0.7pt solid #c5d2d9; display:flex; justify-content:space-between; align-items:center; }
+footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:var(--font-caption); color:#526473; padding-top:2mm; margin-top:0; display:flex; justify-content:space-between; align-items:center; }
 @media print { body { background:white; } section[data-page] { margin:0; } }
 
 
@@ -79,7 +77,6 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .oms-hero-ui{flex:0 1 auto;margin-top:auto;margin-bottom:1mm;padding:0;width:100%;max-height:124mm;}
 .oms-hero-ui img{width:100%;height:auto;max-height:123mm;object-fit:contain;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;}
 .index-asis figure,.index-tobe figure{margin:1mm 0;}
-.index-asis figure figcaption,.index-tobe figure figcaption{margin-top:.7mm;color:#526473;}
 .market-problem figure{margin:1mm 0;}
 
 .operations-lead{line-height:1.40;margin:0 0 1.5mm;}
@@ -89,35 +86,32 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-actions>p{line-height:1.31;margin:0 0 .45mm;}
 .ha-infra-original{margin:1.5mm 0 1.5mm;flex:0 0 auto;}
 .ha-infra-original img{width:100%;height:auto;max-height:151mm;object-fit:contain;}
-.ha-infra-original figcaption{margin-top:.45mm;color:#526473;}
-.operations-result{margin-top:.35mm;padding-top:.35mm;border-top:.7pt solid #c5d2d9;}
+.operations-result{margin-top:.35mm;padding-top:.35mm;}
 .operations-result p{line-height:1.40;margin:0 0 1.5mm;}
 
 .market-lead{line-height:1.45;}
 .market-architecture-figure{margin:.6mm 0 .45mm;flex:0 0 auto;}
 .market-architecture-figure img{flex:0 0 auto;width:94%!important;height:auto;max-height:none;margin-left:auto!important;margin-right:auto!important;}
-.market-architecture-figure figcaption{margin-top:.3mm;}
 .market-architecture-notes{display:grid;grid-template-columns:1fr 1fr;gap:3.4mm;margin:.6mm 0 .45mm;}
 .market-architecture-notes h3{margin:1mm 0 .7mm;line-height:1.3;}
 .market-architecture-notes p{line-height:1.43;margin:0;}
-.market-result{margin-top:.25mm;padding-top:.25mm;border-top:.7pt solid #c5d2d9;}
+.market-result{margin-top:.25mm;padding-top:.25mm;}
 .market-result h3{margin:.2mm 0 .15mm;}
 .market-result p{line-height:1.25;margin:0;}
 
 .personalization-figure{margin:.8mm 0 .55mm;flex:0 0 auto;overflow:visible;}
 .personalization-figure img.v69-restyled-personalization{width:106%;max-width:none;height:auto;max-height:171mm;object-fit:contain;margin-left:-3%;}
-.personalization-figure figcaption{margin-top:.35mm;color:#526473;}
 .member-lead{line-height:1.42;margin-bottom:.45mm;}
 .member-decision h3,.member-result h3{margin:.85mm 0 .35mm;}
 .member-decision p,.member-result p{line-height:1.33;margin:0;}
-.member-result{margin-top:.7mm;padding-top:.55mm;border-top:.7pt solid #c5d2d9;}
+.member-result{margin-top:.7mm;padding-top:.55mm;}
 
 .sql-case h3{margin:2mm 0 1.2mm;}
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
-.sql-analysis-figure figcaption{margin-top:.4mm;}
 .sql-evidence{display:grid;align-items:stretch;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.2mm;margin-top:1.2mm;}
-.sql-evidence-card{min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
+.sql-evidence>figure{margin:0;min-width:0;}
+.sql-evidence-card{flex:1;min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;}
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}
 .sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
@@ -135,10 +129,8 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .operations-change>p,.operations-ha>p{line-height:1.40;margin:0 0 1.5mm;}
 .deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
 .deployment-activity img{display:block;width:100%;height:auto;max-height:68.5mm;object-fit:contain;}
-.deployment-activity figcaption{margin-top:.25mm;color:#526473;}
 .ha-infra-compact{margin:.7mm 0 .8mm;flex:0 0 auto;}
 .ha-infra-compact img{display:block;width:100%;height:auto;max-height:108.5mm;object-fit:contain;}
-.ha-infra-compact figcaption{margin-top:.25mm;color:#526473;}
 
 /* 운영 아키텍처의 계층별 설계 판단 */
 .operations-decisions{padding-left:5mm;margin:.6mm 0 .8mm;line-height:1.40;}
