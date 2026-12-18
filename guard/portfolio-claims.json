@@ -441,7 +441,7 @@
           "개인화 수익 알림 아키텍처 설계"
         ],
         "h3": [
-          "공통 수익 계산과 개인화 계산의 분리",
+          "핵심 문제와 설계 방향",
           "메시지 분배 방식과 트랜잭션 경계",
           "검증 결과"
         ],
@@ -479,7 +479,7 @@
             "id": "P08-DECISION-001",
             "role": "decision",
             "anchors": [
-              "시장 기준의 수익 기회만 공통으로 확정",
+              "시장 기준의 수익 기회를 먼저 확정하고 회원별 수익 계산을 후속 처리로 분리",
               "가상 회원 1,000명과 수익 기회 8건",
               "Kafka 일괄 처리, Kafka 기반 작업 관리, RabbitMQ Fanout",
               "회원별 트랜잭션을 독립시키면서 작업 분배를 메시지 브로커에 위임"
@@ -977,6 +977,17 @@
     },
     "P08-FANOUT-DESIGN-NARRATIVE-001": {
       "changeType": "reorder-personalization-design-narrative-after-diagram-and-restore-experiment-rationale",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
+    },
+    "P08-EXACT-USER-COPY-001": {
+      "changeType": "place-user-specified-copy-immediately-below-diagram",
       "allowedFiles": [
         "index.html",
         "guard/portfolio-claims.json"
