@@ -18,3 +18,13 @@
 - 9쪽 모듈 도식: data-edge/data-kind/data-node 계약 검증
 - FINAL-V38-001: visualPolicy=none으로 기존 main 대비 렌더 픽셀 변화가 있으면 실패
 - 렌더 job이 최종 A4 PDF(final-portfolio.pdf)를 함께 생성
+
+## V39 의미 연속성 Gate
+
+- 소재 범위는 기존 9쪽의 OMS와 SRS 사례를 유지한다. SMD와 OMS Excel 메모리 사례는 신규 소재로 추가하지 않고 제외 사유를 원장에 기록한다.
+- 1~9쪽마다 contentContract를 두고 소개 페이지는 context, 기술 사례는 problem/decision/result 역할과 핵심 문구를 검증한다.
+- 2쪽은 수동 연동 요구 -> 특주 옵션 업무 확인 -> 원본/업무 분류 생명주기 분리 -> 운영자 관리 성과를 보존한다.
+- 4쪽은 새벽 물류 업무 -> MHA 승격 후 접속 실패 -> ARP VIP 실패 -> Overlay VIP/Route Table -> Redis Sentinel/Spring Session -> Blue-Green 48시간 복귀 -> 업무 중단 0건을 보존한다.
+- 6~8쪽은 초기 수익 기회 누락/실패 전파, 최신성·피봇, 회원별 TX 격리의 문제·판단·결과를 각각 보존한다.
+- 9쪽은 전체 헥사고날 구조가 아니라 메시지 소비 경계에서 ArticleRepositoryImpl.findAllBoundChunk()까지의 병목 조사 경로를 보존한다. trace edge는 조사 순서이며 직접 호출 관계를 뜻하지 않는다.
+- CONTENT-V39-001은 시각 변경을 2·4·6·7·9쪽으로만 허용한다.

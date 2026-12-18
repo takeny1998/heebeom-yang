@@ -40,6 +40,12 @@ def result(ok,id,msg,kind='machine'):
     label='DECLARED' if kind=='semantic' else ('PASS' if ok else 'FAIL')
     print(label,id,f'[{kind}]',msg)
     return ok if kind!='semantic' else True
+def visible_text(fragment):
+    return norm(htmlmod.unescape(re.sub(r'<[^>]+>',' ',fragment)))
+def content_missing(fragment,contract):
+    txt=visible_text(fragment); out={}
+    for claim in contract.get('claims',[]): out[claim['id']]=[a for a in claim.get('anchors',[]) if norm(a) not in txt]
+    return out
 def svg_text(path:Path):
     root=ET.parse(path).getroot()
     return norm(htmlmod.unescape(' '.join(''.join(x.itertext()) for x in root.iter())))
@@ -82,6 +88,8 @@ def validate(root,meta):
     results.append(result(not added,'GLOBAL-CSS-001',f'newPageSpecific={added} baselineDebt={len(base)} current={len(cur)}'))
     sections=re.findall(r'<section[^>]*data-page=["\'](\d+)["\']',html)
     results.append(result(sections==[str(i) for i in range(1,10)],'GLOBAL-PAGES-001',f'pages={sections}'))
+    ledger=meta['global'].get('logicLedger',{}); unresolved=ledger.get('unresolved',[]); bad_excluded=[x.get('id') for x in ledger.get('excludedMaterials',[]) if not norm(x.get('reason',''))]
+    results.append(result(not unresolved and not bad_excluded,'GLOBAL-LOGIC-001',f'unresolved={unresolved} excludedWithoutReason={bad_excluded}'))
     for s in meta['global'].get('semanticClaims',[]): result(True,s['id'],s['statement'],'semantic')
     raster_allowed=set(meta['global'].get('rasterAllowedPages',[]))
     for n in range(1,10):
@@ -116,6 +124,12 @@ def validate(root,meta):
             asset=root/strict['asset']; rec=records_text(asset.read_text(encoding='utf-8')); d=digest(rec); rt=ET.parse(asset).getroot(); imgs=sum(q(x.tag)=='image' for x in rt.iter())
             results.append(result(d==strict['structureSha256'],prefix+'-STRUCT-001',f'digest={d} elements={len(rec)}'))
             results.append(result(imgs==strict['imageCount'] and rt.attrib.get('viewBox')==strict['viewBox'],prefix+'-STRUCT-002',f'images={imgs} viewBox={rt.attrib.get("viewBox")}'))
+        content=spec.get('contentContract')
+        if content:
+            roles=sorted(set(c.get('role') for c in content.get('claims',[]))); required=sorted(set(content.get('requiredRoles',[])))
+            results.append(result(set(required).issubset(set(roles)),prefix+'-CONTENT-ROLES',f'required={required} actual={roles}'))
+            missing=content_missing(sec,content)
+            for c in content.get('claims',[]): results.append(result(not missing.get(c['id']),c['id'],f"role={c.get('role')} missing={missing.get(c['id'])}"))
         for s in spec.get('semanticClaims',[]): result(True,s['id'],s['statement'],'semantic')
     return all(results)
 def validate_contracts(root,meta,base,head):
@@ -143,6 +157,7 @@ def self_test(root):
     r=ET.fromstring(t); r.set('viewBox','0 0 1353 1383'); tests.append(('viewBox',records_text(ET.tostring(r,encoding='unicode'))==base,False))
     r=ET.fromstring(t); parents={c:p for p in r.iter() for c in p}; n=next(e for e in r.iter() if q(e.tag)=='image'); parents[n].remove(n); tests.append(('icon-delete',records_text(ET.tostring(r,encoding='unicode'))==base,False))
     r=ET.fromstring(t); n=next(e for e in r.iter() if 'x' in e.attrib); n.set('x',str(float(n.attrib['x'])+1)); tests.append(('x-change',records_text(ET.tostring(r,encoding='unicode'))==base,False))
+    meta=json.loads((root/'guard/portfolio-claims.json').read_text(encoding='utf-8')); html=(root/'index.html').read_text(encoding='utf-8'); sec=page(html,2); contract=meta['pages']['2'].get('contentContract',{}); base_missing=content_missing(sec,contract); mutated=sec.replace('특주 옵션',''); mutated_missing=content_missing(mutated,contract); tests.append(('content-claim',not any(base_missing.values()) and any(mutated_missing.values()),True))
     ok=True
     for name,a,e in tests: ok &= result(a==e,'SELF-'+name,f'actualEqual={a} expectedEqual={e}','self-test')
     return ok
