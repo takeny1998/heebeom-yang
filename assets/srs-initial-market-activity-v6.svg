@@ -1,76 +1,407 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1450" height="1120" viewBox="0 0 1450 1120" role="img" aria-labelledby="title desc">
-<title id="title">외부 시장 데이터의 연쇄 조회와 비동기 대기</title>
-<desc id="desc">판매시장 수집, 내부 업무, 구매시장 조회/실행을 분리한 활동도. 외부 판매시장 상품/거래량 수집부터 후보 선정, 비동기 우선순위 대기열, 호출 제한, 외부 구매시장 조회, 성공 또는 실패 분기를 표시한다.</desc>
-<defs><marker id="arrow" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1 L12 7 L1 13 Z" fill="#263b49"/></marker></defs>
-<rect width="1450" height="1120" fill="#fff"/>
-<g id="partition-selling" data-uml-type="ActivityPartition">
-<rect x="30" y="28" width="436" height="1060" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6"/>
-<line x1="30" y1="106" x2="466" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
-<text x="248" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">판매시장 수집</text>
-<text x="248" y="132" font-size="21.5" fill="#526d80" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">«external» 판매시장 원본</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1142" height="886" viewBox="0 0 1142 886" role="img" aria-label="초기 시장 연쇄 조회 활동도"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #ffffff;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
+
+/* Common UML classifier, module and dependency roles. */
+:root {
+  --size-classifier: 272px;
+  --classifier-line: 23px;
+  --classifier-detail-line: 19px;
+  --classifier-gap: 4px;
+}
+.module { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.module-inner { fill:var(--subnet-app-bg); stroke:var(--subnet-app-border); stroke-width:var(--stroke-default); }
+.header-module { --header-background:var(--az-bg); }
+.header-module-inner { --header-background:var(--subnet-app-bg); }
+.theme-focus { --component-fill:var(--db-bg); --component-stroke:var(--db-border); --component-text:var(--db-text); }
+.theme-focus .component-icon { color:var(--db-text); }
+.diagram-node > .node-stereotype { font-size:var(--font-meta); fill:var(--color-muted); }
+.diagram-node > .node-member,.diagram-node > .node-member-focus { font-size:var(--font-meta); fill:var(--component-text); }
+.diagram-node > .node-member-focus { font-weight:var(--weight-node); }
+.diagram-node > .node-step { font-size:var(--font-edge); font-weight:var(--weight-edge); fill:var(--color-accent); }
+.member-divider { stroke:var(--component-stroke); stroke-width:var(--stroke-thin); }
+.flow-dependency > .edge-path,.flow-realization > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.flow-mediated > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:3 5; }
+.uml-dependency-marker,.uml-mediated-marker { fill:none; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.uml-mediated-marker { stroke:var(--color-soft); }
+.uml-realization-marker { fill:white; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.layout-row.align-start { align-items:flex-start; }
+.layout-node.size-classifier { width:var(--size-classifier); padding:var(--node-padding); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:var(--classifier-gap); }
+.classifier-name { line-height:var(--classifier-line); }
+.classifier-stereotype,.classifier-members { font-size:var(--font-meta); font-weight:400; line-height:var(--classifier-detail-line); }
+.classifier-members { padding-top:var(--classifier-gap); border-top:1px solid transparent; }
+.classifier-stereotype { display:flex; justify-content:space-between; }
+.classifier-stereotype .step { font-size:var(--font-edge); font-weight:var(--weight-edge); }
+
+/* Shared edge branch marker uses the relation color, not a diagram-specific style. */
+:root { --junction-radius: 2.5px; }
+.edge-junction { fill:var(--flow); stroke:none; }
+.flow-mediated > .edge-junction { fill:var(--color-soft); }
+
+/* Non-directional model context, not a UML call or implementation dependency. */
+.flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
+
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }
+
+/* Common entity, physical storage and UML part roles. */
+:root {
+  --size-entity: 266px;
+  --entity-header: 32px;
+  --entity-row: 25px;
+  --entity-key-width: 32px;
+  --size-block: 70px;
+  --size-chunk: 100px;
+  --size-key: 100px;
+  --size-part: 252px;
+  --height-part: 88px;
+  --height-part-group: 260px;
+  --size-instance: 220px;
+  --height-instance: 32px;
+  --size-label: 112px;
+  --size-activity-wide: 252px;
+  --cardinality-gap: 6px;
+}
+.physical-region,.uml-component { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.theme-blue > .uml-component { fill:var(--blue-bg); stroke:var(--blue-border); }
+.part-group { fill:var(--component-fill); stroke:var(--component-stroke); stroke-width:var(--stroke-default); }
+.header-physical-region,.header-uml-component { --header-background:var(--az-bg); }
+.header-uml-component.theme-blue { --header-background:var(--blue-bg); }
+.header-part-group.theme-focus { --header-background:var(--db-bg); }
+.diagram-node > rect.entity { rx:0; ry:0; }
+.diagram-node > rect.label { fill:none; stroke:none; }
+.entity-heading { fill:var(--blue-bg); }
+.entity-focus { fill:var(--blue-bg); }
+.entity-divider { stroke:var(--color-rule-solid); stroke-width:var(--stroke-thin); }
+.entity-field,.entity-key,.entity-type,.entity-note { font-size:var(--font-meta); }
+.entity-key,.entity-type,.entity-note { fill:var(--color-muted); }
+.entity-key,.entity-field-focus { font-weight:var(--weight-node); }
+.entity-field-focus { font-size:var(--font-meta); fill:var(--color-link); }
+.flow-association > .edge-path { stroke-width:var(--relation-width); }
+.flow-association.theme-blue > .edge-path { stroke:var(--color-link); }
+.flow-information > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.cardinality { font-size:var(--font-meta); fill:var(--color-muted); }
+.uml-component-glyph { fill:var(--color-paper); stroke:var(--color-muted); stroke-width:var(--stroke-thin); }
+.highlight-boundary { fill:none; stroke:var(--color-accent); stroke-width:var(--flow-width); stroke-dasharray:9 6; rx:var(--radius); ry:var(--radius); }
+.highlight-label { fill:var(--db-text); font-size:var(--font-edge); font-weight:var(--weight-edge); paint-order:stroke fill; stroke:var(--color-paper); stroke-width:4px; }
+.layout-node.size-entity { width:var(--size-entity); padding:0; display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.entity-measure-heading { height:var(--entity-header); }
+.entity-measure-row { height:var(--entity-row); }
+.size-block { width:var(--size-block); }
+.size-chunk { width:var(--size-chunk); }
+.size-key { width:var(--size-key); }
+.size-key:has(.detail) { min-height:var(--height-activity); }
+.size-part { width:var(--size-part); min-height:var(--height-part); line-height:var(--activity-line); text-align:center; }
+.size-instance { width:var(--size-instance); min-height:var(--height-instance); }
+.size-label { width:var(--size-label); }
+.size-activity-wide { width:var(--size-activity-wide); min-height:var(--height-activity); line-height:var(--activity-line); text-align:center; }
+.slot-entity { width:var(--size-entity); }
+.slot-part { width:var(--size-part); }
+.slot-part-group { width:calc(var(--size-instance) + 2 * var(--padding)); }
+.slot-activity-wide { width:var(--size-activity-wide); }
+.track-part { min-height:var(--height-part); }
+.track-part-group { min-height:var(--height-part-group); }
+.layout-header-stacked { height:calc(2 * var(--header-icon)); align-items:flex-start; flex-direction:column; gap:0; }
+.layout-footer { height:var(--height-caption); font-size:var(--font-meta); }
+.layout-outside { --outside-bands:1; --outside-caption:0px; padding-bottom:calc(var(--padding) + var(--outside-bands) * var(--gap-route) + var(--outside-caption)); }
+.outside-band-2 { --outside-bands:2; }
+.outside-caption { --outside-caption:var(--gap-route); }
+
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.layout-content-center > :nth-child(2) { margin-block:auto; }
+.track-node { min-height:var(--height-node); }
+.size-part-note { width:var(--size-part); min-height:var(--height-node); line-height:var(--activity-line); text-align:center; }
+
+/* Shared ordered-cell rows, range captions and data-access paths. */
+:root { --size-cell: 48px; --range-caption-height: 26px; }
+.size-cell { width:var(--size-cell); }
+.layout-node.size-caption { width:max-content; min-height:var(--range-caption-height); font-size:var(--font-edge); padding:0; font-weight:400; }
+.diagram-node > rect.caption { fill:none; stroke:none; }
+.caption-text,.range-caption { font-size:var(--font-edge); fill:var(--color-muted); }
+.theme-blue > .caption-text,.theme-blue > .range-caption { fill:var(--color-link); font-weight:var(--weight-node); }
+.layout-range { display:flex; flex-direction:column; gap:var(--gap-tight); align-items:stretch; }
+.layout-range-caption { height:var(--range-caption-height); font-size:var(--font-edge); text-align:center; white-space:nowrap; }
+.range-rule { stroke:var(--color-muted); stroke-width:var(--stroke-default); }
+.theme-blue > .range-rule { stroke:var(--color-link); stroke-width:var(--stroke-strong); }
+.layout-fill > .layout-cell { flex:1; }
+.layout-fill > .layout-cell > .layout-node { width:100%; }
+.layout-header-detail-end .header-detail { margin-inline-start:auto; }
+.theme-focus > .physical-region { fill:var(--db-bg); stroke:var(--db-border); }
+.header-physical-region.theme-focus { --header-background:var(--db-bg); }
+.header-physical-region.theme-focus > .head { fill:var(--db-text); }
+.flow-spill > .edge-path { stroke:var(--color-accent); }
+.flow-spill > .guard { fill:var(--db-text); }
+.flow-merge-input > .edge-path { stroke-dasharray:7 5; }
+.flow-access > .edge-path { stroke:var(--color-link); stroke-dasharray:7 5; }
+.flow-access > .guard { fill:var(--color-link); font-weight:var(--weight-node); }
+.spill-marker { fill:var(--color-accent); }
+.access-marker { fill:var(--color-link); }
+
+/* Range captions outside a data region, retaining room in the normal flex layout. */
+.layout-container.range-outside { margin-block-end:calc(var(--gap-tight) + var(--range-caption-height)); }
+.range-outside .layout-range { position:relative; }
+.range-outside .layout-range-caption { position:absolute; inset-inline:0; top:calc(100% + var(--padding) + var(--gap-tight)); }
+.theme-blue > .physical-region { fill:var(--blue-bg); stroke:var(--blue-border); }
+.header-physical-region.theme-blue { --header-background:var(--blue-bg); }
+.header-physical-region.theme-blue > .head { fill:var(--color-link); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker></defs>
+<rect class="diagram-paper" width="1142" height="886"/>
+<g id="selling" class="diagram-container kind-partition theme-blue layout-stretch" data-kind="partition" data-parent="" transform="translate(16 16)"><rect class="container-surface lane" width="336" height="854"/></g>
+<g id="internal" class="diagram-container kind-partition theme-blue layout-stretch" data-kind="partition" data-parent="" transform="translate(364 16)"><rect class="container-surface lane" width="336" height="854"/></g>
+<g id="buying" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(712 16)"><rect class="container-surface lane" width="414" height="854"/></g>
+<g id="flow-start-collect" class="diagram-edge flow-control" data-source="start" data-target="collect" data-kind="control"><path class="edge-path" d="M 184 215 L 184 315" marker-end="url(#arrow)"/>
 </g>
-<g id="partition-internal" data-uml-type="ActivityPartition">
-<rect x="506" y="28" width="436" height="1060" fill="#f0f5f9" stroke="#aabdc7" stroke-width="2.6"/>
-<line x1="506" y1="106" x2="942" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
-<text x="724" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">내부 업무</text>
+<g id="flow-collect-candidate" class="diagram-edge flow-control" data-source="collect" data-target="choose-candidates" data-kind="control"><path class="edge-path" d="M 310 341 L 406 341" marker-end="url(#arrow)"/>
 </g>
-<g id="partition-buying" data-uml-type="ActivityPartition">
-<rect x="982" y="28" width="436" height="1060" fill="#f8fafb" stroke="#aabdc7" stroke-width="2.6"/>
-<line x1="982" y1="106" x2="1418" y2="106" stroke="#aabdc7" stroke-width="2.2"/>
-<text x="1200" y="80" font-size="29.5" fill="#20313e" font-weight="700" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">구매시장 조회/실행</text>
-<text x="1200" y="132" font-size="21.5" fill="#526d80" text-anchor="middle" font-family="Noto Sans CJK KR, sans-serif">«external» 구매시장 API</text>
+<g id="flow-candidate-request" class="diagram-edge flow-control" data-source="choose-candidates" data-target="publish-request" data-kind="control"><path class="edge-path" d="M 532 367 L 532 450" marker-end="url(#arrow)"/>
 </g>
-<g id="start" data-uml-type="InitialNode"><circle cx="248" cy="167" r="11" fill="#263b49"/></g>
-<g id="collect" data-uml-type="Action"><rect x="76" y="214" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="248.0" y="266.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">외부 상품/거래량 수집</text>
+<g id="flow-request-queue" class="diagram-edge flow-control" data-source="publish-request" data-target="priority-queue" data-kind="control"><path class="edge-path" d="M 658 476 C 706 476 706 206 754 206" marker-end="url(#arrow)"/>
 </g>
-<g id="choose-candidates" data-uml-type="Action"><rect x="552" y="214" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="724.0" y="266.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">거래량 상위 상품 선정</text>
+<g id="flow-queue-check" class="diagram-edge flow-control" data-source="priority-queue" data-target="can-execute" data-kind="control"><path class="edge-path" d="M 880 232 L 880 296" marker-end="url(#arrow)"/>
 </g>
-<g id="publish-request" data-uml-type="Action"><rect x="552" y="369" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="724.0" y="421.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">구매 조회 요청 발행</text>
+<g id="flow-wait-loop" class="diagram-edge flow-control" data-source="can-execute" data-target="priority-queue" data-kind="control"><path class="edge-path" d="M 980 341 C 1096 341 1096 206 1006 206" marker-end="url(#arrow)"/>
+<text class="guard" x="1062.25" y="267.5" text-anchor="end">[호출 제한/대기]</text>
 </g>
-<g id="priority-queue" data-uml-type="Action"><rect x="1028" y="369" width="344" height="86" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="1200.0" y="402.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">비동기 우선순위 대기열</text>
-<text x="1200.0" y="434.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 요청 등록/대기</text>
+<g id="flow-allowed-api" class="diagram-edge flow-control" data-source="can-execute" data-target="buy-api-query" data-kind="control"><path class="edge-path" d="M 880 386 L 880 450" marker-end="url(#arrow)"/>
+<text class="guard" x="892" y="423" text-anchor="start">[가능]</text>
 </g>
-<g id="can-execute" data-uml-type="DecisionNode"><polygon points="1200,493.0 1314.0,558 1200,623.0 1086.0,558" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="1200" y="567" font-size="24.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">실행 가능?</text>
+<g id="flow-api-result" class="diagram-edge flow-control" data-source="buy-api-query" data-target="query-outcome" data-kind="control"><path class="edge-path" d="M 880 502 L 880 566" marker-end="url(#arrow)"/>
 </g>
-<g id="buy-api-query" data-uml-type="Action"><rect x="1028" y="667" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="1200.0" y="718.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">외부 구매시장 API 조회</text>
+<g id="flow-success-receive" class="diagram-edge flow-control" data-source="query-outcome" data-target="receive-query-result" data-kind="control"><path class="edge-path" d="M 780 611 L 658 611" marker-end="url(#arrow)"/>
+<text class="guard" x="719" y="600" text-anchor="middle">[성공]</text>
 </g>
-<g id="query-outcome" data-uml-type="DecisionNode"><polygon points="1200,794.0 1314.0,853 1200,912.0 1086.0,853" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="1200" y="862" font-size="24.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 성공?</text>
+<g id="flow-failure-publish" class="diagram-edge flow-control" data-source="query-outcome" data-target="publish-failure" data-kind="control"><path class="edge-path" d="M 980 611 C 1096 611 1096 746 1006 746" marker-end="url(#arrow)"/>
+<text class="guard" x="1062.25" y="672.5" text-anchor="end">[실패]</text>
 </g>
-<g id="receive-query-result" data-uml-type="Action"><rect x="552" y="812" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="724.0" y="863.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">조회 결과 수신</text>
+<g id="flow-receive-assess" class="diagram-edge flow-control" data-source="receive-query-result" data-target="assess-profit" data-kind="control"><path class="edge-path" d="M 532 637 L 532 720" marker-end="url(#arrow)"/>
 </g>
-<g id="assess-profit" data-uml-type="Action"><rect x="552" y="944" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="724.0" y="976.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">상품 식별</text>
-<text x="724.0" y="1008.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">수익성 평가</text>
+<g id="flow-success-end" class="diagram-edge flow-control" data-source="assess-profit" data-target="success-final" data-kind="control"><path class="edge-path" d="M 532 772 L 532 836" marker-end="url(#arrow)"/>
 </g>
-<g id="publish-failure" data-uml-type="Action"><rect x="1028" y="944" width="344" height="84" rx="15" fill="#ffffff" stroke="#263b49" stroke-width="3.2"/>
-<text x="1200.0" y="976.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">실패 결과 발행</text>
-<text x="1200.0" y="1008.0" font-size="25.5" fill="#20313e" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">필요 시 호출 제한 갱신</text>
+<g id="flow-failure-end" class="diagram-edge flow-control" data-source="publish-failure" data-target="failure-final" data-kind="control"><path class="edge-path" d="M 880 772 L 880 836" marker-end="url(#arrow)"/>
 </g>
-<g id="success-final" data-uml-type="FlowFinalNode"><circle cx="724" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M717 1057 L731 1071 M731 1057 L717 1071" stroke="#263b49" stroke-width="2.4"/></g>
-<g id="failure-final" data-uml-type="FlowFinalNode"><circle cx="1200" cy="1064" r="15" fill="white" stroke="#263b49" stroke-width="2.8"/><path d="M1193 1057 L1207 1071 M1207 1057 L1193 1071" stroke="#263b49" stroke-width="2.4"/></g>
-<path d="M248 178 V214" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-start-collect" data-source="start" data-target="collect"/>
-<path d="M420 257 H552" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-collect-candidate" data-source="collect" data-target="choose-candidates"/>
-<path d="M724 300 V369" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-candidate-request" data-source="choose-candidates" data-target="publish-request"/>
-<path d="M896 412 H1028" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-request-queue" data-source="publish-request" data-target="priority-queue"/>
-<path d="M1200 455 V493" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-queue-check" data-source="priority-queue" data-target="can-execute"/>
-<path d="M1314 558 H1393 V412 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-wait-loop" data-source="can-execute" data-target="priority-queue"/>
-<text x="1405" y="520" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="end" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[호출 제한/대기]</text>
-<path d="M1200 623 V667" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-allowed-api" data-source="can-execute" data-target="buy-api-query"/>
-<text x="1217" y="651" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[가능]</text>
-<path d="M1200 751 V794" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-api-result" data-source="buy-api-query" data-target="query-outcome"/>
-<path d="M1086 853 H896" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-receive" data-source="query-outcome" data-target="receive-query-result"/>
-<text x="968" y="834" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="middle" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[성공]</text>
-<path d="M1314 853 H1395 V986 H1372" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-publish" data-source="query-outcome" data-target="publish-failure"/>
-<text x="1344" y="835" font-size="21.5" fill="#526d80" font-weight="400" text-anchor="start" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif">[실패]</text>
-<path d="M724 896 V944" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-receive-assess" data-source="receive-query-result" data-target="assess-profit"/>
-<path d="M724 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-success-end" data-source="assess-profit" data-target="success-final"/>
-<path d="M1200 1028 V1049" fill="none" stroke="#263b49" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" id="flow-failure-end" data-source="publish-failure" data-target="failure-final"/>
+<g class="container-header header-lane theme-blue" data-owner="selling" transform="translate(16 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">판매시장 수집</text></g>
+<g class="container-header header-lane theme-blue" data-owner="internal" transform="translate(364 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">내부 업무</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="buying" transform="translate(712 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">구매시장 조회/실행</text></g>
+<g id="selling-external" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="selling" transform="translate(58 64)"><rect class="node-surface label" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">«external» 판매시장 원본</text></g>
+<g id="buying-external" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="buying" transform="translate(754 64)"><rect class="node-surface label" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">«external» 구매시장 API</text></g>
+<g id="start" class="diagram-node kind-initial theme-neutral" data-kind="initial" data-parent="selling" transform="translate(175 197)"><circle class="node-surface initial" cx="9" cy="9" r="9"/></g>
+<g id="collect" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="selling" transform="translate(58 315)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">외부 상품/거래량 수집</text></g>
+<g id="choose-candidates" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="internal" transform="translate(406 315)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">거래량 상위 상품 선정</text></g>
+<g id="publish-request" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="internal" transform="translate(406 450)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">구매 조회 요청 발행</text></g>
+<g id="priority-queue" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="buying" transform="translate(754 180)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="21" text-anchor="middle">비동기 우선순위 대기열</text><text class="node-label" x="126" y="43" text-anchor="middle">조회 요청 등록/대기</text></g>
+<g id="can-execute" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="buying" transform="translate(780 296)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="51" text-anchor="middle">실행 가능?</text></g>
+<g id="buy-api-query" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="buying" transform="translate(754 450)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">외부 구매시장 API 조회</text></g>
+<g id="query-outcome" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="buying" transform="translate(780 566)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="51" text-anchor="middle">조회 성공?</text></g>
+<g id="receive-query-result" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="internal" transform="translate(406 585)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="32" text-anchor="middle">조회 결과 수신</text></g>
+<g id="assess-profit" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="internal" transform="translate(406 720)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="21" text-anchor="middle">상품 식별</text><text class="node-label" x="126" y="43" text-anchor="middle">수익성 평가</text></g>
+<g id="publish-failure" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="buying" transform="translate(754 720)"><rect class="node-surface action" width="252" height="52"/><text class="node-label" x="126" y="21" text-anchor="middle">실패 결과 발행</text><text class="node-label" x="126" y="43" text-anchor="middle">필요 시 호출 제한 갱신</text></g>
+<g id="success-final" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="internal" transform="translate(523 836)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
+<g id="failure-final" class="diagram-node kind-flow-final theme-neutral" data-kind="flow-final" data-parent="buying" transform="translate(871 836)"><circle class="node-surface flow-final" cx="9" cy="9" r="9"/><line class="final-cross" x1="4.5" y1="4.5" x2="13.5" y2="13.5"/><line class="final-cross" x1="4.5" y1="13.5" x2="13.5" y2="4.5"/></g>
 </svg>

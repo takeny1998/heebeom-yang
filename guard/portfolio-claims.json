@@ -1119,6 +1119,39 @@
       "visualPages": [
         7
       ]
+    },
+    "GLOBAL-CSS-DECLARATIVE-REMAINING-001": {
+      "changeType": "migrate-remaining-five-svg-diagrams-to-shared-declarative-layout-and-restore-approved-v6-index-and-sort-semantics",
+      "allowedFiles": [
+        "assets/activity_revised-readable-v32.svg",
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-erd-readable-v31.svg",
+        "assets/oms-index-checked-v31.svg",
+        "assets/oms-infrastructure-v43.svg",
+        "assets/oms-sort-readable-v18.svg",
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "assets/srs-initial-market-activity-v6.svg",
+        "assets/srs-module-hierarchy-restored.svg",
+        "diagrams/README.md",
+        "diagrams/contract.json",
+        "diagrams/definitions/oms-erd.json",
+        "diagrams/definitions/oms-index.json",
+        "diagrams/definitions/oms-sort.json",
+        "diagrams/definitions/srs-initial-activity.json",
+        "diagrams/definitions/srs-personalization.json",
+        "diagrams/diagram.css",
+        "diagrams/render.py",
+        "guard/legacy-diagrams.json",
+        "guard/portfolio-claims.json",
+        "scripts/diagram_guard.py"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        2,
+        3,
+        6,
+        8
+      ]
     }
   }
 }

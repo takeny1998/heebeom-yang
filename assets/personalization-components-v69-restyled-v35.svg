@@ -1,5 +1,4 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:ev="http://www.w3.org/2001/xml-events" xmlns:xlink="http://www.w3.org/1999/xlink" aria-label="수익성 기회 분배와 회원별 수익 재계산 및 알림 전달 UML 컴포넌트 다이어그램 인쇄 배치" baseProfile="full" data-source-revision="V14 + parent queue + UML component label simplification + visible open flow arrows + request spacing 2026-12-16" height="1090.58823529" role="img" version="1.1" viewBox="0 0 1009.41176471 1090.58823529" width="1009.41176471"><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+<svg xmlns="http://www.w3.org/2000/svg" width="1236" height="1038" viewBox="0 0 1236 1038" role="img" aria-label="개인화 수익 알림 컴포넌트"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
   --color-paper: #ffffff;
   --color-paper-2: #ececec;
@@ -216,145 +215,213 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 
 /* Non-directional model context, not a UML call or implementation dependency. */
 .flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
-</style></defs>
-<rect class="diagram-paper" width="1009.41176471" height="1090.58823529"/>
-<g class="diagram-container"><rect height="225.88235294" id="component-Opportunity" width="190.58823529" x="17.64705882" y="35.29411765" class="container-surface" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="var(--stroke-default)"/></g>
-<line x1="17.64705882" x2="208.23529412" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="component-stereotype-Opportunity" x="26.82352941" y="60.70588235" class="meta">«component»</text>
-<text id="component-name-Opportunity" x="26.82352941" y="86.82352941" class="head">Opportunity</text>
-<rect height="13.41176471" width="10.58823529" x="183.52941176" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="178.58823529" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="178.58823529" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<g class="diagram-container"><rect height="458.82352941" id="component-RabbitMQ" width="257.64705882" x="225.88235294" y="35.29411765" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
-<line x1="225.88235294" x2="483.52941176" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="component-stereotype-RabbitMQ" x="235.05882353" y="60.70588235" class="meta">«component»</text>
-<text id="component-name-RabbitMQ" x="235.05882353" y="86.82352941" class="head">RabbitMQ</text>
-<rect height="13.41176471" width="10.58823529" x="458.82352941" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<g class="diagram-container"><rect height="1027.05882353" id="component-Member" width="487.05882353" x="504.70588235" y="35.29411765" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
-<line x1="504.70588235" x2="991.76470588" y1="104.47058824" y2="104.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="component-stereotype-Member" x="513.88235294" y="60.70588235" class="meta">«component»</text>
-<text id="component-name-Member" x="513.88235294" y="86.82352941" class="head">Member</text>
-<rect height="13.41176471" width="10.58823529" x="967.05882353" y="55.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="962.11764706" y="58.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="962.11764706" y="64.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<g class="diagram-container"><rect height="321.17647059" id="component-Product" width="257.64705882" x="225.88235294" y="515.29411765" class="container-surface" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="var(--stroke-default)"/></g>
-<line x1="225.88235294" x2="483.52941176" y1="584.47058824" y2="584.47058824" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="component-stereotype-Product" x="235.05882353" y="540.70588235" class="meta">«component»</text>
-<text id="component-name-Product" x="235.05882353" y="566.82352941" class="head">Product</text>
-<rect height="13.41176471" width="10.58823529" x="458.82352941" y="535.76470588" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="538.58823529" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="544.23529412" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<g class="diagram-container"><rect height="215.29411765" id="component-Discord-API" width="257.64705882" x="225.88235294" y="847.05882353" class="container-surface" fill="var(--az-bg)" stroke="var(--az-border)" stroke-width="var(--stroke-default)"/></g>
-<line x1="225.88235294" x2="483.52941176" y1="916.23529412" y2="916.23529412" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="component-stereotype-Discord-API" x="235.05882353" y="872.47058824" class="meta">«component»</text>
-<text id="component-name-Discord-API" x="235.05882353" y="898.58823529" class="head">Discord API</text>
-<rect height="13.41176471" width="10.58823529" x="458.82352941" y="867.52941176" fill="none" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="870.35294118" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<rect height="2.82352941" width="6.35294118" x="453.88235294" y="876" fill="white" stroke="var(--color-muted)" stroke-width="var(--stroke-thin)"/>
-<g class="diagram-node theme-neutral"><rect height="84.70588235" id="part-pub" width="157.41176471" x="33.17647059" y="132.35294118" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><rect height="88.23529412" id="part-ex" width="228" x="240.70588235" y="130.58823529" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><rect height="222.35294118" id="part-qs" width="228" x="240.70588235" y="243.52941176" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><rect height="222.35294118" id="part-recv" width="201.17647059" x="525.88235294" y="243.52941176" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="109.41176471" id="part-cond" width="199.76470588" x="770.82352941" y="300" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="98.82352941" id="part-req" width="199.76470588" x="770.82352941" y="458.82352941" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="80.47058824" id="part-policy" width="228" x="240.70588235" y="609.88235294" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="91.76470588" id="part-calc" width="228" x="240.70588235" y="729.88235294" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="120" id="part-judge" width="199.76470588" x="770.82352941" y="715.76470588" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-out" width="199.76470588" x="770.82352941" y="957.88235294" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="85.41176471" id="part-send" width="201.17647059" x="525.88235294" y="955.76470588" class="node-surface"/></g>
-<g class="diagram-node theme-neutral"><rect height="81.17647059" id="part-api" width="228" x="240.70588235" y="957.88235294" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-1" width="202.58823529" x="253.41176471" y="278.82352941" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="qs-instance-text-1" x="261.17647059" y="299.29411765" class="node-label">회원₁ 구독 큐</text></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-2" width="202.58823529" x="253.41176471" y="321.17647059" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="qs-instance-text-2" x="261.17647059" y="341.64705882" class="node-label">회원₂ 구독 큐</text></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="qs-instance-3" width="202.58823529" x="253.41176471" y="384.70588235" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="qs-instance-text-3" x="261.17647059" y="405.17647059" class="node-label">회원ₙ 구독 큐</text></g>
-<g class="diagram-node theme-neutral"><text id="qs-ellipsis" x="349.05882353" y="373.41176471" class="node-label">⋮</text></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-1" width="175.76470588" x="538.58823529" y="278.82352941" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="recv-instance-text-1" x="546.35294118" y="299.29411765" class="node-label">회원₁ 후보 수신</text></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-2" width="175.76470588" x="538.58823529" y="321.17647059" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="recv-instance-text-2" x="546.35294118" y="341.64705882" class="node-label">회원₂ 후보 수신</text></g>
-<g class="diagram-node theme-focus"><rect data-uml-type="Component" height="27.52941176" id="recv-instance-3" width="175.76470588" x="538.58823529" y="384.70588235" class="node-surface"/></g>
-<g class="diagram-node theme-focus"><text id="recv-instance-text-3" x="546.35294118" y="405.17647059" class="node-label">회원ₙ 후보 수신</text></g>
-<g class="diagram-node theme-neutral"><text id="recv-ellipsis" x="620.82352941" y="373.41176471" class="node-label">⋮</text></g>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="수익성 기회 발행" data-uml-type="InformationFlow" id="flow-01" data-source="component-Opportunity" data-target="part-pub" points="190.58823529,174.70588235 240.70588235,174.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-01" points="230.82352941,169.76470588 240.70588235,174.70588235 230.82352941,179.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Fanout Exchange에서 상위 구독 큐로 분배" data-uml-type="InformationFlow" id="flow-02" data-source="part-ex" data-target="qs-instance-1" points="354.70588235,218.82352941 354.70588235,243.52941176" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-02" points="349.76470588,233.64705882 354.70588235,243.52941176 359.64705882,233.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원1 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-03" data-source="qs-instance-1" data-target="recv-instance-1" points="456,292.58823529 538.58823529,292.58823529" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-03" points="528.70588235,287.64705882 538.58823529,292.58823529 528.70588235,297.52941176" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원2 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-04" data-source="qs-instance-2" data-target="recv-instance-2" points="456,334.94117647 538.58823529,334.94117647" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-04" points="528.70588235,330 538.58823529,334.94117647 528.70588235,339.88235294" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="회원n 구독 큐에서 수신" data-uml-type="InformationFlow" id="flow-05" data-source="qs-instance-3" data-target="recv-instance-3" points="456,398.47058824 538.58823529,398.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-05" points="528.70588235,393.52941176 538.58823529,398.47058824 528.70588235,403.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="수신 후 회원 조건 구성" data-uml-type="InformationFlow" id="flow-06" data-source="part-recv" data-target="part-cond" points="727.05882353,354.70588235 770.82352941,354.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-06" points="760.94117647,349.76470588 770.82352941,354.70588235 760.94117647,359.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="조건 구성 후 계산 요청" data-uml-type="InformationFlow" id="flow-07" data-source="part-cond" data-target="part-req" points="870.70588235,409.41176471 870.70588235,458.82352941" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-07" points="865.76470588,448.94117647 870.70588235,458.82352941 875.64705882,448.94117647" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><path data-geometry-role="complete" data-meaning="Member에서 Product 계산 요청" data-uml-type="InformationFlow" id="flow-08" data-source="part-req" data-target="part-calc" d="M 770.82352941 508.23529412 C 565 508.23529412 672 742 468.70588235 742" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-08" points="478.58823529,737.05882353 468.70588235,742 478.58823529,746.94117647" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="정책에서 계산으로" data-uml-type="InformationFlow" id="flow-09" data-source="part-policy" data-target="part-calc" points="354.70588235,690.35294118 354.70588235,729.88235294" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-09" points="349.76470588,720 354.70588235,729.88235294 359.64705882,720" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Product 계산 결과 Member 판정" data-uml-type="InformationFlow" id="flow-10" data-source="part-calc" data-target="part-judge" points="468.70588235,775.76470588 770.82352941,775.76470588" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-10" points="760.94117647,770.82352941 770.82352941,775.76470588 760.94117647,780.70588235" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member 알림 판정에서 Outbox 기록" data-uml-type="InformationFlow" id="flow-11" data-source="part-judge" data-target="part-out" points="870.70588235,835.76470588 870.70588235,957.88235294" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-11" points="865.76470588,948 870.70588235,957.88235294 875.64705882,948" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member Outbox에서 Sender" data-uml-type="InformationFlow" id="flow-12" data-source="part-out" data-target="part-send" points="770.82352941,998.47058824 727.05882353,998.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-12" points="736.94117647,993.52941176 727.05882353,998.47058824 736.94117647,1003.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Member Sender에서 Discord API" data-uml-type="InformationFlow" id="flow-13" data-source="part-send" data-target="part-api" points="525.88235294,998.47058824 468.70588235,998.47058824" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-13" points="478.58823529,993.52941176 468.70588235,998.47058824 478.58823529,1003.41176471" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-node theme-neutral"><text id="pub-caption" x="43.76470588" y="161.64705882" class="node-label">수익성 기회</text></g>
-<text id="pub-id" x="43.76470588" y="201.88235294" class="meta">pub: Publisher</text>
-<g class="diagram-node theme-focus"><text id="ex-caption" x="250.58823529" y="163.05882353" class="node-label">수익 알림 분배</text></g>
-<text id="ex-id" x="250.58823529" y="198.35294118" class="meta">ex: FanoutExchange</text>
-<g class="diagram-node theme-focus"><text id="qs-caption" x="251.29411765" y="268.94117647" class="node-label">회원/채널별 구독 큐</text></g>
-<text id="qs-id" x="251.29411765" y="451.76470588" class="meta">qs: Queue[0..*]</text>
-<g class="diagram-node theme-focus"><text id="recv-caption" x="535.05882353" y="268.23529412" class="node-label">회원별 후보 수신</text></g>
-<text id="recv-id" x="535.05882353" y="451.76470588" class="meta">recv: Receiver[0..*]</text>
-<g class="diagram-node theme-neutral"><text id="cond-caption-1" x="779.29411765" y="328.94117647" class="node-label">회원별 할인과 적립</text></g>
-<g class="diagram-node theme-neutral"><text id="cond-caption-2" x="779.29411765" y="352.23529412" class="node-label">조건 구성</text></g>
-<text id="cond-id" x="779.29411765" y="396" class="meta">cond: Composer</text>
-<g class="diagram-node theme-neutral"><text id="req-caption-1" x="779.29411765" y="488.47058824" class="node-label">회원 조건으로</text></g>
-<g class="diagram-node theme-neutral"><text id="req-caption-2" x="779.29411765" y="511.76470588" class="node-label">수익 재계산 요청</text></g>
-<text id="req-id" x="779.29411765" y="547.76470588" class="meta">req: Requester</text>
-<g class="diagram-node theme-neutral"><text id="policy-caption-1" x="249.88235294" y="634.58823529" class="node-label">상품 가격과</text></g>
-<g class="diagram-node theme-neutral"><text id="policy-caption-2" x="249.88235294" y="655.76470588" class="node-label">할인 정책</text></g>
-<text id="policy-id" x="249.88235294" y="683.29411765" class="meta">policy: BenefitPolicy</text>
-<g class="diagram-node theme-neutral"><text id="calc-caption-1" x="249.88235294" y="756" class="node-label">혜택을 반영해</text></g>
-<g class="diagram-node theme-neutral"><text id="calc-caption-2" x="249.88235294" y="780" class="node-label">회원별 예상 수익 계산</text></g>
-<text id="calc-id" x="249.88235294" y="813.17647059" class="meta">calc: ProfitCalculator</text>
-<g class="diagram-node theme-neutral"><text id="judge-caption-1" x="779.29411765" y="749.64705882" class="node-label">최소 수익 기준으로</text></g>
-<g class="diagram-node theme-neutral"><text id="judge-caption-2" x="779.29411765" y="772.94117647" class="node-label">알림 여부 판정</text></g>
-<text id="judge-id" x="779.29411765" y="823.76470588" class="meta">judge: Evaluator</text>
-<g class="diagram-node theme-neutral"><text id="out-caption" x="779.29411765" y="987.52941176" class="node-label">적격 알림 요청 저장</text></g>
-<text id="out-id" x="779.29411765" y="1024.23529412" class="meta">out: Writer</text>
-<g class="diagram-node theme-neutral"><text id="send-caption-1" x="535.05882353" y="986.11764706" class="node-label">저장된 요청을</text></g>
-<g class="diagram-node theme-neutral"><text id="send-caption-2" x="535.05882353" y="1010.11764706" class="node-label">Discord에 발송</text></g>
-<text id="send-id" x="535.05882353" y="1034.11764706" class="meta">send: Sender</text>
-<g class="diagram-node theme-neutral"><text id="api-caption" x="249.17647059" y="988.23529412" class="node-label">DM 메시지 전송 API</text></g>
-<text id="api-id" x="249.17647059" y="1023.52941176" class="meta">api: MessageEndpoint</text>
-<text id="flow-label-request" x="510" y="583" class="edgeText">«flow» 계산 요청</text>
-<text id="flow-label-profit" x="566.11764706" y="756" class="edgeText">«flow» 회원별 예상 수익</text>
-<text id="flow-legend" x="24.70588235" y="405.88235294" class="meta">점선 화살표 = «flow»</text>
-<path d="M17.64705882 276 H195.52941176 L208.23529412 288.70588235 V340.94117647 H17.64705882 Z" id="note-1" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
-<polyline points="195.52941176,276 195.52941176,288.70588235 208.23529412,288.70588235" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="note-1-text-0" x="26.11764706" y="301.41176471" class="meta">Optimal 한 조건으로</text>
-<text id="note-1-text-1" x="26.11764706" y="324" class="meta">계산한 기회</text>
-<path d="M770.82352941 144.70588235 H957.88235294 L970.58823529 157.41176471 V216.70588235 H770.82352941 Z" id="note-2" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
-<polyline points="957.88235294,144.70588235 957.88235294,157.41176471 970.58823529,157.41176471" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="note-2-text-0" x="779.29411765" y="170.11764706" class="meta">회원마다 보유한</text>
-<text id="note-2-text-1" x="779.29411765" y="192.70588235" class="meta">결제수단과 등급 등 설정</text>
-<path d="M525.88235294 840 H714.35294118 L727.05882353 852.70588235 V904.23529412 H525.88235294 Z" id="note-3" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
-<polyline points="714.35294118,840 714.35294118,852.70588235 727.05882353,852.70588235" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)"/>
-<text id="note-3-text-0" x="534.35294118" y="865.41176471" class="meta">적격한 경우에만</text>
-<text id="note-3-text-1" x="534.35294118" y="888" class="meta">전달 요청 저장</text>
-<line x1="111.88235294" x2="111.88235294" y1="217.05882353" y2="276" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
-<line x1="870.70588235" x2="870.70588235" y1="216.70588235" y2="300" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
-<polyline points="727.05882353,871.76470588 744.70588235,871.76470588 744.70588235,974.11764706 770.82352941,974.11764706" fill="none" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-thin)" stroke-dasharray="5 5"/>
-<g id="fanout-highlight-boundary" aria-label="(1) 메시지 분배 방식과 트랜잭션 경계">
-<rect x="232" y="120" width="505" height="355" rx="9" ry="9" fill="none" stroke="var(--color-accent)" stroke-width="var(--flow-width)" stroke-dasharray="9 6"/>
-<g class="diagram-node theme-focus"><text id="fanout-reference-1" x="725" y="145" class="node-label" text-anchor="end">(1)</text></g>
+
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }
+
+/* Common entity, physical storage and UML part roles. */
+:root {
+  --size-entity: 266px;
+  --entity-header: 32px;
+  --entity-row: 25px;
+  --entity-key-width: 32px;
+  --size-block: 70px;
+  --size-chunk: 100px;
+  --size-key: 100px;
+  --size-part: 252px;
+  --height-part: 88px;
+  --height-part-group: 260px;
+  --size-instance: 220px;
+  --height-instance: 32px;
+  --size-label: 112px;
+  --size-activity-wide: 252px;
+  --cardinality-gap: 6px;
+}
+.physical-region,.uml-component { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.theme-blue > .uml-component { fill:var(--blue-bg); stroke:var(--blue-border); }
+.part-group { fill:var(--component-fill); stroke:var(--component-stroke); stroke-width:var(--stroke-default); }
+.header-physical-region,.header-uml-component { --header-background:var(--az-bg); }
+.header-uml-component.theme-blue { --header-background:var(--blue-bg); }
+.header-part-group.theme-focus { --header-background:var(--db-bg); }
+.diagram-node > rect.entity { rx:0; ry:0; }
+.diagram-node > rect.label { fill:none; stroke:none; }
+.entity-heading { fill:var(--blue-bg); }
+.entity-focus { fill:var(--blue-bg); }
+.entity-divider { stroke:var(--color-rule-solid); stroke-width:var(--stroke-thin); }
+.entity-field,.entity-key,.entity-type,.entity-note { font-size:var(--font-meta); }
+.entity-key,.entity-type,.entity-note { fill:var(--color-muted); }
+.entity-key,.entity-field-focus { font-weight:var(--weight-node); }
+.entity-field-focus { font-size:var(--font-meta); fill:var(--color-link); }
+.flow-association > .edge-path { stroke-width:var(--relation-width); }
+.flow-association.theme-blue > .edge-path { stroke:var(--color-link); }
+.flow-information > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.cardinality { font-size:var(--font-meta); fill:var(--color-muted); }
+.uml-component-glyph { fill:var(--color-paper); stroke:var(--color-muted); stroke-width:var(--stroke-thin); }
+.highlight-boundary { fill:none; stroke:var(--color-accent); stroke-width:var(--flow-width); stroke-dasharray:9 6; rx:var(--radius); ry:var(--radius); }
+.highlight-label { fill:var(--db-text); font-size:var(--font-edge); font-weight:var(--weight-edge); paint-order:stroke fill; stroke:var(--color-paper); stroke-width:4px; }
+.layout-node.size-entity { width:var(--size-entity); padding:0; display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.entity-measure-heading { height:var(--entity-header); }
+.entity-measure-row { height:var(--entity-row); }
+.size-block { width:var(--size-block); }
+.size-chunk { width:var(--size-chunk); }
+.size-key { width:var(--size-key); }
+.size-key:has(.detail) { min-height:var(--height-activity); }
+.size-part { width:var(--size-part); min-height:var(--height-part); line-height:var(--activity-line); text-align:center; }
+.size-instance { width:var(--size-instance); min-height:var(--height-instance); }
+.size-label { width:var(--size-label); }
+.size-activity-wide { width:var(--size-activity-wide); min-height:var(--height-activity); line-height:var(--activity-line); text-align:center; }
+.slot-entity { width:var(--size-entity); }
+.slot-part { width:var(--size-part); }
+.slot-part-group { width:calc(var(--size-instance) + 2 * var(--padding)); }
+.slot-activity-wide { width:var(--size-activity-wide); }
+.track-part { min-height:var(--height-part); }
+.track-part-group { min-height:var(--height-part-group); }
+.layout-header-stacked { height:calc(2 * var(--header-icon)); align-items:flex-start; flex-direction:column; gap:0; }
+.layout-footer { height:var(--height-caption); font-size:var(--font-meta); }
+.layout-outside { --outside-bands:1; --outside-caption:0px; padding-bottom:calc(var(--padding) + var(--outside-bands) * var(--gap-route) + var(--outside-caption)); }
+.outside-band-2 { --outside-bands:2; }
+.outside-caption { --outside-caption:var(--gap-route); }
+
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.layout-content-center > :nth-child(2) { margin-block:auto; }
+.track-node { min-height:var(--height-node); }
+.size-part-note { width:var(--size-part); min-height:var(--height-node); line-height:var(--activity-line); text-align:center; }
+
+/* Shared ordered-cell rows, range captions and data-access paths. */
+:root { --size-cell: 48px; --range-caption-height: 26px; }
+.size-cell { width:var(--size-cell); }
+.layout-node.size-caption { width:max-content; min-height:var(--range-caption-height); font-size:var(--font-edge); padding:0; font-weight:400; }
+.diagram-node > rect.caption { fill:none; stroke:none; }
+.caption-text,.range-caption { font-size:var(--font-edge); fill:var(--color-muted); }
+.theme-blue > .caption-text,.theme-blue > .range-caption { fill:var(--color-link); font-weight:var(--weight-node); }
+.layout-range { display:flex; flex-direction:column; gap:var(--gap-tight); align-items:stretch; }
+.layout-range-caption { height:var(--range-caption-height); font-size:var(--font-edge); text-align:center; white-space:nowrap; }
+.range-rule { stroke:var(--color-muted); stroke-width:var(--stroke-default); }
+.theme-blue > .range-rule { stroke:var(--color-link); stroke-width:var(--stroke-strong); }
+.layout-fill > .layout-cell { flex:1; }
+.layout-fill > .layout-cell > .layout-node { width:100%; }
+.layout-header-detail-end .header-detail { margin-inline-start:auto; }
+.theme-focus > .physical-region { fill:var(--db-bg); stroke:var(--db-border); }
+.header-physical-region.theme-focus { --header-background:var(--db-bg); }
+.header-physical-region.theme-focus > .head { fill:var(--db-text); }
+.flow-spill > .edge-path { stroke:var(--color-accent); }
+.flow-spill > .guard { fill:var(--db-text); }
+.flow-merge-input > .edge-path { stroke-dasharray:7 5; }
+.flow-access > .edge-path { stroke:var(--color-link); stroke-dasharray:7 5; }
+.flow-access > .guard { fill:var(--color-link); font-weight:var(--weight-node); }
+.spill-marker { fill:var(--color-accent); }
+.access-marker { fill:var(--color-link); }
+
+/* Range captions outside a data region, retaining room in the normal flex layout. */
+.layout-container.range-outside { margin-block-end:calc(var(--gap-tight) + var(--range-caption-height)); }
+.range-outside .layout-range { position:relative; }
+.range-outside .layout-range-caption { position:absolute; inset-inline:0; top:calc(100% + var(--padding) + var(--gap-tight)); }
+.theme-blue > .physical-region { fill:var(--blue-bg); stroke:var(--blue-border); }
+.header-physical-region.theme-blue { --header-background:var(--blue-bg); }
+.header-physical-region.theme-blue > .head { fill:var(--color-link); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><marker id="information" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1L10 4L1 7" class="uml-dependency-marker"/></marker></defs>
+<rect class="diagram-paper" width="1236" height="1038"/>
+<g id="opportunity" class="diagram-container kind-container theme-blue layout-stretch" data-kind="container" data-parent="" transform="translate(16 16)"><rect class="container-surface uml-component" width="284" height="296"/></g>
+<g id="rabbitmq" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(332 16)"><rect class="container-surface uml-component" width="284" height="466"/></g>
+<g id="member" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(648 16)"><rect class="container-surface uml-component" width="572" height="1006"/></g>
+<g id="product" class="diagram-container kind-container theme-blue layout-stretch" data-kind="container" data-parent="" transform="translate(332 518)"><rect class="container-surface uml-component" width="284" height="296"/></g>
+<g id="discord" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(332 850)"><rect class="container-surface uml-component" width="284" height="172"/></g>
+<g id="part-qs" class="diagram-container kind-container theme-focus layout-stretch" data-kind="container" data-parent="rabbitmq" transform="translate(348 208)"><rect class="container-surface part-group" width="252" height="258"/></g>
+<g id="part-recv" class="diagram-container kind-container theme-focus layout-stretch" data-kind="container" data-parent="member" transform="translate(664 208)"><rect class="container-surface part-group" width="252" height="260"/></g>
+<g id="flow-01" class="diagram-edge flow-information" data-source="part-pub" data-target="part-ex" data-kind="information"><path class="edge-path" d="M 284 128 L 348 128" marker-end="url(#information)"/>
 </g>
+<g id="flow-02" class="diagram-edge flow-information" data-source="part-ex" data-target="part-qs" data-kind="information"><path class="edge-path" d="M 474 172 L 474 208" marker-end="url(#information)"/>
+</g>
+<g id="flow-03" class="diagram-edge flow-information" data-source="qs-instance-1" data-target="recv-instance-1" data-kind="information"><path class="edge-path" d="M 584 272 L 680 272" marker-end="url(#information)"/>
+</g>
+<g id="flow-04" class="diagram-edge flow-information" data-source="qs-instance-2" data-target="recv-instance-2" data-kind="information"><path class="edge-path" d="M 584 316 L 680 316" marker-end="url(#information)"/>
+</g>
+<g id="flow-05" class="diagram-edge flow-information" data-source="qs-instance-3" data-target="recv-instance-3" data-kind="information"><path class="edge-path" d="M 584 404 L 680 404" marker-end="url(#information)"/>
+</g>
+<g id="flow-06" class="diagram-edge flow-information" data-source="part-recv" data-target="part-cond" data-kind="information"><path class="edge-path" d="M 916 338 L 952 338" marker-end="url(#information)"/>
+</g>
+<g id="flow-07" class="diagram-edge flow-information" data-source="part-cond" data-target="part-req" data-kind="information"><path class="edge-path" d="M 1078 382 L 1078 504" marker-end="url(#information)"/>
+</g>
+<g id="flow-08" class="diagram-edge flow-information" data-source="part-req" data-target="part-calc" data-kind="information"><path class="edge-path" d="M 952 548 C 776 548 776 754 600 754" marker-end="url(#information)"/>
+<text class="guard" x="776" y="640" text-anchor="middle">«flow» 계산 요청</text>
+</g>
+<g id="flow-09" class="diagram-edge flow-information" data-source="part-policy" data-target="part-calc" data-kind="information"><path class="edge-path" d="M 474 674 L 474 710" marker-end="url(#information)"/>
+</g>
+<g id="flow-10" class="diagram-edge flow-information" data-source="part-calc" data-target="part-judge" data-kind="information"><path class="edge-path" d="M 600 754 L 952 754" marker-end="url(#information)"/>
+<text class="guard" x="776" y="743" text-anchor="middle">«flow» 회원별 예상 수익</text>
+</g>
+<g id="flow-11" class="diagram-edge flow-information" data-source="part-judge" data-target="part-out" data-kind="information"><path class="edge-path" d="M 1078 798 L 1078 916" marker-end="url(#information)"/>
+</g>
+<g id="flow-12" class="diagram-edge flow-information" data-source="part-out" data-target="part-send" data-kind="information"><path class="edge-path" d="M 952 960 L 916 960" marker-end="url(#information)"/>
+</g>
+<g id="flow-13" class="diagram-edge flow-information" data-source="part-send" data-target="part-api" data-kind="information"><path class="edge-path" d="M 664 960 L 600 962" marker-end="url(#information)"/>
+</g>
+<g id="note-link-1" class="diagram-edge flow-comment" data-source="part-pub" data-target="note-1" data-kind="comment"><path class="edge-path" d="M 158 172 V 190 H 158 V 208"/>
+</g>
+<g id="note-link-2" class="diagram-edge flow-comment" data-source="note-2" data-target="part-cond" data-kind="comment"><path class="edge-path" d="M 1078 172 V 233 H 1078 V 294"/>
+</g>
+<g id="note-link-3" class="diagram-edge flow-comment" data-source="note-3" data-target="part-out" data-kind="comment"><path class="edge-path" d="M 916 857 H 934 V 960 H 952"/>
+</g>
+<g class="container-header header-uml-component theme-blue" data-owner="opportunity" transform="translate(16 16)"><text class="meta" x="16" y="30" text-anchor="start">«component»</text><text class="head" x="16" y="52" text-anchor="start">Opportunity</text><rect class="uml-component-glyph" x="258" y="26" width="10" height="14"/><rect class="uml-component-glyph" x="254" y="28" width="7" height="3"/><rect class="uml-component-glyph" x="254" y="34" width="7" height="3"/></g>
+<g class="container-header header-uml-component theme-neutral" data-owner="rabbitmq" transform="translate(332 16)"><text class="meta" x="16" y="30" text-anchor="start">«component»</text><text class="head" x="16" y="52" text-anchor="start">RabbitMQ</text><rect class="uml-component-glyph" x="258" y="26" width="10" height="14"/><rect class="uml-component-glyph" x="254" y="28" width="7" height="3"/><rect class="uml-component-glyph" x="254" y="34" width="7" height="3"/></g>
+<g class="container-header header-uml-component theme-neutral" data-owner="member" transform="translate(648 16)"><text class="meta" x="16" y="30" text-anchor="start">«component»</text><text class="head" x="16" y="52" text-anchor="start">Member</text><rect class="uml-component-glyph" x="546" y="26" width="10" height="14"/><rect class="uml-component-glyph" x="542" y="28" width="7" height="3"/><rect class="uml-component-glyph" x="542" y="34" width="7" height="3"/></g>
+<g class="container-header header-uml-component theme-blue" data-owner="product" transform="translate(332 518)"><text class="meta" x="16" y="30" text-anchor="start">«component»</text><text class="head" x="16" y="52" text-anchor="start">Product</text><rect class="uml-component-glyph" x="258" y="26" width="10" height="14"/><rect class="uml-component-glyph" x="254" y="28" width="7" height="3"/><rect class="uml-component-glyph" x="254" y="34" width="7" height="3"/></g>
+<g class="container-header header-uml-component theme-neutral" data-owner="discord" transform="translate(332 850)"><text class="meta" x="16" y="30" text-anchor="start">«component»</text><text class="head" x="16" y="52" text-anchor="start">Discord API</text><rect class="uml-component-glyph" x="258" y="26" width="10" height="14"/><rect class="uml-component-glyph" x="254" y="28" width="7" height="3"/><rect class="uml-component-glyph" x="254" y="34" width="7" height="3"/></g>
+<g class="container-header header-part-group theme-focus" data-owner="part-qs" transform="translate(348 208)"><text class="head" x="16" y="32" text-anchor="start">회원/채널별 구독 큐</text><text class="meta" x="16" y="239" text-anchor="start">qs: Queue[0..*]</text></g>
+<g class="container-header header-part-group theme-focus" data-owner="part-recv" transform="translate(664 208)"><text class="head" x="16" y="32" text-anchor="start">회원별 후보 수신</text><text class="meta" x="16" y="241" text-anchor="start">recv: Receiver[0..*]</text></g>
+<g id="part-pub" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="opportunity" transform="translate(32 84)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="42" text-anchor="middle">수익성 기회</text><text class="node-meta" x="126" y="64" text-anchor="middle">pub: Publisher</text></g>
+<g id="part-ex" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="rabbitmq" transform="translate(348 84)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="42" text-anchor="middle">수익 알림 분배</text><text class="node-meta" x="126" y="64" text-anchor="middle">ex: FanoutExchange</text></g>
+<g id="part-cond" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="member" transform="translate(952 294)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">회원별 할인과 적립</text><text class="node-label" x="126" y="53" text-anchor="middle">조건 구성</text><text class="node-meta" x="126" y="75" text-anchor="middle">cond: Composer</text></g>
+<g id="part-req" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="member" transform="translate(952 504)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">회원 조건으로</text><text class="node-label" x="126" y="53" text-anchor="middle">수익 재계산 요청</text><text class="node-meta" x="126" y="75" text-anchor="middle">req: Requester</text></g>
+<g id="part-policy" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="product" transform="translate(348 586)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">상품 가격과</text><text class="node-label" x="126" y="53" text-anchor="middle">할인 정책</text><text class="node-meta" x="126" y="75" text-anchor="middle">policy: BenefitPolicy</text></g>
+<g id="part-calc" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="product" transform="translate(348 710)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">혜택을 반영해</text><text class="node-label" x="126" y="53" text-anchor="middle">회원별 예상 수익 계산</text><text class="node-meta" x="126" y="75" text-anchor="middle">calc: ProfitCalculator</text></g>
+<g id="part-judge" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="member" transform="translate(952 710)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">최소 수익 기준으로</text><text class="node-label" x="126" y="53" text-anchor="middle">알림 여부 판정</text><text class="node-meta" x="126" y="75" text-anchor="middle">judge: Evaluator</text></g>
+<g id="part-out" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="member" transform="translate(952 916)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="42" text-anchor="middle">적격 알림 요청 저장</text><text class="node-meta" x="126" y="64" text-anchor="middle">out: Writer</text></g>
+<g id="part-send" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="member" transform="translate(664 916)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="31" text-anchor="middle">저장된 요청을</text><text class="node-label" x="126" y="53" text-anchor="middle">Discord에 발송</text><text class="node-meta" x="126" y="75" text-anchor="middle">send: Sender</text></g>
+<g id="part-api" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="discord" transform="translate(348 918)"><rect class="node-surface part" width="252" height="88"/><text class="node-label" x="126" y="42" text-anchor="middle">DM 메시지 전송 API</text><text class="node-meta" x="126" y="64" text-anchor="middle">api: MessageEndpoint</text></g>
+<g id="qs-instance-1" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-qs" transform="translate(364 256)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원₁ 구독 큐</text></g>
+<g id="qs-instance-2" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-qs" transform="translate(364 300)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원₂ 구독 큐</text></g>
+<g id="qs-instance-3" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-qs" transform="translate(364 388)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원ₙ 구독 큐</text></g>
+<g id="qs-ellipsis" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="part-qs" transform="translate(364 344)"><rect class="node-surface label" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">⋮</text></g>
+<g id="recv-instance-1" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-recv" transform="translate(680 256)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원₁ 후보 수신</text></g>
+<g id="recv-instance-2" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-recv" transform="translate(680 300)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원₂ 후보 수신</text></g>
+<g id="recv-instance-3" class="diagram-node kind-component theme-focus" data-kind="component" data-parent="part-recv" transform="translate(680 388)"><rect class="node-surface instance" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">회원ₙ 후보 수신</text></g>
+<g id="recv-ellipsis" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="part-recv" transform="translate(680 344)"><rect class="node-surface label" width="220" height="32"/><text class="node-label" x="110" y="22" text-anchor="middle">⋮</text></g>
+<g id="note-1" class="diagram-node kind-comment theme-neutral" data-kind="comment" data-parent="opportunity" transform="translate(32 208)"><polygon class="node-surface comment" points="0,0 238,0 252,14 252,88 0,88"/><line class="comment-fold" x1="238" y1="0" x2="238" y2="14"/><line class="comment-fold" x1="238" y1="14" x2="252" y2="14"/><text class="node-label" x="126" y="39" text-anchor="middle">Optimal 한 조건으로</text><text class="node-label" x="126" y="61" text-anchor="middle">계산한 기회</text></g>
+<g id="note-2" class="diagram-node kind-comment theme-neutral" data-kind="comment" data-parent="member" transform="translate(952 84)"><polygon class="node-surface comment" points="0,0 238,0 252,14 252,88 0,88"/><line class="comment-fold" x1="238" y1="0" x2="238" y2="14"/><line class="comment-fold" x1="238" y1="14" x2="252" y2="14"/><text class="node-label" x="126" y="39" text-anchor="middle">회원마다 보유한</text><text class="node-label" x="126" y="61" text-anchor="middle">결제수단과 등급 등 설정</text></g>
+<g id="note-3" class="diagram-node kind-comment theme-neutral" data-kind="comment" data-parent="member" transform="translate(664 834)"><polygon class="node-surface comment" points="0,0 238,0 252,14 252,46 0,46"/><line class="comment-fold" x1="238" y1="0" x2="238" y2="14"/><line class="comment-fold" x1="238" y1="14" x2="252" y2="14"/><text class="node-label" x="126" y="18" text-anchor="middle">적격한 경우에만</text><text class="node-label" x="126" y="40" text-anchor="middle">전달 요청 저장</text></g>
+<g id="flow-legend" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="" transform="translate(16 348)"><rect class="node-surface label" width="252" height="88"/><text class="node-label" x="126" y="50" text-anchor="middle">점선 화살표 = «flow»</text></g>
+<g id="fanout-highlight-boundary" class="diagram-highlight"><rect class="highlight-boundary" x="342" y="78" width="580" height="396"/><text class="highlight-label" x="916" y="94" text-anchor="end">(1)</text></g>
 </svg>

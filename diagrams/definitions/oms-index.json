@@ -1,0 +1,458 @@
+{
+  "id": "oms-index",
+  "asset": "assets/oms-index-checked-v31.svg",
+  "title": "복합 인덱스 범위 탐색 및 테이블 블록 접근 비교",
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "object",
+      "style": "key",
+      "label": "상위 노드",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index"
+    },
+    {
+      "id": "internal",
+      "kind": "object",
+      "style": "key",
+      "label": "하위 노드",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index"
+    },
+    {
+      "id": "omitted",
+      "kind": "object",
+      "style": "key",
+      "label": "…",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index"
+    },
+    {
+      "id": "leaf-1",
+      "kind": "object",
+      "style": "key",
+      "label": "04/17",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index",
+      "meta": "B328"
+    },
+    {
+      "id": "leaf-2",
+      "kind": "object",
+      "style": "key",
+      "label": "…",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index",
+      "meta": "…"
+    },
+    {
+      "id": "leaf-3",
+      "kind": "object",
+      "style": "key",
+      "label": "03/16",
+      "theme": "blue",
+      "size": "key",
+      "parent": "index",
+      "meta": "B321"
+    },
+    {
+      "id": "leaf-4",
+      "kind": "object",
+      "style": "key",
+      "label": "03/11",
+      "theme": "blue",
+      "size": "key",
+      "parent": "index",
+      "meta": "B320"
+    },
+    {
+      "id": "leaf-5",
+      "kind": "object",
+      "style": "key",
+      "label": "03/10",
+      "theme": "neutral",
+      "size": "key",
+      "parent": "index",
+      "meta": "B320"
+    },
+    {
+      "id": "before-1",
+      "kind": "object",
+      "style": "block",
+      "label": "B1",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "before-2",
+      "kind": "object",
+      "style": "block",
+      "label": "…",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "before-3",
+      "kind": "object",
+      "style": "block",
+      "label": "B320",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "before-4",
+      "kind": "object",
+      "style": "block",
+      "label": "B321",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "before-5",
+      "kind": "object",
+      "style": "block",
+      "label": "B322",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "before-6",
+      "kind": "object",
+      "style": "block",
+      "label": "…",
+      "theme": "blue",
+      "size": "block",
+      "parent": "before-region"
+    },
+    {
+      "id": "after-1",
+      "kind": "object",
+      "style": "block",
+      "label": "B1",
+      "theme": "neutral",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "after-2",
+      "kind": "object",
+      "style": "block",
+      "label": "…",
+      "theme": "neutral",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "after-3",
+      "kind": "object",
+      "style": "block",
+      "label": "B320",
+      "theme": "blue",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "after-4",
+      "kind": "object",
+      "style": "block",
+      "label": "B321",
+      "theme": "blue",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "after-5",
+      "kind": "object",
+      "style": "block",
+      "label": "B322",
+      "theme": "neutral",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "after-6",
+      "kind": "object",
+      "style": "block",
+      "label": "…",
+      "theme": "neutral",
+      "size": "block",
+      "parent": "after-region"
+    },
+    {
+      "id": "index",
+      "kind": "container",
+      "style": "physical-region",
+      "label": "복합 인덱스: 주문일시 선두",
+      "theme": "neutral"
+    },
+    {
+      "id": "read-caption",
+      "kind": "label",
+      "style": "caption",
+      "label": "필요한 행을 테이블에서 조회",
+      "theme": "neutral",
+      "size": "caption",
+      "parent": "after-region"
+    },
+    {
+      "id": "before-region",
+      "kind": "container",
+      "style": "physical-region",
+      "label": "기존: 전체 조회 대상 블록 접근",
+      "theme": "neutral"
+    },
+    {
+      "id": "after-region",
+      "kind": "container",
+      "style": "physical-region",
+      "label": "개선: LIMIT 관련 블록 접근",
+      "theme": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "id": "root-internal",
+      "source": "root",
+      "target": "internal",
+      "sourceSide": "left",
+      "targetSide": "top",
+      "route": "auto-curve",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "root-omitted",
+      "source": "root",
+      "target": "omitted",
+      "sourceSide": "right",
+      "targetSide": "top",
+      "route": "auto-curve",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "internal-leaf-1",
+      "source": "internal",
+      "target": "leaf-1",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "auto-curve",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "internal-leaf-2",
+      "source": "internal",
+      "target": "leaf-2",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "auto-curve",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "leaf-1-leaf-2",
+      "source": "leaf-1",
+      "target": "leaf-2",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "arch",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "leaf-2-leaf-3",
+      "source": "leaf-2",
+      "target": "leaf-3",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "arch",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "leaf-3-leaf-4",
+      "source": "leaf-3",
+      "target": "leaf-4",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "arch",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "leaf-4-leaf-5",
+      "source": "leaf-4",
+      "target": "leaf-5",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "arch",
+      "flow": "control",
+      "arrow": true
+    },
+    {
+      "id": "read-b321",
+      "source": "leaf-3",
+      "target": "after-4",
+      "sourceSide": "bottom",
+      "targetSide": "bottom",
+      "route": "outside-curve",
+      "flow": "access",
+      "arrow": true,
+      "routeBand": 2,
+      "label": "인덱스 탐색, 조건 평가, 필요한 행 접근",
+      "labelPlacement": "below"
+    },
+    {
+      "id": "read-b320",
+      "source": "leaf-4",
+      "target": "after-3",
+      "sourceSide": "bottom",
+      "targetSide": "bottom",
+      "route": "outside-curve",
+      "flow": "access",
+      "arrow": true,
+      "routeBand": 1
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "index",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                "root"
+              ],
+              "gap": "tight",
+              "justify": "center"
+            },
+            {
+              "layout": "row",
+              "items": [
+                "internal",
+                {
+                  "slot": "wide"
+                },
+                "omitted"
+              ],
+              "gap": "tight",
+              "justify": "center"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "layout": "row",
+                  "items": [
+                    "leaf-1",
+                    "leaf-2"
+                  ],
+                  "gap": "route",
+                  "range": {
+                    "id": "offset-range",
+                    "label": "OFFSET",
+                    "theme": "neutral"
+                  }
+                },
+                {
+                  "layout": "row",
+                  "items": [
+                    "leaf-3",
+                    "leaf-4"
+                  ],
+                  "gap": "route",
+                  "range": {
+                    "id": "limit-range",
+                    "label": "LIMIT 조건 충족",
+                    "theme": "blue"
+                  }
+                },
+                "leaf-5"
+              ],
+              "gap": "route",
+              "align": "start"
+            }
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      },
+      {
+        "layout": "column",
+        "gap": "tight",
+        "items": [
+          {
+            "node": "before-region",
+            "content": {
+              "layout": "column",
+              "gap": "tight",
+              "items": [
+                {
+                  "layout": "row",
+                  "items": [
+                    "before-1",
+                    "before-2",
+                    "before-3",
+                    "before-4",
+                    "before-5",
+                    "before-6"
+                  ],
+                  "gap": "tight"
+                }
+              ]
+            },
+            "stretch": true
+          },
+          {
+            "node": "after-region",
+            "content": {
+              "layout": "column",
+              "gap": "tight",
+              "items": [
+                {
+                  "layout": "row",
+                  "items": [
+                    "after-1",
+                    "after-2",
+                    "after-3",
+                    "after-4",
+                    "after-5",
+                    "after-6"
+                  ],
+                  "gap": "tight"
+                },
+                {
+                  "layout": "row",
+                  "items": [
+                    "read-caption"
+                  ],
+                  "gap": "tight",
+                  "justify": "end"
+                }
+              ]
+            },
+            "stretch": true
+          }
+        ]
+      }
+    ],
+    "gap": "flow",
+    "align": "start"
+  }
+}

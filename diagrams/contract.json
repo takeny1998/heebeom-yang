@@ -6,7 +6,10 @@
       "private",
       "vm",
       "module",
-      "module-inner"
+      "module-inner",
+      "physical-region",
+      "uml-component",
+      "part-group"
     ],
     "partition": [
       "lane"
@@ -15,7 +18,9 @@
       "component",
       "resource",
       "endpoint",
-      "classifier"
+      "classifier",
+      "part",
+      "instance"
     ],
     "action": [
       "action"
@@ -30,7 +35,10 @@
       "final"
     ],
     "object": [
-      "object"
+      "object",
+      "block",
+      "chunk",
+      "key"
     ],
     "pin": [
       "pin"
@@ -40,6 +48,13 @@
     ],
     "comment": [
       "comment"
+    ],
+    "entity": [
+      "entity"
+    ],
+    "label": [
+      "label",
+      "caption"
     ]
   },
   "themes": [
@@ -65,7 +80,18 @@
     "activity",
     "activity-decision",
     "flow-terminal",
-    "pin"
+    "pin",
+    "entity",
+    "block",
+    "chunk",
+    "key",
+    "label",
+    "part",
+    "instance",
+    "activity-wide",
+    "part-note",
+    "caption",
+    "cell"
   ],
   "flows": [
     "http",
@@ -81,7 +107,12 @@
     "mediated",
     "model-context",
     "object",
-    "comment"
+    "comment",
+    "association",
+    "information",
+    "spill",
+    "merge-input",
+    "access"
   ],
   "annotations": [
     "meta",
@@ -113,7 +144,11 @@
     "return",
     "elbow",
     "orthogonal",
-    "approach"
+    "approach",
+    "outside",
+    "auto-curve",
+    "arch",
+    "outside-curve"
   ],
   "sides": [
     "left",
@@ -127,12 +162,15 @@
       "component",
       "resource",
       "endpoint",
-      "classifier"
+      "classifier",
+      "part",
+      "instance"
     ],
     "action": [
       "action",
       "wide",
-      "activity"
+      "activity",
+      "activity-wide"
     ],
     "decision": [
       "decision",
@@ -147,7 +185,11 @@
       "flow-terminal"
     ],
     "object": [
-      "activity"
+      "activity",
+      "block",
+      "chunk",
+      "key",
+      "cell"
     ],
     "pin": [
       "pin"
@@ -156,12 +198,28 @@
       "flow-terminal"
     ],
     "comment": [
-      "activity"
+      "activity",
+      "part",
+      "part-note"
+    ],
+    "label": [
+      "label",
+      "part",
+      "instance",
+      "activity",
+      "activity-wide",
+      "caption"
+    ],
+    "entity": [
+      "entity"
     ]
   },
   "tracks": [
     "activity",
     "activity-decision",
-    "flow-terminal"
+    "flow-terminal",
+    "part",
+    "part-group",
+    "node"
   ]
 }

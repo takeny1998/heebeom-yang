@@ -28,7 +28,7 @@ def static(svg):
     attrs(root,'width height viewBox role aria-label')
     attrs(defs[0],'');attrs(styles[0],'')
     marker=ET.fromstring(f'<marker xmlns="{NS[1:-1]}" id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker>')
-    marker_shapes={'dependency':('M1 1L10 4L1 7','uml-dependency-marker'),'realization':('M1 1L10 4L1 7Z','uml-realization-marker'),'mediated':('M1 1L10 4L1 7','uml-mediated-marker')}
+    marker_shapes={'dependency':('M1 1L10 4L1 7','uml-dependency-marker'),'realization':('M1 1L10 4L1 7Z','uml-realization-marker'),'mediated':('M1 1L10 4L1 7','uml-mediated-marker'),'information':('M1 1L10 4L1 7','uml-dependency-marker'),'spill':('M0 0L10 4L0 8z','spill-marker'),'access':('M0 0L10 4L0 8z','access-marker')}
     expected_markers={'arrow':marker}
     for flow,(d,cl) in marker_shapes.items():
         expected_markers[flow]=ET.fromstring(f'<marker xmlns="{NS[1:-1]}" id="{flow}" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="{d}" class="{cl}"/></marker>')
@@ -57,11 +57,19 @@ def static(svg):
             check(tag(s)==expected_tag,'SURFACE_TYPE',id);groups[id]=g
             labels=[e for e in g if cls(e)=={'node-label'}]
             classifier=cls(s)=={'node-surface','classifier'}
-            check(bool(labels) if classifier or kind in ('action','decision','object','comment') else len(labels)==(0 if container or kind in ('initial','final','flow-final','pin') else 1),'LABEL',id)
+            part=cls(s)=={'node-surface','part'}
+            caption=cls(s)=={'node-surface','caption'}
+            check(sum(cls(e)=={'caption-text'} for e in g)==1 if caption else bool(labels) if classifier or part or kind in ('action','decision','object','comment','label') else len(labels)==(0 if container or kind in ('initial','final','flow-final','pin') else 1),'LABEL',id)
             expected_children={surface} if container else {surface,'final-core'} if kind=='final' else {surface} if kind=='initial' else {surface,'node-label'} if kind=='decision' else {surface,'node-label','node-meta','component-icon'}
             if kind=='flow-final':expected_children={surface,'final-cross'}
             if kind=='comment':expected_children={surface,'node-label','comment-fold'}
             if kind=='pin':expected_children={surface}
+            if caption:expected_children={surface,'caption-text'}
+            if kind=='entity':
+                expected_children={surface,'node-label','entity-heading','entity-focus','entity-divider','entity-key','entity-field','entity-field-focus','entity-type','entity-note'}
+                count=lambda role:sum(cls(e)=={role} for e in g)
+                fields=count('entity-field')+count('entity-field-focus')
+                check(count('entity-heading')==1 and fields>0 and count('entity-type')==fields and count('entity-key')<=fields and count('entity-note')<=1 and count('entity-divider')==fields+count('entity-note') and count('entity-focus')==count('entity-field-focus'),'ENTITY_STRUCTURE',id)
             if classifier:
                 expected_children={surface,'node-label','node-stereotype','node-member','node-member-focus','node-step','member-divider'}
                 counts={role:sum(cls(e)=={role} for e in g) for role in expected_children}
@@ -73,11 +81,17 @@ def static(svg):
             check(all(cls(e)&expected_children for e in g),'NODE_CHILD',id)
         elif 'container-header' in classes:
             attrs(g,'class data-owner transform');check(len(classes)==3 and len(classes&themes)==1 and len(classes&{'header-'+v for k in ('container','partition') for v in C['types'][k]})==1,'HEADER_CLASS',owner);header_owners.append(owner)
-            check(sum(cls(e) in ({'head'},{'laneLabel'}) for e in g)==1 and all(cls(e) in ({'head'},{'laneLabel'},{'meta'},{'component-icon'}) for e in g),'HEADER_CHILD',owner)
+            check(sum(cls(e) in ({'head'},{'laneLabel'}) for e in g)==1 and all(cls(e) in ({'head'},{'laneLabel'},{'meta'},{'component-icon'},{'uml-component-glyph'}) for e in g),'HEADER_CHILD',owner)
+            check(sum(cls(e)=={'uml-component-glyph'} for e in g)==(3 if 'header-uml-component' in classes else 0),'COMPONENT_GLYPH',owner)
         elif 'diagram-edge' in classes:
-            attrs(g,'id class data-source data-target data-kind data-branch-from');check(kind in C['flows'] and classes=={'diagram-edge','flow-'+kind},'EDGE_CLASS',id)
-            check(sum(cls(e)=={'edge-path'} for e in g)==1 and all(cls(e) in ({'edge-path'},{'guard'},{'edge-junction'}) for e in g),'EDGE_CHILD',id)
+            attrs(g,'id class data-source data-target data-kind data-branch-from data-join-to');base={'diagram-edge','flow-'+kind};check(kind in C['flows'] and base<=classes<=base|themes and len(classes&themes)<=1,'EDGE_CLASS',id)
+            check(sum(cls(e)=={'edge-path'} for e in g)==1 and all(cls(e) in ({'edge-path'},{'guard'},{'edge-junction'},{'cardinality'}) for e in g),'EDGE_CHILD',id)
+            cardinality=[e for e in g if cls(e)=={'cardinality'}];check(not cardinality or kind=='association' and len(cardinality)==2 and all(e.text in ('1','N','0..1','0..*','1..*') for e in cardinality),'CARDINALITY',id)
             check(sum(cls(e)=={'edge-junction'} for e in g)==int(bool(g.get('data-branch-from'))),'BRANCH_MARKER',id);edge_groups.append(g)
+        elif 'diagram-range' in classes:
+            attrs(g,'id class');check(len(classes)==2 and len(classes&themes)==1 and [cls(e) for e in g]==[{'range-rule'},{'range-caption'}],'RANGE_STRUCTURE',id)
+        elif 'diagram-highlight' in classes:
+            attrs(g,'id class');check(classes=={'diagram-highlight'} and [cls(e) for e in g]==[{'highlight-boundary'},{'highlight-label'}],'HIGHLIGHT_STRUCTURE',id)
         elif 'diagram-annotation' in classes:
             attrs(g,'id class data-owner');check(classes=={'diagram-annotation'} and len(g)==1 and g[0].get('class') in C['annotations'],'ANNOTATION',id);annotations.append(g)
         else:check(False,'GROUP_CLASS',classes)
@@ -86,9 +100,9 @@ def static(svg):
             if t=='rect':attrs(e,'class width height x y')
             elif t=='circle':attrs(e,'class cx cy r');check(c in ({'node-surface','initial'},{'node-surface','final-ring'},{'node-surface','flow-final'},{'final-core'}) or c=={'edge-junction'} and 'diagram-edge' in classes,'CIRCLE_CLASS',id)
             elif t=='polygon':attrs(e,'class points');check(c in ({'node-surface','decision'},{'node-surface','comment'}),'POLYGON_CLASS',id)
-            elif t=='text':attrs(e,'class x y text-anchor');check(e.get('class') in ['head','laneLabel','node-label','node-meta','node-stereotype','node-member','node-member-focus','node-step','guard','meta']+C['annotations'],'TEXT_CLASS',id)
+            elif t=='text':attrs(e,'class x y text-anchor');check(e.get('class') in ['head','laneLabel','node-label','node-meta','node-stereotype','node-member','node-member-focus','node-step','guard','meta','entity-key','entity-field','entity-field-focus','entity-type','entity-note','cardinality','caption-text','range-caption','highlight-label']+C['annotations'],'TEXT_CLASS',id)
             elif t=='use':attrs(e,'class href x y width height');check(c=={'component-icon'} and e.get('href','').removeprefix('#') in seen_icons and e.get('href','').startswith('#'),'ICON_REF',id)
-            elif t=='line':attrs(e,'class x1 x2 y1 y2');check(c=={'member-divider'} and g.get('id') in groups and cls(g.find(NS+'rect'))=={'node-surface','classifier'} or c=={'final-cross'} and kind=='flow-final' or c=={'comment-fold'} and kind=='comment','DIVIDER_CLASS',id)
+            elif t=='line':attrs(e,'class x1 x2 y1 y2');check(c=={'member-divider'} and g.get('id') in groups and cls(g.find(NS+'rect'))=={'node-surface','classifier'} or c=={'final-cross'} and kind=='flow-final' or c=={'comment-fold'} and kind=='comment' or c=={'entity-divider'} and kind=='entity' or c=={'range-rule'} and 'diagram-range' in classes,'DIVIDER_CLASS',id)
             elif t=='path':
                 attrs(e,'class d marker-end');flow=g.get('data-kind');expected_marker=flow if flow in marker_shapes else 'arrow';check(c=={'edge-path'} and e.get('marker-end') in (None,f'url(#{expected_marker})') and (e.get('marker-end') is None or expected_marker in marker_ids),'PATH_CLASS',id)
             else:check(False,'ELEMENT',t)
@@ -102,17 +116,21 @@ def static(svg):
         if g.get('data-branch-from'):
             trunk=edge_by_id.get(g.get('data-branch-from'))
             check(trunk is not None and trunk is not g and not trunk.get('data-branch-from') and trunk.get('data-source')==g.get('data-source') and trunk.get('data-kind')==g.get('data-kind'),'BRANCH_SOURCE',g.get('id'))
+        if g.get('data-join-to'):
+            trunk=edge_by_id.get(g.get('data-join-to'));check(trunk is not None and trunk is not g and not trunk.get('data-join-to') and not g.get('data-branch-from') and trunk.get('data-target')==g.get('data-target'),'JOIN_TARGET',g.get('id'))
     for g in annotations:check(g.get('data-owner') in groups or g.get('data-owner') in {e.get('id') for e in edge_groups},'ANNOTATION_OWNER',g.get('id'))
 
 MEASURE='''() => {
  const svg=document.querySelector('svg'), inv=svg.getScreenCTM().inverse();
  const point=(e,x,y)=>new DOMPoint(x,y).matrixTransform(e.getScreenCTM()).matrixTransform(inv);
  const box=e=>{const b=e.getBBox(), p=[point(e,b.x,b.y),point(e,b.x+b.width,b.y),point(e,b.x,b.y+b.height),point(e,b.x+b.width,b.y+b.height)];return [Math.min(...p.map(v=>v.x)),Math.min(...p.map(v=>v.y)),Math.max(...p.map(v=>v.x)),Math.max(...p.map(v=>v.y))]};
- const nodes=[...svg.querySelectorAll('.diagram-node,.diagram-container')].map(e=>({id:e.id,parent:e.dataset.parent,kind:e.dataset.kind,fit:e.classList.contains('layout-fit'),container:e.classList.contains('diagram-container'),box:box(e.querySelector('.node-surface,.container-surface'))}));
- const texts=[...svg.querySelectorAll('text')].map(e=>({text:e.textContent,owner:e.parentElement.dataset.owner||e.parentElement.id,header:e.parentElement.classList.contains('container-header'),annotation:e.parentElement.classList.contains('diagram-annotation'),edge:e.parentElement.classList.contains('diagram-edge'),role:e.getAttribute('class'),font:parseFloat(getComputedStyle(e).fontSize),box:box(e)}));
- const icons=[...svg.querySelectorAll('use')].map(e=>({owner:e.parentElement.dataset.owner||e.parentElement.id,box:box(e)}));
- const paths=[...svg.querySelectorAll('.diagram-edge')].map(g=>{const p=g.querySelector('path'),l=p.getTotalLength();return {id:g.id,source:g.dataset.source,target:g.dataset.target,kind:g.dataset.kind,branch:g.dataset.branchFrom,junction:(()=>{const j=g.querySelector('.edge-junction');if(!j)return null;const c=point(j,j.cx.baseVal.value,j.cy.baseVal.value);return {point:[c.x,c.y],radius:j.r.baseVal.value}})(),points:Array.from({length:Math.max(2,Math.ceil(l/2)+1)},(_,i)=>{const q=p.getPointAtLength(l*i/(Math.max(2,Math.ceil(l/2)+1)-1)),v=point(p,q.x,q.y);return [v.x,v.y]})}});
- return {nodes,texts,icons,paths,view:[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.x+svg.viewBox.baseVal.width,svg.viewBox.baseVal.y+svg.viewBox.baseVal.height]};
+ const nodes=[...svg.querySelectorAll('.diagram-node,.diagram-container')].map(e=>({id:e.id,parent:e.dataset.parent,kind:e.dataset.kind,fit:e.classList.contains('layout-fit'),container:e.classList.contains('diagram-container'),style:e.querySelector('.node-surface,.container-surface').getAttribute('class').split(' ').at(-1),box:box(e.querySelector('.node-surface,.container-surface'))}));
+ const texts=[...svg.querySelectorAll('text')].filter(e=>e.textContent.trim()).map(e=>({text:e.textContent,owner:e.parentElement.dataset.owner||e.parentElement.id,header:e.parentElement.classList.contains('container-header'),annotation:e.parentElement.classList.contains('diagram-annotation'),edge:e.parentElement.classList.contains('diagram-edge'),role:e.getAttribute('class'),font:parseFloat(getComputedStyle(e).fontSize),box:box(e)}));
+ const ranges=[...svg.querySelectorAll('.diagram-range')].map(e=>({id:e.id,rule:box(e.querySelector('.range-rule')),box:box(e)}));
+ const highlights=[...svg.querySelectorAll('.diagram-highlight')].map(e=>({id:e.id,box:box(e.querySelector('.highlight-boundary')),label:box(e.querySelector('.highlight-label'))}));
+ const icons=[...svg.querySelectorAll('use,.uml-component-glyph')].map(e=>({owner:e.parentElement.dataset.owner||e.parentElement.id,box:box(e)}));
+ const paths=[...svg.querySelectorAll('.diagram-edge')].map(g=>{const p=g.querySelector('path'),l=p.getTotalLength();return {id:g.id,source:g.dataset.source,target:g.dataset.target,kind:g.dataset.kind,branch:g.dataset.branchFrom,join:g.dataset.joinTo,junction:(()=>{const j=g.querySelector('.edge-junction');if(!j)return null;const c=point(j,j.cx.baseVal.value,j.cy.baseVal.value);return {point:[c.x,c.y],radius:j.r.baseVal.value}})(),points:Array.from({length:Math.max(2,Math.ceil(l/2)+1)},(_,i)=>{const q=p.getPointAtLength(l*i/(Math.max(2,Math.ceil(l/2)+1)-1)),v=point(p,q.x,q.y);return [v.x,v.y]})}});
+ return {nodes,texts,icons,paths,ranges,highlights,view:[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.x+svg.viewBox.baseVal.width,svg.viewBox.baseVal.y+svg.viewBox.baseVal.height]};
 }'''
 
 def rendered(page,svg):
@@ -129,20 +147,25 @@ def rendered(page,svg):
         if n['parent']:check(contains(ns[n['parent']]['box'],b,pad),'PARENT_PADDING',n['id'])
         children=[c['box'] for c in ns.values() if c['parent']==n['id']]
         if n['container'] and children:
+            # Range captions inside a container occupy the declared shared caption track.
+            for r in m['ranges']:
+                if contains(b,r['box']):children.append([r['rule'][0],r['rule'][1],r['rule'][2],r['rule'][1]+tok['range-caption-height']])
             union=[min(c[0] for c in children),min(c[1] for c in children),max(c[2] for c in children),max(c[3] for c in children)]
-            actual=[union[0]-b[0],union[1]-b[1],b[2]-union[2],b[3]-union[3]];expected=[pad,top,pad,pad]
+            actual=[union[0]-b[0],union[1]-b[1],b[2]-union[2],b[3]-union[3]];expected=[pad,top+(tok['header-icon'] if n['style']=='uml-component' else 0),pad,pad+(tok['height-caption']+tok['header-content-gap'] if n['style']=='part-group' else 0)]
             check(all(a>=e-tol for a,e in zip(actual,expected)),'CONTENT_PADDING',f'{n["id"]}: {actual}')
             if n['fit']:check(all(abs(a-e)<=tol for a,e in zip(actual,expected)),'FIT_PADDING',f'{n["id"]}: {actual} != {expected}')
             checks+=1
+    for r in m['ranges']:check(contains(m['view'],r['box']) and r['rule'][2]>r['rule'][0],'RANGE_BOUNDS',r['id'])
+    for h in m['highlights']:check(contains(m['view'],h['box']) and contains(h['box'],h['label']),'HIGHLIGHT_BOUNDS',h['id'])
     for i,n in enumerate(leaves):
         for q in leaves[i+1:]:check(not overlap(n['box'],q['box']),'NODE_OVERLAP',f'{n["id"]}/{q["id"]}')
     for i,t in enumerate(m['texts']):
         check(contains(m['view'],t['box']),'TEXT_VIEW',t['text'])
-        role=t['role'].split()[0];font_token={'head':'font-header','laneLabel':'font-header','node-label':'font-node','node-meta':'font-meta','node-stereotype':'font-meta','node-member':'font-meta','node-member-focus':'font-meta','node-step':'font-edge','meta':'font-meta','guard':'font-edge','endLabel':'font-edge','edgeText':'font-edge'}[role]
+        role=t['role'].split()[0];font_token={'head':'font-header','laneLabel':'font-header','node-label':'font-node','node-meta':'font-meta','node-stereotype':'font-meta','node-member':'font-meta','node-member-focus':'font-meta','node-step':'font-edge','meta':'font-meta','guard':'font-edge','endLabel':'font-edge','edgeText':'font-edge','entity-key':'font-meta','entity-field':'font-meta','entity-field-focus':'font-meta','entity-type':'font-meta','entity-note':'font-meta','cardinality':'font-meta','caption-text':'font-edge','range-caption':'font-edge','highlight-label':'font-edge'}[role]
         check(abs(t['font']-tok[font_token])<.1,'FONT_ROLE',t['text'])
         if not t['annotation'] and t['owner'] in ns:
             b=ns[t['owner']]['box'];check(contains(b,t['box']),'TEXT_CLIP',t['text'])
-            if ns[t['owner']]['kind'] in ('component','action'):
+            if ns[t['owner']]['kind'] in ('component','action','entity','object'):
                 check(t['box'][0]>=b[0]+tok['node-padding']-tol and t['box'][2]<=b[2]-tok['node-padding']+tol,'NODE_CONTENT_PADDING',t['text'])
         if t['annotation'] and t['owner'] in ns and ns[t['owner']]['parent']:
             check(contains(ns[ns[t['owner']]['parent']]['box'],t['box']),'ANNOTATION_CLIP',t['text'])
@@ -154,7 +177,12 @@ def rendered(page,svg):
     paths={e['id']:e for e in m['paths']}
     branch_count=0
     for e in m['paths']:
-        endpoints=[(e['points'][-1],e['target'])]
+        endpoints=[]
+        if e.get('join'):
+            branch_count+=1;end=e['points'][-1];trunk=paths[e['join']]['points']
+            distance=lambda a,b:sum((x-y)**2 for x,y in zip(a,b))**.5
+            check(min((distance(end,p) for p in trunk[1:-1]),default=float('inf'))<=tol+.01,'JOIN_CONNECTION',e['id'])
+        else:endpoints.append((e['points'][-1],e['target']))
         if e.get('branch'):
             branch_count+=1;start=e['points'][0];trunk=paths[e['branch']]['points'];junction=e['junction']
             distance=lambda a,b:sum((x-y)**2 for x,y in zip(a,b))**.5
@@ -200,14 +228,17 @@ def self_test(svg,page=None):
     ]
     if page:
         page.set_content(svg);page.evaluate('document.fonts.ready')
-        target=page.evaluate("""() => {const e=document.querySelector('.kind-component > .node-label,.kind-action > .node-label'), b=e.getBBox();return {id:e.parentElement.id,x:2+(e.getAttribute('text-anchor')==='middle'?b.width/2:0)} }""")
+        target=page.evaluate("""() => {const e=[...document.querySelectorAll('.kind-component > .node-label,.kind-action > .node-label,.kind-entity > .node-label,.kind-object > .node-label')].find(e=>e.textContent.trim()&&e.getBBox().width>24), b=e.getBBox();return {id:e.parentElement.id,x:2+(e.getAttribute('text-anchor')==='middle'?b.width/2:0)} }""")
         def padding(r):next(e for e in next(g for g in r if g.get('id')==target['id']) if e.get('class')=='node-label').set('x',str(target['x']))
-        mutations += [
-            ('PARENT',lambda r:next(e for e in r.iter() if 'container-surface' in e.get('class','')).set('width','20'),{'PARENT_PADDING','CONTENT_PADDING'}),
-            ('PADDING_WITHOUT_OVERFLOW',padding,{'NODE_CONTENT_PADDING'}),
-            ('PORT',lambda r:next(e for e in r.iter() if e.get('class')=='edge-path').set('d','M 0 0 L 1 1'),{'PORT'})
-        ]
         root=ET.fromstring(svg)
+        if any('container-surface' in e.get('class','') for e in root.iter()):mutations.append(('PARENT',lambda r:next(e for e in r.iter() if 'container-surface' in e.get('class','')).set('width','20'),{'PARENT_PADDING','CONTENT_PADDING'}))
+        mutations += [('PADDING_WITHOUT_OVERFLOW',padding,{'NODE_CONTENT_PADDING'}),('PORT',lambda r:next(e for e in r.iter() if e.get('class')=='edge-path').set('d','M 0 0 L 1 1'),{'PORT'})]
+        joined=next((g for g in root if g.get('data-join-to')),None)
+        if joined is not None:
+            join_id=joined.get('id')
+            def disconnect_join(r):
+                path=next(g for g in r if g.get('id')==join_id).find(NS+'path');d=path.get('d').split();d[-1]=str(float(d[-1])+12);path.set('d',' '.join(d))
+            mutations.append(('JOIN_DISCONNECT',disconnect_join,{'JOIN_CONNECTION'}))
         branch=next((g for g in root if g.get('data-branch-from')),None)
         if branch is not None:
             branch_id=branch.get('id')

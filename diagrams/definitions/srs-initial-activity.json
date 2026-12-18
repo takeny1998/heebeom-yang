@@ -1,0 +1,664 @@
+{
+  "id": "srs-initial-activity",
+  "asset": "assets/srs-initial-market-activity-v6.svg",
+  "title": "초기 시장 연쇄 조회 활동도",
+  "nodes": [
+    {
+      "id": "selling",
+      "kind": "partition",
+      "style": "lane",
+      "label": "판매시장 수집",
+      "theme": "blue"
+    },
+    {
+      "id": "internal",
+      "kind": "partition",
+      "style": "lane",
+      "label": "내부 업무",
+      "theme": "blue"
+    },
+    {
+      "id": "buying",
+      "kind": "partition",
+      "style": "lane",
+      "label": "구매시장 조회/실행",
+      "theme": "neutral"
+    },
+    {
+      "id": "selling-external",
+      "kind": "label",
+      "style": "label",
+      "label": "«external» 판매시장 원본",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "selling"
+    },
+    {
+      "id": "buying-external",
+      "kind": "label",
+      "style": "label",
+      "label": "«external» 구매시장 API",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "buying"
+    },
+    {
+      "id": "start",
+      "kind": "initial",
+      "style": "initial",
+      "label": "",
+      "theme": "neutral",
+      "size": "flow-terminal",
+      "parent": "selling"
+    },
+    {
+      "id": "collect",
+      "kind": "action",
+      "style": "action",
+      "label": "외부 상품/거래량 수집",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "selling"
+    },
+    {
+      "id": "choose-candidates",
+      "kind": "action",
+      "style": "action",
+      "label": "거래량 상위 상품 선정",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "internal"
+    },
+    {
+      "id": "publish-request",
+      "kind": "action",
+      "style": "action",
+      "label": "구매 조회 요청 발행",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "internal"
+    },
+    {
+      "id": "priority-queue",
+      "kind": "action",
+      "style": "action",
+      "label": "비동기 우선순위 대기열\n조회 요청 등록/대기",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "buying"
+    },
+    {
+      "id": "can-execute",
+      "kind": "decision",
+      "style": "decision",
+      "label": "실행 가능?",
+      "theme": "neutral",
+      "size": "activity-decision",
+      "parent": "buying"
+    },
+    {
+      "id": "buy-api-query",
+      "kind": "action",
+      "style": "action",
+      "label": "외부 구매시장 API 조회",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "buying"
+    },
+    {
+      "id": "query-outcome",
+      "kind": "decision",
+      "style": "decision",
+      "label": "조회 성공?",
+      "theme": "neutral",
+      "size": "activity-decision",
+      "parent": "buying"
+    },
+    {
+      "id": "receive-query-result",
+      "kind": "action",
+      "style": "action",
+      "label": "조회 결과 수신",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "internal"
+    },
+    {
+      "id": "assess-profit",
+      "kind": "action",
+      "style": "action",
+      "label": "상품 식별\n수익성 평가",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "internal"
+    },
+    {
+      "id": "publish-failure",
+      "kind": "action",
+      "style": "action",
+      "label": "실패 결과 발행\n필요 시 호출 제한 갱신",
+      "theme": "neutral",
+      "size": "activity-wide",
+      "parent": "buying"
+    },
+    {
+      "id": "success-final",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "label": "",
+      "theme": "neutral",
+      "size": "flow-terminal",
+      "parent": "internal"
+    },
+    {
+      "id": "failure-final",
+      "kind": "flow-final",
+      "style": "flow-final",
+      "label": "",
+      "theme": "neutral",
+      "size": "flow-terminal",
+      "parent": "buying"
+    }
+  ],
+  "edges": [
+    {
+      "id": "flow-start-collect",
+      "source": "start",
+      "target": "collect",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-collect-candidate",
+      "source": "collect",
+      "target": "choose-candidates",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-candidate-request",
+      "source": "choose-candidates",
+      "target": "publish-request",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-request-queue",
+      "source": "publish-request",
+      "target": "priority-queue",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "flow-queue-check",
+      "source": "priority-queue",
+      "target": "can-execute",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-wait-loop",
+      "source": "can-execute",
+      "target": "priority-queue",
+      "sourceSide": "right",
+      "targetSide": "right",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve",
+      "label": "[호출 제한/대기]"
+    },
+    {
+      "id": "flow-allowed-api",
+      "source": "can-execute",
+      "target": "buy-api-query",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "[가능]"
+    },
+    {
+      "id": "flow-api-result",
+      "source": "buy-api-query",
+      "target": "query-outcome",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-success-receive",
+      "source": "query-outcome",
+      "target": "receive-query-result",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "[성공]"
+    },
+    {
+      "id": "flow-failure-publish",
+      "source": "query-outcome",
+      "target": "publish-failure",
+      "sourceSide": "right",
+      "targetSide": "right",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve",
+      "label": "[실패]"
+    },
+    {
+      "id": "flow-receive-assess",
+      "source": "receive-query-result",
+      "target": "assess-profit",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-success-end",
+      "source": "assess-profit",
+      "target": "success-final",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-failure-end",
+      "source": "publish-failure",
+      "target": "failure-final",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "selling",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "selling-external",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "start",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "collect",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "activity-wide"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "activity-decision"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "activity-wide"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "flow-terminal"
+            }
+          ],
+          "gap": "flow"
+        },
+        "stretch": true
+      },
+      {
+        "node": "internal",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "activity-wide"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                {
+                  "slot": "activity-wide"
+                },
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "choose-candidates",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "publish-request",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "receive-query-result",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "assess-profit",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "success-final",
+                {
+                  "slot": "pin"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "flow-terminal"
+            }
+          ],
+          "gap": "flow"
+        },
+        "stretch": true
+      },
+      {
+        "node": "buying",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "buying-external",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "priority-queue",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "can-execute",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "buy-api-query",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "query-outcome",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity-decision"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "publish-failure",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "activity"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "pin"
+                },
+                "failure-final",
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "gap": "tight",
+              "align": "center",
+              "track": "flow-terminal"
+            }
+          ],
+          "gap": "flow"
+        },
+        "stretch": true
+      }
+    ],
+    "gap": "tight",
+    "align": "start"
+  }
+}

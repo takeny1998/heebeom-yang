@@ -1,1 +1,406 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 595" width="1400" height="595" role="img" aria-label="Top-N 복합 인덱스 순서 탐색과 테이블 블록 접근"><rect x="0" y="0" width="1400" height="595" fill="#ffffff"/><title>Top-N 복합 인덱스 순서 탐색과 테이블 블록 접근</title><desc>왼쪽 인덱스 루트에서 내부 노드와 잎 노드를 탐색하고 OFFSET 이후 LIMIT 대상 잎의 행 식별자로 오른쪽 테이블 블록만 접근하는 개념도</desc><defs><marker id="arr" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 2 L10 6 L1 10" fill="none" stroke="#263b49" stroke-width="2"/></marker><marker id="blue" markerWidth="11" markerHeight="11" refX="10" refY="5.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 5.5 L0 11 Z" fill="#365c70"/></marker></defs><rect x="16" y="16" width="870" height="560" fill="#f6f9fb" stroke="#aabdc7" stroke-width="2.5" rx="0"/><rect x="916" y="16" width="468" height="560" fill="#f6f9fb" stroke="#aabdc7" stroke-width="2.5" rx="0"/><text x="39" y="55" text-anchor="start" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="29" font-weight="700" fill="#20313e">복합 인덱스 / 주문일시 선두</text><text x="938" y="55" text-anchor="start" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="29" font-weight="700" fill="#20313e">테이블 블록</text><rect x="370" y="88" width="180" height="60" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="460.0" y="127.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="27" font-weight="700" fill="#20313e">루트</text><rect x="150" y="207" width="210" height="60" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="255.0" y="246.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="26" font-weight="700" fill="#20313e">내부 노드</text><rect x="570" y="207" width="210" height="60" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="675.0" y="246.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="26" font-weight="700" fill="#20313e">내부 노드</text><path d="M460 148 L460 176 L255 176 L255 207" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M460 176 L675 176 L675 207" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="364" width="172" height="87" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="148.0" y="399.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" fill="#20313e">04/17</text><text x="148.0" y="434.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="20" font-weight="450" fill="#20313e">B328</text><path d="M255 267 L255 316 L148 316 L148 364" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="258" y="364" width="172" height="87" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="344.0" y="399.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" fill="#20313e">…</text><text x="344.0" y="434.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="20" font-weight="450" fill="#20313e">…</text><path d="M255 316 L344 316 L344 364" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="454" y="364" width="172" height="87" fill="#e5f0f7" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="540.0" y="399.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" fill="#20313e">03/16</text><text x="540.0" y="434.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="20" font-weight="450" fill="#20313e">B321</text><path d="M675 267 L675 316 L540 316 L540 364" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="650" y="364" width="172" height="87" fill="#e5f0f7" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="736.0" y="399.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="24" font-weight="700" fill="#20313e">03/11</text><text x="736.0" y="434.0" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="20" font-weight="450" fill="#20313e">B320</text><path d="M675 316 L736 316 L736 364" fill="none" stroke="#263b49" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M234 407 L258 407" fill="none" stroke="#365c70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M430 407 L454 407" fill="none" stroke="#365c70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M626 407 L650 407" fill="none" stroke="#365c70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><rect x="940" y="110" width="125" height="89" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1002.5" y="163.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">B1</text><rect x="1084" y="110" width="125" height="89" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1146.5" y="163.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">…</text><rect x="1228" y="110" width="125" height="89" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1290.5" y="163.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">B319</text><rect x="940" y="234" width="125" height="89" fill="#e5f0f7" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1002.5" y="287.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">B320</text><rect x="1084" y="234" width="125" height="89" fill="#e5f0f7" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1146.5" y="287.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">B321</text><rect x="1228" y="234" width="125" height="89" fill="#fff" stroke="#365c70" stroke-width="2.6" rx="3"/><text x="1290.5" y="287.5" text-anchor="middle" font-family="Noto Sans CJK KR,Noto Sans KR,Apple SD Gothic Neo,sans-serif" font-size="25" font-weight="700" fill="#20313e">…</text><path d="M540 451 L540 548 L1146 548 L1146 323" fill="none" stroke="#365c70" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/><path d="M736 451 L736 518 L1002 518 L1002 323" fill="none" stroke="#365c70" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1268" height="438" viewBox="0 0 1268 438" role="img" aria-label="복합 인덱스 범위 탐색 및 테이블 블록 접근 비교"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #ffffff;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
+
+/* Common UML classifier, module and dependency roles. */
+:root {
+  --size-classifier: 272px;
+  --classifier-line: 23px;
+  --classifier-detail-line: 19px;
+  --classifier-gap: 4px;
+}
+.module { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.module-inner { fill:var(--subnet-app-bg); stroke:var(--subnet-app-border); stroke-width:var(--stroke-default); }
+.header-module { --header-background:var(--az-bg); }
+.header-module-inner { --header-background:var(--subnet-app-bg); }
+.theme-focus { --component-fill:var(--db-bg); --component-stroke:var(--db-border); --component-text:var(--db-text); }
+.theme-focus .component-icon { color:var(--db-text); }
+.diagram-node > .node-stereotype { font-size:var(--font-meta); fill:var(--color-muted); }
+.diagram-node > .node-member,.diagram-node > .node-member-focus { font-size:var(--font-meta); fill:var(--component-text); }
+.diagram-node > .node-member-focus { font-weight:var(--weight-node); }
+.diagram-node > .node-step { font-size:var(--font-edge); font-weight:var(--weight-edge); fill:var(--color-accent); }
+.member-divider { stroke:var(--component-stroke); stroke-width:var(--stroke-thin); }
+.flow-dependency > .edge-path,.flow-realization > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.flow-mediated > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:3 5; }
+.uml-dependency-marker,.uml-mediated-marker { fill:none; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.uml-mediated-marker { stroke:var(--color-soft); }
+.uml-realization-marker { fill:white; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.layout-row.align-start { align-items:flex-start; }
+.layout-node.size-classifier { width:var(--size-classifier); padding:var(--node-padding); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:var(--classifier-gap); }
+.classifier-name { line-height:var(--classifier-line); }
+.classifier-stereotype,.classifier-members { font-size:var(--font-meta); font-weight:400; line-height:var(--classifier-detail-line); }
+.classifier-members { padding-top:var(--classifier-gap); border-top:1px solid transparent; }
+.classifier-stereotype { display:flex; justify-content:space-between; }
+.classifier-stereotype .step { font-size:var(--font-edge); font-weight:var(--weight-edge); }
+
+/* Shared edge branch marker uses the relation color, not a diagram-specific style. */
+:root { --junction-radius: 2.5px; }
+.edge-junction { fill:var(--flow); stroke:none; }
+.flow-mediated > .edge-junction { fill:var(--color-soft); }
+
+/* Non-directional model context, not a UML call or implementation dependency. */
+.flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
+
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }
+
+/* Common entity, physical storage and UML part roles. */
+:root {
+  --size-entity: 266px;
+  --entity-header: 32px;
+  --entity-row: 25px;
+  --entity-key-width: 32px;
+  --size-block: 70px;
+  --size-chunk: 100px;
+  --size-key: 100px;
+  --size-part: 252px;
+  --height-part: 88px;
+  --height-part-group: 260px;
+  --size-instance: 220px;
+  --height-instance: 32px;
+  --size-label: 112px;
+  --size-activity-wide: 252px;
+  --cardinality-gap: 6px;
+}
+.physical-region,.uml-component { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.theme-blue > .uml-component { fill:var(--blue-bg); stroke:var(--blue-border); }
+.part-group { fill:var(--component-fill); stroke:var(--component-stroke); stroke-width:var(--stroke-default); }
+.header-physical-region,.header-uml-component { --header-background:var(--az-bg); }
+.header-uml-component.theme-blue { --header-background:var(--blue-bg); }
+.header-part-group.theme-focus { --header-background:var(--db-bg); }
+.diagram-node > rect.entity { rx:0; ry:0; }
+.diagram-node > rect.label { fill:none; stroke:none; }
+.entity-heading { fill:var(--blue-bg); }
+.entity-focus { fill:var(--blue-bg); }
+.entity-divider { stroke:var(--color-rule-solid); stroke-width:var(--stroke-thin); }
+.entity-field,.entity-key,.entity-type,.entity-note { font-size:var(--font-meta); }
+.entity-key,.entity-type,.entity-note { fill:var(--color-muted); }
+.entity-key,.entity-field-focus { font-weight:var(--weight-node); }
+.entity-field-focus { font-size:var(--font-meta); fill:var(--color-link); }
+.flow-association > .edge-path { stroke-width:var(--relation-width); }
+.flow-association.theme-blue > .edge-path { stroke:var(--color-link); }
+.flow-information > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.cardinality { font-size:var(--font-meta); fill:var(--color-muted); }
+.uml-component-glyph { fill:var(--color-paper); stroke:var(--color-muted); stroke-width:var(--stroke-thin); }
+.highlight-boundary { fill:none; stroke:var(--color-accent); stroke-width:var(--flow-width); stroke-dasharray:9 6; rx:var(--radius); ry:var(--radius); }
+.highlight-label { fill:var(--db-text); font-size:var(--font-edge); font-weight:var(--weight-edge); paint-order:stroke fill; stroke:var(--color-paper); stroke-width:4px; }
+.layout-node.size-entity { width:var(--size-entity); padding:0; display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.entity-measure-heading { height:var(--entity-header); }
+.entity-measure-row { height:var(--entity-row); }
+.size-block { width:var(--size-block); }
+.size-chunk { width:var(--size-chunk); }
+.size-key { width:var(--size-key); }
+.size-key:has(.detail) { min-height:var(--height-activity); }
+.size-part { width:var(--size-part); min-height:var(--height-part); line-height:var(--activity-line); text-align:center; }
+.size-instance { width:var(--size-instance); min-height:var(--height-instance); }
+.size-label { width:var(--size-label); }
+.size-activity-wide { width:var(--size-activity-wide); min-height:var(--height-activity); line-height:var(--activity-line); text-align:center; }
+.slot-entity { width:var(--size-entity); }
+.slot-part { width:var(--size-part); }
+.slot-part-group { width:calc(var(--size-instance) + 2 * var(--padding)); }
+.slot-activity-wide { width:var(--size-activity-wide); }
+.track-part { min-height:var(--height-part); }
+.track-part-group { min-height:var(--height-part-group); }
+.layout-header-stacked { height:calc(2 * var(--header-icon)); align-items:flex-start; flex-direction:column; gap:0; }
+.layout-footer { height:var(--height-caption); font-size:var(--font-meta); }
+.layout-outside { --outside-bands:1; --outside-caption:0px; padding-bottom:calc(var(--padding) + var(--outside-bands) * var(--gap-route) + var(--outside-caption)); }
+.outside-band-2 { --outside-bands:2; }
+.outside-caption { --outside-caption:var(--gap-route); }
+
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.layout-content-center > :nth-child(2) { margin-block:auto; }
+.track-node { min-height:var(--height-node); }
+.size-part-note { width:var(--size-part); min-height:var(--height-node); line-height:var(--activity-line); text-align:center; }
+
+/* Shared ordered-cell rows, range captions and data-access paths. */
+:root { --size-cell: 48px; --range-caption-height: 26px; }
+.size-cell { width:var(--size-cell); }
+.layout-node.size-caption { width:max-content; min-height:var(--range-caption-height); font-size:var(--font-edge); padding:0; font-weight:400; }
+.diagram-node > rect.caption { fill:none; stroke:none; }
+.caption-text,.range-caption { font-size:var(--font-edge); fill:var(--color-muted); }
+.theme-blue > .caption-text,.theme-blue > .range-caption { fill:var(--color-link); font-weight:var(--weight-node); }
+.layout-range { display:flex; flex-direction:column; gap:var(--gap-tight); align-items:stretch; }
+.layout-range-caption { height:var(--range-caption-height); font-size:var(--font-edge); text-align:center; white-space:nowrap; }
+.range-rule { stroke:var(--color-muted); stroke-width:var(--stroke-default); }
+.theme-blue > .range-rule { stroke:var(--color-link); stroke-width:var(--stroke-strong); }
+.layout-fill > .layout-cell { flex:1; }
+.layout-fill > .layout-cell > .layout-node { width:100%; }
+.layout-header-detail-end .header-detail { margin-inline-start:auto; }
+.theme-focus > .physical-region { fill:var(--db-bg); stroke:var(--db-border); }
+.header-physical-region.theme-focus { --header-background:var(--db-bg); }
+.header-physical-region.theme-focus > .head { fill:var(--db-text); }
+.flow-spill > .edge-path { stroke:var(--color-accent); }
+.flow-spill > .guard { fill:var(--db-text); }
+.flow-merge-input > .edge-path { stroke-dasharray:7 5; }
+.flow-access > .edge-path { stroke:var(--color-link); stroke-dasharray:7 5; }
+.flow-access > .guard { fill:var(--color-link); font-weight:var(--weight-node); }
+.spill-marker { fill:var(--color-accent); }
+.access-marker { fill:var(--color-link); }
+
+/* Range captions outside a data region, retaining room in the normal flex layout. */
+.layout-container.range-outside { margin-block-end:calc(var(--gap-tight) + var(--range-caption-height)); }
+.range-outside .layout-range { position:relative; }
+.range-outside .layout-range-caption { position:absolute; inset-inline:0; top:calc(100% + var(--padding) + var(--gap-tight)); }
+.theme-blue > .physical-region { fill:var(--blue-bg); stroke:var(--blue-border); }
+.header-physical-region.theme-blue { --header-background:var(--blue-bg); }
+.header-physical-region.theme-blue > .head { fill:var(--color-link); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><marker id="access" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="access-marker"/></marker></defs>
+<rect class="diagram-paper" width="1268" height="438"/>
+<g id="index" class="diagram-container kind-container theme-neutral layout-fit" data-kind="container" data-parent="" transform="translate(16 16)"><rect class="container-surface physical-region" width="660" height="310"/></g>
+<g id="before-region" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(740 16)"><rect class="container-surface physical-region" width="512" height="110"/></g>
+<g id="after-region" class="diagram-container kind-container theme-blue layout-stretch" data-kind="container" data-parent="" transform="translate(740 138)"><rect class="container-surface physical-region" width="512" height="148"/></g>
+<g id="root-internal" class="diagram-edge flow-control" data-source="root" data-target="internal" data-kind="control"><path class="edge-path" d="M 296 87 C 232 87 168 78 168 142" marker-end="url(#arrow)"/>
+</g>
+<g id="root-omitted" class="diagram-edge flow-control" data-source="root" data-target="omitted" data-kind="control"><path class="edge-path" d="M 396 87 C 460 87 524 78 524 142" marker-end="url(#arrow)"/>
+</g>
+<g id="internal-leaf-1" class="diagram-edge flow-control" data-source="internal" data-target="leaf-1" data-kind="control"><path class="edge-path" d="M 168 188 C 168 204 82 204 82 220" marker-end="url(#arrow)"/>
+</g>
+<g id="internal-leaf-2" class="diagram-edge flow-control" data-source="internal" data-target="leaf-2" data-kind="control"><path class="edge-path" d="M 168 188 C 168 204 214 204 214 220" marker-end="url(#arrow)"/>
+</g>
+<g id="leaf-1-leaf-2" class="diagram-edge flow-control" data-source="leaf-1" data-target="leaf-2" data-kind="control"><path class="edge-path" d="M 132 246 C 142.667 235.333 153.333 235.333 164 246" marker-end="url(#arrow)"/>
+</g>
+<g id="leaf-2-leaf-3" class="diagram-edge flow-control" data-source="leaf-2" data-target="leaf-3" data-kind="control"><path class="edge-path" d="M 264 246 C 274.667 235.333 285.333 235.333 296 246" marker-end="url(#arrow)"/>
+</g>
+<g id="leaf-3-leaf-4" class="diagram-edge flow-control" data-source="leaf-3" data-target="leaf-4" data-kind="control"><path class="edge-path" d="M 396 246 C 406.667 235.333 417.333 235.333 428 246" marker-end="url(#arrow)"/>
+</g>
+<g id="leaf-4-leaf-5" class="diagram-edge flow-control" data-source="leaf-4" data-target="leaf-5" data-kind="control"><path class="edge-path" d="M 528 246 C 538.667 235.333 549.333 235.333 560 246" marker-end="url(#arrow)"/>
+</g>
+<g id="read-b321" class="diagram-edge flow-access" data-source="leaf-3" data-target="after-4" data-kind="access"><path class="edge-path" d="M 346 272 C 346 360.5 461.167 390 691.5 390 C 921.833 390 1037 350.5 1037 232" marker-end="url(#access)"/>
+<text class="guard" x="691.5" y="414" text-anchor="middle">인덱스 탐색, 조건 평가, 필요한 행 접근</text>
+</g>
+<g id="read-b320" class="diagram-edge flow-access" data-source="leaf-4" data-target="after-3" data-kind="access"><path class="edge-path" d="M 478 272 C 478 336.5 557.5 358 716.5 358 C 875.5 358 955 326.5 955 232" marker-end="url(#access)"/>
+</g>
+<g class="container-header header-physical-region theme-neutral" data-owner="index" transform="translate(16 16)"><text class="head" x="16" y="32" text-anchor="start">복합 인덱스: 주문일시 선두</text></g>
+<g class="container-header header-physical-region theme-neutral" data-owner="before-region" transform="translate(740 16)"><text class="head" x="16" y="32" text-anchor="start">기존: 전체 조회 대상 블록 접근</text></g>
+<g class="container-header header-physical-region theme-blue" data-owner="after-region" transform="translate(740 138)"><text class="head" x="16" y="32" text-anchor="start">개선: LIMIT 관련 블록 접근</text></g>
+<g id="root" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(296 64)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">상위 노드</text></g>
+<g id="internal" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(118 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">하위 노드</text></g>
+<g id="omitted" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(474 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">…</text></g>
+<g id="leaf-1" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(32 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">04/17</text><text class="node-meta" x="50" y="46" text-anchor="middle">B328</text></g>
+<g id="leaf-2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(164 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">…</text><text class="node-meta" x="50" y="46" text-anchor="middle">…</text></g>
+<g id="leaf-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(296 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/16</text><text class="node-meta" x="50" y="46" text-anchor="middle">B321</text></g>
+<g id="leaf-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(428 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/11</text><text class="node-meta" x="50" y="46" text-anchor="middle">B320</text></g>
+<g id="leaf-5" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(560 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/10</text><text class="node-meta" x="50" y="46" text-anchor="middle">B320</text></g>
+<g id="before-1" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(756 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B1</text></g>
+<g id="before-2" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(838 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
+<g id="before-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(920 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B320</text></g>
+<g id="before-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1002 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B321</text></g>
+<g id="before-5" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1084 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B322</text></g>
+<g id="before-6" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1166 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
+<g id="after-1" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(756 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B1</text></g>
+<g id="after-2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(838 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
+<g id="after-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="after-region" transform="translate(920 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B320</text></g>
+<g id="after-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="after-region" transform="translate(1002 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B321</text></g>
+<g id="after-5" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(1084 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B322</text></g>
+<g id="after-6" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(1166 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
+<g id="read-caption" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="after-region" transform="translate(1046.02 244)"><rect class="node-surface caption" width="189.98" height="26"/><text class="caption-text" x="94.99" y="18.3333" text-anchor="middle">필요한 행을 테이블에서 조회</text></g>
+<g id="offset-range" class="diagram-range theme-neutral"><line class="range-rule" x1="32" y1="284" x2="264" y2="284"/><text class="range-caption" x="148" y="306" text-anchor="middle">OFFSET</text></g>
+<g id="limit-range" class="diagram-range theme-blue"><line class="range-rule" x1="296" y1="284" x2="528" y2="284"/><text class="range-caption" x="412" y="306" text-anchor="middle">LIMIT 조건 충족</text></g>
+</svg>

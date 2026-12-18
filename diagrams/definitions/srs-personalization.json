@@ -1,0 +1,634 @@
+{
+  "id": "srs-personalization",
+  "asset": "assets/personalization-components-v69-restyled-v35.svg",
+  "title": "개인화 수익 알림 컴포넌트",
+  "nodes": [
+    {
+      "id": "opportunity",
+      "kind": "container",
+      "style": "uml-component",
+      "label": "Opportunity",
+      "theme": "blue",
+      "meta": "«component»"
+    },
+    {
+      "id": "rabbitmq",
+      "kind": "container",
+      "style": "uml-component",
+      "label": "RabbitMQ",
+      "theme": "neutral",
+      "meta": "«component»"
+    },
+    {
+      "id": "member",
+      "kind": "container",
+      "style": "uml-component",
+      "label": "Member",
+      "theme": "neutral",
+      "meta": "«component»"
+    },
+    {
+      "id": "product",
+      "kind": "container",
+      "style": "uml-component",
+      "label": "Product",
+      "theme": "blue",
+      "meta": "«component»"
+    },
+    {
+      "id": "discord",
+      "kind": "container",
+      "style": "uml-component",
+      "label": "Discord API",
+      "theme": "neutral",
+      "meta": "«component»"
+    },
+    {
+      "id": "part-pub",
+      "kind": "component",
+      "style": "part",
+      "label": "수익성 기회",
+      "theme": "neutral",
+      "meta": "pub: Publisher",
+      "size": "part",
+      "parent": "opportunity"
+    },
+    {
+      "id": "part-ex",
+      "kind": "component",
+      "style": "part",
+      "label": "수익 알림 분배",
+      "theme": "focus",
+      "meta": "ex: FanoutExchange",
+      "size": "part",
+      "parent": "rabbitmq"
+    },
+    {
+      "id": "part-cond",
+      "kind": "component",
+      "style": "part",
+      "label": "회원별 할인과 적립\n조건 구성",
+      "theme": "neutral",
+      "meta": "cond: Composer",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "part-req",
+      "kind": "component",
+      "style": "part",
+      "label": "회원 조건으로\n수익 재계산 요청",
+      "theme": "neutral",
+      "meta": "req: Requester",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "part-policy",
+      "kind": "component",
+      "style": "part",
+      "label": "상품 가격과\n할인 정책",
+      "theme": "neutral",
+      "meta": "policy: BenefitPolicy",
+      "size": "part",
+      "parent": "product"
+    },
+    {
+      "id": "part-calc",
+      "kind": "component",
+      "style": "part",
+      "label": "혜택을 반영해\n회원별 예상 수익 계산",
+      "theme": "neutral",
+      "meta": "calc: ProfitCalculator",
+      "size": "part",
+      "parent": "product"
+    },
+    {
+      "id": "part-judge",
+      "kind": "component",
+      "style": "part",
+      "label": "최소 수익 기준으로\n알림 여부 판정",
+      "theme": "neutral",
+      "meta": "judge: Evaluator",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "part-out",
+      "kind": "component",
+      "style": "part",
+      "label": "적격 알림 요청 저장",
+      "theme": "neutral",
+      "meta": "out: Writer",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "part-send",
+      "kind": "component",
+      "style": "part",
+      "label": "저장된 요청을\nDiscord에 발송",
+      "theme": "neutral",
+      "meta": "send: Sender",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "part-api",
+      "kind": "component",
+      "style": "part",
+      "label": "DM 메시지 전송 API",
+      "theme": "neutral",
+      "meta": "api: MessageEndpoint",
+      "size": "part",
+      "parent": "discord"
+    },
+    {
+      "id": "part-qs",
+      "kind": "container",
+      "style": "part-group",
+      "label": "회원/채널별 구독 큐",
+      "theme": "focus",
+      "meta": "qs: Queue[0..*]",
+      "parent": "rabbitmq"
+    },
+    {
+      "id": "qs-instance-1",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원₁ 구독 큐",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-qs"
+    },
+    {
+      "id": "qs-instance-2",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원₂ 구독 큐",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-qs"
+    },
+    {
+      "id": "qs-instance-3",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원ₙ 구독 큐",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-qs"
+    },
+    {
+      "id": "qs-ellipsis",
+      "kind": "label",
+      "style": "label",
+      "label": "⋮",
+      "theme": "neutral",
+      "size": "instance",
+      "parent": "part-qs"
+    },
+    {
+      "id": "part-recv",
+      "kind": "container",
+      "style": "part-group",
+      "label": "회원별 후보 수신",
+      "theme": "focus",
+      "meta": "recv: Receiver[0..*]",
+      "parent": "member"
+    },
+    {
+      "id": "recv-instance-1",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원₁ 후보 수신",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-recv"
+    },
+    {
+      "id": "recv-instance-2",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원₂ 후보 수신",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-recv"
+    },
+    {
+      "id": "recv-instance-3",
+      "kind": "component",
+      "style": "instance",
+      "label": "회원ₙ 후보 수신",
+      "theme": "focus",
+      "size": "instance",
+      "parent": "part-recv"
+    },
+    {
+      "id": "recv-ellipsis",
+      "kind": "label",
+      "style": "label",
+      "label": "⋮",
+      "theme": "neutral",
+      "size": "instance",
+      "parent": "part-recv"
+    },
+    {
+      "id": "note-1",
+      "kind": "comment",
+      "style": "comment",
+      "label": "Optimal 한 조건으로\n계산한 기회",
+      "theme": "neutral",
+      "size": "part",
+      "parent": "opportunity"
+    },
+    {
+      "id": "note-2",
+      "kind": "comment",
+      "style": "comment",
+      "label": "회원마다 보유한\n결제수단과 등급 등 설정",
+      "theme": "neutral",
+      "size": "part",
+      "parent": "member"
+    },
+    {
+      "id": "note-3",
+      "kind": "comment",
+      "style": "comment",
+      "label": "적격한 경우에만\n전달 요청 저장",
+      "theme": "neutral",
+      "size": "part-note",
+      "parent": "member"
+    },
+    {
+      "id": "flow-legend",
+      "kind": "label",
+      "style": "label",
+      "label": "점선 화살표 = «flow»",
+      "theme": "neutral",
+      "size": "part"
+    }
+  ],
+  "edges": [
+    {
+      "id": "flow-01",
+      "source": "part-pub",
+      "target": "part-ex",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-02",
+      "source": "part-ex",
+      "target": "part-qs",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-03",
+      "source": "qs-instance-1",
+      "target": "recv-instance-1",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-04",
+      "source": "qs-instance-2",
+      "target": "recv-instance-2",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-05",
+      "source": "qs-instance-3",
+      "target": "recv-instance-3",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-06",
+      "source": "part-recv",
+      "target": "part-cond",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-07",
+      "source": "part-cond",
+      "target": "part-req",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-08",
+      "source": "part-req",
+      "target": "part-calc",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve",
+      "label": "«flow» 계산 요청"
+    },
+    {
+      "id": "flow-09",
+      "source": "part-policy",
+      "target": "part-calc",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-10",
+      "source": "part-calc",
+      "target": "part-judge",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "line",
+      "label": "«flow» 회원별 예상 수익"
+    },
+    {
+      "id": "flow-11",
+      "source": "part-judge",
+      "target": "part-out",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-12",
+      "source": "part-out",
+      "target": "part-send",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "flow-13",
+      "source": "part-send",
+      "target": "part-api",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "note-link-1",
+      "source": "part-pub",
+      "target": "note-1",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "comment",
+      "arrow": false,
+      "route": "orthogonal"
+    },
+    {
+      "id": "note-link-2",
+      "source": "note-2",
+      "target": "part-cond",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "comment",
+      "arrow": false,
+      "route": "orthogonal"
+    },
+    {
+      "id": "note-link-3",
+      "source": "note-3",
+      "target": "part-out",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "comment",
+      "arrow": false,
+      "route": "orthogonal"
+    }
+  ],
+  "annotations": [],
+  "highlights": [
+    {
+      "id": "fanout-highlight-boundary",
+      "nodes": [
+        "part-ex",
+        "part-qs",
+        "part-recv"
+      ],
+      "label": "(1)"
+    }
+  ],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "layout": "column",
+        "items": [
+          {
+            "node": "opportunity",
+            "content": {
+              "layout": "column",
+              "items": [
+                "part-pub",
+                "note-1"
+              ],
+              "gap": "section",
+              "align": "center"
+            },
+            "stretch": true
+          },
+          "flow-legend"
+        ],
+        "gap": "section",
+        "align": "center"
+      },
+      {
+        "layout": "column",
+        "items": [
+          {
+            "node": "rabbitmq",
+            "content": {
+              "layout": "column",
+              "items": [
+                "part-ex",
+                {
+                  "node": "part-qs",
+                  "content": {
+                    "layout": "column",
+                    "items": [
+                      "qs-instance-1",
+                      "qs-instance-2",
+                      "qs-ellipsis",
+                      "qs-instance-3"
+                    ],
+                    "gap": "tight",
+                    "align": "center"
+                  },
+                  "stretch": true
+                }
+              ],
+              "gap": "section",
+              "align": "center"
+            },
+            "stretch": true
+          },
+          {
+            "node": "product",
+            "content": {
+              "layout": "column",
+              "items": [
+                "part-policy",
+                "part-calc"
+              ],
+              "gap": "section",
+              "align": "center"
+            },
+            "stretch": true
+          },
+          {
+            "node": "discord",
+            "content": {
+              "layout": "column",
+              "items": [
+                "part-api"
+              ],
+              "gap": "normal",
+              "align": "center"
+            },
+            "stretch": true
+          }
+        ],
+        "gap": "section",
+        "align": "center"
+      },
+      {
+        "node": "member",
+        "content": {
+          "layout": "column",
+          "gap": "section",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "part"
+                },
+                "note-2"
+              ],
+              "gap": "section",
+              "track": "part"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "node": "part-recv",
+                  "content": {
+                    "layout": "column",
+                    "items": [
+                      "recv-instance-1",
+                      "recv-instance-2",
+                      "recv-ellipsis",
+                      "recv-instance-3"
+                    ],
+                    "gap": "tight",
+                    "align": "center"
+                  },
+                  "stretch": true
+                },
+                "part-cond"
+              ],
+              "gap": "section",
+              "track": "part-group"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "part"
+                },
+                "part-req"
+              ],
+              "gap": "section",
+              "track": "part"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "part"
+                },
+                {
+                  "slot": "part"
+                }
+              ],
+              "gap": "section",
+              "track": "node"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "part"
+                },
+                "part-judge"
+              ],
+              "gap": "section",
+              "track": "part"
+            },
+            {
+              "layout": "row",
+              "items": [
+                "note-3",
+                {
+                  "slot": "part"
+                }
+              ],
+              "gap": "section",
+              "track": "node"
+            },
+            {
+              "layout": "row",
+              "items": [
+                "part-send",
+                "part-out"
+              ],
+              "gap": "section",
+              "track": "part"
+            }
+          ]
+        },
+        "stretch": true
+      }
+    ],
+    "gap": "route",
+    "align": "start"
+  }
+}

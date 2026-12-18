@@ -1,0 +1,273 @@
+{
+  "id": "oms-erd",
+  "asset": "assets/oms-erd-readable-v31.svg",
+  "title": "주문 연동 논리 스키마: 상품, 판매상품, 주문, 상품옵션, 주문옵션의 식별자 및 참조 관계",
+  "nodes": [
+    {
+      "id": "product",
+      "kind": "entity",
+      "style": "entity",
+      "label": "상품",
+      "theme": "neutral",
+      "fields": [
+        {
+          "key": "PK",
+          "label": "상품 ID",
+          "type": "정수"
+        },
+        {
+          "key": "UQ",
+          "label": "상품번호",
+          "type": "문자열"
+        },
+        {
+          "key": "UQ",
+          "label": "상품명",
+          "type": "문자열"
+        }
+      ],
+      "size": "entity"
+    },
+    {
+      "id": "listing",
+      "kind": "entity",
+      "style": "entity",
+      "label": "판매상품",
+      "theme": "neutral",
+      "fields": [
+        {
+          "key": "PK",
+          "label": "판매상품 ID",
+          "type": "정수"
+        },
+        {
+          "key": "FK",
+          "label": "상품 ID",
+          "type": "정수"
+        },
+        {
+          "key": "",
+          "label": "판매상품번호",
+          "type": "문자열"
+        },
+        {
+          "key": "",
+          "label": "판매채널",
+          "type": "열거"
+        }
+      ],
+      "size": "entity"
+    },
+    {
+      "id": "order",
+      "kind": "entity",
+      "style": "entity",
+      "label": "주문",
+      "theme": "neutral",
+      "fields": [
+        {
+          "key": "PK",
+          "label": "주문 ID",
+          "type": "정수"
+        },
+        {
+          "key": "FK",
+          "label": "판매상품 ID",
+          "type": "정수"
+        },
+        {
+          "key": "UQ",
+          "label": "주문번호",
+          "type": "문자열"
+        },
+        {
+          "key": "",
+          "label": "주문수량",
+          "type": "정수"
+        }
+      ],
+      "size": "entity"
+    },
+    {
+      "id": "product-option",
+      "kind": "entity",
+      "style": "entity",
+      "label": "상품옵션",
+      "theme": "neutral",
+      "fields": [
+        {
+          "key": "PK",
+          "label": "상품옵션 ID",
+          "type": "정수",
+          "focus": true
+        },
+        {
+          "key": "FK",
+          "label": "상품 ID",
+          "type": "정수"
+        },
+        {
+          "key": "",
+          "label": "외부 옵션명",
+          "type": "문자열",
+          "focus": true
+        },
+        {
+          "key": "",
+          "label": "외부 옵션값",
+          "type": "문자열",
+          "focus": true
+        },
+        {
+          "key": "",
+          "label": "레이블",
+          "type": "문자열",
+          "focus": true
+        },
+        {
+          "key": "",
+          "label": "사용 여부",
+          "type": "논리"
+        }
+      ],
+      "note": "유일 키: (외부 옵션명, 외부 옵션값)",
+      "size": "entity"
+    },
+    {
+      "id": "order-option",
+      "kind": "entity",
+      "style": "entity",
+      "label": "주문옵션",
+      "theme": "neutral",
+      "fields": [
+        {
+          "key": "PK",
+          "label": "주문옵션 ID",
+          "type": "정수"
+        },
+        {
+          "key": "FK",
+          "label": "주문 ID",
+          "type": "정수"
+        },
+        {
+          "key": "FK",
+          "label": "상품옵션 ID",
+          "type": "정수",
+          "focus": true
+        }
+      ],
+      "size": "entity"
+    }
+  ],
+  "edges": [
+    {
+      "id": "product-listing",
+      "source": "product",
+      "target": "listing",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "orthogonal",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "sourceRow": 1,
+      "targetRow": 1
+    },
+    {
+      "id": "listing-order",
+      "source": "listing",
+      "target": "order",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "orthogonal",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "sourceRow": 1,
+      "targetRow": 1
+    },
+    {
+      "id": "product-option-ref",
+      "source": "product",
+      "target": "product-option",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "association",
+      "arrow": false,
+      "route": "orthogonal",
+      "cardinality": [
+        "1",
+        "N"
+      ]
+    },
+    {
+      "id": "order-option-ref",
+      "source": "order",
+      "target": "order-option",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "association",
+      "arrow": false,
+      "route": "orthogonal",
+      "cardinality": [
+        "1",
+        "N"
+      ]
+    },
+    {
+      "id": "external-option-ref",
+      "source": "product-option",
+      "target": "order-option",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "orthogonal",
+      "cardinality": [
+        "1",
+        "N"
+      ],
+      "label": "외부 옵션 참조",
+      "theme": "blue",
+      "sourceRow": 2,
+      "targetRow": 2
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "column",
+    "items": [
+      {
+        "layout": "row",
+        "items": [
+          "product",
+          "listing",
+          "order"
+        ],
+        "gap": "section",
+        "align": "start"
+      },
+      {
+        "layout": "row",
+        "items": [
+          "product-option",
+          {
+            "slot": "entity"
+          },
+          "order-option"
+        ],
+        "gap": "section",
+        "align": "start"
+      }
+    ],
+    "gap": "section",
+    "align": "center"
+  }
+}
