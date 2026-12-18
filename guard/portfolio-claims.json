@@ -39,7 +39,8 @@
         "--font-h3": "12pt",
         "--font-h4": "11pt",
         "--font-body": "10pt",
-        "--font-caption": "9pt"
+        "--font-caption": "9pt",
+        "--font-code": "8pt"
       },
       "fontSizeRules": {
         ":root": "var(--font-body)",
@@ -49,7 +50,7 @@
         "h4": "var(--font-h4)",
         "h5": "var(--font-body)",
         "h6": "var(--font-caption)",
-        "code,pre": "var(--font-caption)",
+        "code,pre": "var(--font-code)",
         "table": "var(--font-body)",
         "section[data-page] > header": "var(--font-caption)",
         "footer": "var(--font-caption)",
@@ -871,6 +872,18 @@
         6,
         7,
         8,
+        9
+      ]
+    },
+    "P09-EXPLAIN-DETAIL-002": {
+      "changeType": "restore-execution-plan-detail-and-adjust-common-code-font",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
         9
       ]
     }
