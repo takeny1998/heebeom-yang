@@ -39,8 +39,7 @@
         "--font-h3": "12pt",
         "--font-h4": "11pt",
         "--font-body": "10pt",
-        "--font-caption": "9pt",
-        "--font-evidence": "8pt"
+        "--font-caption": "9pt"
       },
       "fontSizeRules": {
         ":root": "var(--font-body)",
@@ -56,10 +55,9 @@
         "section[data-page] > header": "var(--font-caption)",
         "footer": "var(--font-caption)",
         ".sql-evidence-title": "var(--font-caption)",
-        ".sql-evidence-card pre": "var(--font-evidence)",
-        ".sql-evidence-note": "var(--font-evidence)"
+        ".sql-evidence-note": "var(--font-caption)"
       },
-      "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. 공간 부족은 도식 크기·여백·문장 압축으로 해결한다."
+      "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. SQL과 실행계획은 전역 code/pre 코드 스니펫 스타일을 공유하며, 공간 부족은 도식 크기·여백·문장 압축으로 해결한다."
     }
   },
   "pages": {
@@ -645,6 +643,18 @@
         5,
         7,
         8,
+        9
+      ]
+    },
+    "P09-SQL-EVIDENCE-001": {
+      "changeType": "sql-evidence-alignment",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
         9
       ]
     }
