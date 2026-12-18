@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="500" viewBox="0 0 1300 500" role="img" aria-label="OMS 배포 흐름"><!-- Tabler Icons, MIT License, copyright (c) 2020-2026 Paweł Kuna. See accompanying icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+<svg xmlns="http://www.w3.org/2000/svg" width="1308" height="578" viewBox="0 0 1308 578" role="img" aria-label="OMS 배포 흐름"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
   --color-paper: #f5f5f5;
   --color-paper-2: #ececec;
@@ -17,7 +17,7 @@
   --subnet-app-border: #91a9bb;
   --subnet-data-bg: #e9eeeb;
   --subnet-data-border: #97aaa0;
-  --font-sans: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
   --font-node: 18px;
   --font-header: 18px;
@@ -32,6 +32,21 @@
   --radius: 9px;
   --radius-container: 12px;
   --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
   --header-icon: 20px;
   --node-icon: 24px;
   --node-padding: 12px;
@@ -113,70 +128,118 @@ text { font-family: var(--font-sans); fill: var(--color-ink); }
 .tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-db .component-icon { color: var(--db-text); }
 .theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
 </style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><symbol xmlns="http://www.w3.org/2000/svg" id="tabler-code" viewBox="0 0 24 24" class="tabler-symbol"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
 <symbol xmlns="http://www.w3.org/2000/svg" id="tabler-git-branch" viewBox="0 0 24 24" class="tabler-symbol"><path d="M5 18a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M5 6a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M15 6a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /><path d="M7 8l0 8" /><path d="M9 18h6a2 2 0 0 0 2 -2v-5" /><path d="M14 14l3 -3l3 3" /></symbol>
 <symbol xmlns="http://www.w3.org/2000/svg" id="tabler-user" viewBox="0 0 24 24" class="tabler-symbol"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2" /></symbol>
 <symbol xmlns="http://www.w3.org/2000/svg" id="tabler-user-check" viewBox="0 0 24 24" class="tabler-symbol"><path d="M8 7a4 4 0 1 0 8 0a4 4 0 0 0 -8 0" /><path d="M6 21v-2a4 4 0 0 1 4 -4h4" /><path d="M15 19l2 2l4 -4" /></symbol>
 </defs>
-<rect class="diagram-paper" width="1300" height="500"/>
-<g id="lane-0" class="diagram-container kind-partition theme-neutral" data-kind="partition" data-parent="" transform="translate(16 16)"><rect class="container-surface lane" width="1268" height="108"/></g>
-<g id="lane-1" class="diagram-container kind-partition theme-neutral" data-kind="partition" data-parent="" transform="translate(16 136)"><rect class="container-surface lane" width="1268" height="120"/></g>
-<g id="lane-2" class="diagram-container kind-partition theme-neutral" data-kind="partition" data-parent="" transform="translate(16 268)"><rect class="container-surface lane" width="1268" height="216"/></g>
-<g id="start-request" class="diagram-edge flow-control" data-source="start" data-target="request" data-kind="control"><path class="edge-path" d="M 150.0 84.0 L 195.0 84.0" marker-end="url(#arrow)"/>
+<rect class="diagram-paper" width="1308" height="578"/>
+<g id="lane-0" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(16 16)"><rect class="container-surface lane" width="1276" height="110"/></g>
+<g id="lane-1" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(16 142)"><rect class="container-surface lane" width="1276" height="168"/></g>
+<g id="lane-2" class="diagram-container kind-partition theme-neutral layout-stretch" data-kind="partition" data-parent="" transform="translate(16 326)"><rect class="container-surface lane" width="1276" height="236"/></g>
+<g id="start-request" class="diagram-edge flow-control" data-source="start" data-target="request" data-kind="control"><path class="edge-path" d="M 89 87 L 188 87" marker-end="url(#arrow)"/>
 </g>
-<g id="request-push" class="diagram-edge flow-control" data-source="request" data-target="push" data-kind="control"><path class="edge-path" d="M 375.0 84.0 L 420.0 84.0" marker-end="url(#arrow)"/>
+<g id="request-push" class="diagram-edge flow-control" data-source="request" data-target="push" data-kind="control"><path class="edge-path" d="M 340 87 L 404 87" marker-end="url(#arrow)"/>
 </g>
-<g id="push-build" class="diagram-edge flow-control" data-source="push" data-target="build" data-kind="control"><path class="edge-path" d="M 510.0 107.0 C 510.0 152.0 600.0 146.0 600.0 187.0" marker-end="url(#arrow)"/>
+<g id="push-build" class="diagram-edge flow-control" data-source="push" data-target="build" data-kind="control"><path class="edge-path" d="M 480 110 C 480 155 616 178 616 219" marker-end="url(#arrow)"/>
 </g>
-<g id="build-deploy" class="diagram-edge flow-control" data-source="build" data-target="deploy" data-kind="control"><path class="edge-path" d="M 695.0 210.0 L 748.0 210.0" marker-end="url(#arrow)"/>
+<g id="build-deploy" class="diagram-edge flow-control" data-source="build" data-target="deploy" data-kind="control"><path class="edge-path" d="M 692 242 L 756 242" marker-end="url(#arrow)"/>
 </g>
-<g id="deploy-success" class="diagram-edge flow-control" data-source="deploy" data-target="success" data-kind="control"><path class="edge-path" d="M 892.0 210.0 L 978.0 210.0" marker-end="url(#arrow)"/>
+<g id="deploy-success" class="diagram-edge flow-control" data-source="deploy" data-target="success" data-kind="control"><path class="edge-path" d="M 908 242 L 972 242" marker-end="url(#arrow)"/>
 </g>
-<g id="success-fail-end" class="diagram-edge flow-control" data-source="success" data-target="fail-end" data-kind="control"><path class="edge-path" d="M 1122.0 210.0 L 1221.0 210.0" marker-end="url(#arrow)"/>
-<text class="guard" x="1176" y="196" text-anchor="middle">[실패]</text>
+<g id="success-fail-end" class="diagram-edge flow-control" data-source="success" data-target="fail-end" data-kind="control"><path class="edge-path" d="M 1120 242 L 1219 242" marker-end="url(#arrow)"/>
+<text class="guard" x="1169.5" y="231" text-anchor="middle">[실패]</text>
 </g>
-<g id="success-verify" class="diagram-edge flow-control" data-source="success" data-target="verify" data-kind="control"><path class="edge-path" d="M 1050 240 C 1050 280 1027 300 988 300 L 226 300 C 185 300 163 310 163 330" marker-end="url(#arrow)"/>
-<text class="guard" x="625" y="290" text-anchor="middle">[성공]</text>
+<g id="success-verify" class="diagram-edge flow-control" data-source="success" data-target="verify" data-kind="control"><path class="edge-path" d="M 1046 276 C 1046 369 1014 369 982 369 L 212 369 C 180 369 148 369 148 403" marker-end="url(#arrow)"/>
+<text class="guard" x="597" y="358" text-anchor="middle">[성공]</text>
 </g>
-<g id="verify-approve" class="diagram-edge flow-control" data-source="verify" data-target="approve" data-kind="control"><path class="edge-path" d="M 277 353.0 L 353 353.0" marker-end="url(#arrow)"/>
+<g id="verify-approve" class="diagram-edge flow-control" data-source="verify" data-target="approve" data-kind="control"><path class="edge-path" d="M 264 426 L 328 426" marker-end="url(#arrow)"/>
 </g>
-<g id="approve-switch" class="diagram-edge flow-control" data-source="approve" data-target="switch" data-kind="control"><path class="edge-path" d="M 469 353.0 L 545 353.0" marker-end="url(#arrow)"/>
-<text class="guard" x="507" y="342" text-anchor="middle">[승인]</text>
+<g id="approve-switch" class="diagram-edge flow-control" data-source="approve" data-target="switch" data-kind="control"><path class="edge-path" d="M 476 426 L 540 426" marker-end="url(#arrow)"/>
+<text class="guard" x="508" y="415" text-anchor="middle">[승인]</text>
 </g>
-<g id="switch-retain" class="diagram-edge flow-control" data-source="switch" data-target="retain" data-kind="control"><path class="edge-path" d="M 693 353.0 L 769 353.0" marker-end="url(#arrow)"/>
+<g id="switch-retain" class="diagram-edge flow-control" data-source="switch" data-target="retain" data-kind="control"><path class="edge-path" d="M 692 426 L 756 426" marker-end="url(#arrow)"/>
 </g>
-<g id="retain-issue" class="diagram-edge flow-control" data-source="retain" data-target="issue" data-kind="control"><path class="edge-path" d="M 917 353.0 L 993 353.0" marker-end="url(#arrow)"/>
+<g id="retain-issue" class="diagram-edge flow-control" data-source="retain" data-target="issue" data-kind="control"><path class="edge-path" d="M 908 426 L 972 426" marker-end="url(#arrow)"/>
 </g>
-<g id="issue-close-end" class="diagram-edge flow-control" data-source="issue" data-target="close-end" data-kind="control"><path class="edge-path" d="M 1143 353.0 L 1219 353.0" marker-end="url(#arrow)"/>
-<text class="guard" x="1181" y="342" text-anchor="middle">[아니오]</text>
+<g id="issue-close-end" class="diagram-edge flow-control" data-source="issue" data-target="close-end" data-kind="control"><path class="edge-path" d="M 1120 426 L 1219 426" marker-end="url(#arrow)"/>
+<text class="guard" x="1169.5" y="415" text-anchor="middle">[아니오]</text>
 </g>
-<g id="issue-rollback-end" class="diagram-edge flow-control" data-source="issue" data-target="rollback-end" data-kind="control"><path class="edge-path" d="M 1068.0 387 L 1068.0 434" marker-end="url(#arrow)"/>
-<text class="guard" x="1102" y="416" text-anchor="middle">[예]</text>
+<g id="issue-rollback-end" class="diagram-edge flow-control" data-source="issue" data-target="rollback-end" data-kind="control"><path class="edge-path" d="M 1046 460 L 1046 506" marker-end="url(#arrow)"/>
+<text class="guard" x="1058" y="488" text-anchor="start">[예]</text>
 </g>
-<g id="approve-blue-end" class="diagram-edge flow-control" data-source="approve" data-target="rollback-end" data-kind="control"><path class="edge-path" d="M 411 387 L 411 427 Q 411 445 429 445 L 1057 445" marker-end="url(#arrow)"/>
-<text class="guard" x="690" y="429" text-anchor="middle">[미승인] 전환 보류</text>
+<g id="approve-blue-end" class="diagram-edge flow-control" data-source="approve" data-target="rollback-end" data-kind="control"><path class="edge-path" d="M 402 460 L 402 501 Q 402 517 418 517 L 1035 517" marker-end="url(#arrow)"/>
+<text class="guard" x="718.5" y="506" text-anchor="middle">[미승인] 전환 보류</text>
 </g>
-<g class="container-header header-lane theme-neutral" data-owner="lane-0" transform="translate(16 16)"><use class="component-icon" href="#tabler-code" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="laneLabel" x="44.0" y="32.0" text-anchor="start">개발</text></g>
-<g class="container-header header-lane theme-neutral" data-owner="lane-1" transform="translate(16 136)"><use class="component-icon" href="#tabler-git-branch" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="laneLabel" x="44.0" y="32.0" text-anchor="start">CI/CD</text></g>
-<g class="container-header header-lane theme-neutral" data-owner="lane-2" transform="translate(16 268)"><use class="component-icon" href="#tabler-user" x="16.0" y="16.0" width="20.0" height="20.0"/><text class="laneLabel" x="44.0" y="32.0" text-anchor="start">고객 검증 및 운영</text></g>
-<g id="start" class="diagram-node kind-initial theme-neutral" data-kind="initial" data-parent="lane-0" transform="translate(130.0 74.0)"><circle class="node-surface initial" cx="10.0" cy="10.0" r="10.0"/></g>
-<g id="request" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-0" transform="translate(195.0 61.0)"><rect class="node-surface action" width="180" height="46"/><text class="node-label" x="90.0" y="29.0" text-anchor="middle">요구사항 정리</text></g>
-<g id="push" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-0" transform="translate(420.0 61.0)"><rect class="node-surface action" width="180" height="46"/><text class="node-label" x="90.0" y="29.0" text-anchor="middle">수정 후 Push</text></g>
-<g id="build" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-1" transform="translate(505.0 187.0)"><rect class="node-surface action" width="190" height="46"/><text class="node-label" x="95.0" y="29.0" text-anchor="middle">빌드 및 테스트</text></g>
-<g id="deploy" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-1" transform="translate(748.0 187.0)"><rect class="node-surface action" width="144" height="46"/><text class="node-label" x="72.0" y="29.0" text-anchor="middle">배포</text></g>
-<g id="success" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-1" transform="translate(978.0 180.0)"><polygon class="node-surface decision" points="0,30.0 72.0,0 144,30.0 72.0,60"/><text class="node-label" x="72.0" y="36.0" text-anchor="middle">배포 성공?</text></g>
-<g id="fail-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-1" transform="translate(1221.0 199.0)"><circle class="node-surface final-ring" cx="11.0" cy="11.0" r="11.0"/><circle class="final-core" cx="11.0" cy="11.0" r="6.5"/></g>
-<g id="verify" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-2" transform="translate(49 330)"><rect class="node-surface action" width="228" height="46"/><use class="component-icon" href="#tabler-user-check" x="16.0" y="11.0" width="24.0" height="24.0"/><text class="node-label" x="130.0" y="29.0" text-anchor="middle">고객 실제 업무 검증</text></g>
-<g id="approve" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-2" transform="translate(353 319)"><polygon class="node-surface decision" points="0,34.0 58.0,0 116,34.0 58.0,68"/><text class="node-label" x="58.0" y="40.0" text-anchor="middle">승인?</text></g>
-<g id="switch" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-2" transform="translate(545 330)"><rect class="node-surface action" width="148" height="46"/><text class="node-label" x="74.0" y="29.0" text-anchor="middle">운영 전환</text></g>
-<g id="retain" class="diagram-node kind-action theme-blue" data-kind="action" data-parent="lane-2" transform="translate(769 330)"><rect class="node-surface action" width="148" height="46"/><text class="node-label" x="74.0" y="29.0" text-anchor="middle">48시간 유지</text></g>
-<g id="issue" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-2" transform="translate(993 319)"><polygon class="node-surface decision" points="0,34.0 75.0,0 150,34.0 75.0,68"/><text class="node-label" x="75.0" y="40.0" text-anchor="middle">문제 발생?</text></g>
-<g id="close-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-2" transform="translate(1219 342)"><circle class="node-surface final-ring" cx="11.0" cy="11.0" r="11.0"/><circle class="final-core" cx="11.0" cy="11.0" r="6.5"/></g>
-<g id="rollback-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-2" transform="translate(1057 434)"><circle class="node-surface final-ring" cx="11.0" cy="11.0" r="11.0"/><circle class="final-core" cx="11.0" cy="11.0" r="6.5"/></g>
-<g id="fail-end-label" class="diagram-annotation" data-owner="fail-end"><text class="endLabel" x="1232.0" y="240.0" text-anchor="middle">Blue 유지</text></g>
-<g id="close-end-label" class="diagram-annotation" data-owner="close-end"><text class="endLabel" x="1230.0" y="383.0" text-anchor="middle">Blue 종료</text></g>
-<g id="rollback-end-label" class="diagram-annotation" data-owner="rollback-end"><text class="endLabel" x="1068.0" y="475.0" text-anchor="middle">Blue 유지 / 복귀</text></g>
-<g id="deploy-environment" class="diagram-annotation" data-owner="deploy"><text class="meta" x="820" y="180" text-anchor="middle">«green»</text></g>
-<g id="retain-environment" class="diagram-annotation" data-owner="retain"><text class="meta" x="843" y="323" text-anchor="middle">«blue»</text></g>
-<g id="verify-environment" class="diagram-annotation" data-owner="verify"><text class="meta" x="163.0" y="395" text-anchor="middle">«green»</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="lane-0" transform="translate(16 16)"><use class="component-icon" href="#tabler-code" x="16" y="16" width="20" height="20"/><text class="laneLabel" x="44" y="32" text-anchor="start">개발</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="lane-1" transform="translate(16 142)"><use class="component-icon" href="#tabler-git-branch" x="16" y="16" width="20" height="20"/><text class="laneLabel" x="44" y="32" text-anchor="start">CI/CD</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="lane-2" transform="translate(16 326)"><use class="component-icon" href="#tabler-user" x="16" y="16" width="20" height="20"/><text class="laneLabel" x="44" y="32" text-anchor="start">고객 검증 및 운영</text></g>
+<g id="start" class="diagram-node kind-initial theme-neutral" data-kind="initial" data-parent="lane-0" transform="translate(67 76)"><circle class="node-surface initial" cx="11" cy="11" r="11"/></g>
+<g id="request" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-0" transform="translate(188 64)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">요구사항 정리</text></g>
+<g id="push" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-0" transform="translate(404 64)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">수정 후 Push</text></g>
+<g id="build" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="lane-1" transform="translate(540 219)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">빌드 및 테스트</text></g>
+<g id="deploy" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-1" transform="translate(756 219)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">배포</text></g>
+<g id="success" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-1" transform="translate(972 208)"><polygon class="node-surface decision" points="0,34 74,0 148,34 74,68"/><text class="node-label" x="74" y="40" text-anchor="middle">배포 성공?</text></g>
+<g id="fail-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-1" transform="translate(1219 231)"><circle class="node-surface final-ring" cx="11" cy="11" r="11"/><circle class="final-core" cx="11" cy="11" r="6.6"/></g>
+<g id="verify" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-2" transform="translate(32 403)"><rect class="node-surface action" width="232" height="46"/><use class="component-icon" href="#tabler-user-check" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">고객 실제 업무 검증</text></g>
+<g id="approve" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-2" transform="translate(328 392)"><polygon class="node-surface decision" points="0,34 74,0 148,34 74,68"/><text class="node-label" x="74" y="40" text-anchor="middle">승인?</text></g>
+<g id="switch" class="diagram-node kind-action theme-green" data-kind="action" data-parent="lane-2" transform="translate(540 403)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">운영 전환</text></g>
+<g id="retain" class="diagram-node kind-action theme-blue" data-kind="action" data-parent="lane-2" transform="translate(756 403)"><rect class="node-surface action" width="152" height="46"/><text class="node-label" x="76" y="29" text-anchor="middle">48시간 유지</text></g>
+<g id="issue" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="lane-2" transform="translate(972 392)"><polygon class="node-surface decision" points="0,34 74,0 148,34 74,68"/><text class="node-label" x="74" y="40" text-anchor="middle">문제 발생?</text></g>
+<g id="close-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-2" transform="translate(1219 415)"><circle class="node-surface final-ring" cx="11" cy="11" r="11"/><circle class="final-core" cx="11" cy="11" r="6.6"/></g>
+<g id="rollback-end" class="diagram-node kind-final theme-neutral" data-kind="final" data-parent="lane-2" transform="translate(1035 506)"><circle class="node-surface final-ring" cx="11" cy="11" r="11"/><circle class="final-core" cx="11" cy="11" r="6.6"/></g>
+<g id="fail-end-label" class="diagram-annotation" data-owner="fail-end"><text class="endLabel" x="1230" y="272" text-anchor="middle">Blue 유지</text></g>
+<g id="close-end-label" class="diagram-annotation" data-owner="close-end"><text class="endLabel" x="1230" y="456" text-anchor="middle">Blue 종료</text></g>
+<g id="rollback-end-label" class="diagram-annotation" data-owner="rollback-end"><text class="endLabel" x="1046" y="547" text-anchor="middle">Blue 유지 / 복귀</text></g>
+<g id="deploy-environment" class="diagram-annotation" data-owner="deploy"><text class="meta" x="832" y="209" text-anchor="middle">«green»</text></g>
+<g id="retain-environment" class="diagram-annotation" data-owner="retain"><text class="meta" x="832" y="393" text-anchor="middle">«blue»</text></g>
+<g id="verify-environment" class="diagram-annotation" data-owner="verify"><text class="meta" x="148" y="468" text-anchor="middle">«green»</text></g>
 </svg>

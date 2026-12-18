@@ -679,6 +679,30 @@
       "visualPages": [
         4
       ]
+    },
+    "DIAGRAM-SYSTEM-V10-001": {
+      "changeType": "shared-diagram-design-and-independent-verification",
+      "allowedFiles": [
+        "assets/oms-deployment-v43.svg",
+        "assets/oms-infrastructure-v43.svg",
+        "diagrams/README.md",
+        "diagrams/contract.json",
+        "diagrams/definitions/aws.json",
+        "diagrams/definitions/cicd.json",
+        "diagrams/diagram.css",
+        "diagrams/icons/LICENSE",
+        "diagrams/icons/tabler-symbols.svg",
+        "diagrams/render.py",
+        "guard/legacy-diagrams.json",
+        "scripts/diagram_guard.py",
+        ".github/workflows/portfolio-guard.yml",
+        "guard/portfolio-claims.json",
+        "PORTFOLIO_GUARD.md"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
+      ]
     }
   }
 }

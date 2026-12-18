@@ -1,0 +1,454 @@
+{
+  "id": "cicd",
+  "nodes": [
+    {
+      "id": "lane-0",
+      "kind": "partition",
+      "style": "lane",
+      "label": "개발",
+      "icon": "tabler-code"
+    },
+    {
+      "id": "lane-1",
+      "kind": "partition",
+      "style": "lane",
+      "label": "CI/CD",
+      "icon": "tabler-git-branch"
+    },
+    {
+      "id": "lane-2",
+      "kind": "partition",
+      "style": "lane",
+      "label": "고객 검증 및 운영",
+      "icon": "tabler-user"
+    },
+    {
+      "id": "start",
+      "kind": "initial",
+      "style": "initial",
+      "theme": "neutral",
+      "label": "",
+      "parent": "lane-0",
+      "icon": "",
+      "size": "terminal"
+    },
+    {
+      "id": "request",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "요구사항 정리",
+      "parent": "lane-0",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "push",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "수정 후 Push",
+      "parent": "lane-0",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "build",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "label": "빌드 및 테스트",
+      "parent": "lane-1",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "deploy",
+      "kind": "action",
+      "style": "action",
+      "theme": "green",
+      "label": "배포",
+      "parent": "lane-1",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "success",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "배포 성공?",
+      "parent": "lane-1",
+      "icon": "",
+      "size": "decision"
+    },
+    {
+      "id": "fail-end",
+      "kind": "final",
+      "style": "final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "lane-1",
+      "icon": "",
+      "size": "terminal"
+    },
+    {
+      "id": "verify",
+      "kind": "action",
+      "style": "action",
+      "theme": "green",
+      "label": "고객 실제 업무 검증",
+      "parent": "lane-2",
+      "icon": "tabler-user-check",
+      "size": "wide"
+    },
+    {
+      "id": "approve",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "승인?",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "decision"
+    },
+    {
+      "id": "switch",
+      "kind": "action",
+      "style": "action",
+      "theme": "green",
+      "label": "운영 전환",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "retain",
+      "kind": "action",
+      "style": "action",
+      "theme": "blue",
+      "label": "48시간 유지",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "action"
+    },
+    {
+      "id": "issue",
+      "kind": "decision",
+      "style": "decision",
+      "theme": "neutral",
+      "label": "문제 발생?",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "decision"
+    },
+    {
+      "id": "close-end",
+      "kind": "final",
+      "style": "final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "terminal"
+    },
+    {
+      "id": "rollback-end",
+      "kind": "final",
+      "style": "final",
+      "theme": "neutral",
+      "label": "",
+      "parent": "lane-2",
+      "icon": "",
+      "size": "terminal"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-request",
+      "source": "start",
+      "target": "request",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "request-push",
+      "source": "request",
+      "target": "push",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "push-build",
+      "source": "push",
+      "target": "build",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "curve": [
+        [
+          0,
+          45.0
+        ],
+        [
+          0,
+          -41.0
+        ]
+      ],
+      "route": "curve"
+    },
+    {
+      "id": "build-deploy",
+      "source": "build",
+      "target": "deploy",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "deploy-success",
+      "source": "deploy",
+      "target": "success",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "success-fail-end",
+      "source": "success",
+      "target": "fail-end",
+      "flow": "control",
+      "arrow": true,
+      "label": "[실패]",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "success-verify",
+      "source": "success",
+      "target": "verify",
+      "flow": "control",
+      "arrow": true,
+      "label": "[성공]",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "return"
+    },
+    {
+      "id": "verify-approve",
+      "source": "verify",
+      "target": "approve",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "approve-switch",
+      "source": "approve",
+      "target": "switch",
+      "flow": "control",
+      "arrow": true,
+      "label": "[승인]",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "switch-retain",
+      "source": "switch",
+      "target": "retain",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "retain-issue",
+      "source": "retain",
+      "target": "issue",
+      "flow": "control",
+      "arrow": true,
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "issue-close-end",
+      "source": "issue",
+      "target": "close-end",
+      "flow": "control",
+      "arrow": true,
+      "label": "[아니오]",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "route": "line"
+    },
+    {
+      "id": "issue-rollback-end",
+      "source": "issue",
+      "target": "rollback-end",
+      "flow": "control",
+      "arrow": true,
+      "label": "[예]",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "route": "line"
+    },
+    {
+      "id": "approve-blue-end",
+      "source": "approve",
+      "target": "rollback-end",
+      "flow": "control",
+      "arrow": true,
+      "label": "[미승인] 전환 보류",
+      "sourceSide": "bottom",
+      "targetSide": "left",
+      "route": "elbow"
+    }
+  ],
+  "annotations": [
+    {
+      "id": "fail-end-label",
+      "owner": "fail-end",
+      "text": "Blue 유지",
+      "className": "endLabel",
+      "position": "below"
+    },
+    {
+      "id": "close-end-label",
+      "owner": "close-end",
+      "text": "Blue 종료",
+      "className": "endLabel",
+      "position": "below"
+    },
+    {
+      "id": "rollback-end-label",
+      "owner": "rollback-end",
+      "text": "Blue 유지 / 복귀",
+      "className": "endLabel",
+      "position": "below"
+    },
+    {
+      "id": "deploy-environment",
+      "owner": "deploy",
+      "text": "«green»",
+      "className": "meta",
+      "position": "above"
+    },
+    {
+      "id": "retain-environment",
+      "owner": "retain",
+      "text": "«blue»",
+      "className": "meta",
+      "position": "above"
+    },
+    {
+      "id": "verify-environment",
+      "owner": "verify",
+      "text": "«green»",
+      "className": "meta",
+      "position": "below"
+    }
+  ],
+  "asset": "assets/oms-deployment-v43.svg",
+  "title": "OMS 배포 흐름",
+  "layout": {
+    "layout": "column",
+    "items": [
+      {
+        "node": "lane-0",
+        "content": {
+          "layout": "row",
+          "items": [
+            "start",
+            "request",
+            "push"
+          ],
+          "gap": "flow",
+          "flow": false
+        },
+        "stretch": true
+      },
+      {
+        "node": "lane-1",
+        "content": {
+          "layout": "row",
+          "items": [
+            "build",
+            "deploy",
+            "success",
+            "fail-end"
+          ],
+          "gap": "flow",
+          "align": "end",
+          "flow": true
+        },
+        "stretch": true
+      },
+      {
+        "node": "lane-2",
+        "content": {
+          "layout": "column",
+          "items": [
+            {
+              "layout": "row",
+              "items": [
+                "verify",
+                "approve",
+                "switch",
+                "retain",
+                "issue",
+                "close-end"
+              ],
+              "gap": "flow",
+              "flow": true
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "wide"
+                },
+                {
+                  "slot": "decision"
+                },
+                {
+                  "slot": "action"
+                },
+                {
+                  "slot": "action"
+                },
+                {
+                  "node": "rollback-end",
+                  "slotSize": "decision"
+                },
+                {
+                  "slot": "terminal"
+                }
+              ],
+              "align": "center",
+              "branch": true,
+              "gap": "flow"
+            }
+          ]
+        },
+        "stretch": true
+      }
+    ]
+  }
+}

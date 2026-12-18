@@ -1,0 +1,203 @@
+"""Independent static and rendered design checks. No renderer imports.
+Checks the managed SVG artifacts, not the generator's calculated coordinates.
+"""
+import argparse, json, re, shutil, subprocess, xml.etree.ElementTree as ET
+from pathlib import Path
+from html.parser import HTMLParser
+
+ROOT=Path(__file__).resolve().parents[1]
+NS='{http://www.w3.org/2000/svg}'
+ET.register_namespace('',NS[1:-1])
+CSS=(ROOT/'diagrams/diagram.css').read_text()
+C=json.loads((ROOT/'diagrams/contract.json').read_text())
+ICONS={e.get('id'):e for e in ET.parse(ROOT/'diagrams/icons/tabler-symbols.svg').getroot()}
+
+def check(ok,code,detail=''):
+    if not ok:raise ValueError(f'{code}: {detail}')
+
+def tag(e):return e.tag.removeprefix(NS)
+def same(a,b):return a.tag==b.tag and a.attrib==b.attrib and (a.text or '').strip()==(b.text or '').strip() and len(a)==len(b) and all(same(x,y) for x,y in zip(a,b))
+
+def static(svg):
+    root=ET.fromstring(svg);check(tag(root)=='svg','ROOT')
+    defs=root.findall(NS+'defs');check(len(defs)==1,'DEFS')
+    styles=root.findall('.//'+NS+'style');check(len(styles)==1 and styles[0] in list(defs[0]) and styles[0].text==CSS,'CSS_SOURCE')
+    # All painted elements must use an approved role and may carry geometry only.
+    def attrs(e,names):check(set(e.attrib)<=set(names.split()),'ATTR',f'{tag(e)} {e.attrib}')
+    def cls(e):return set(e.get('class','').split())
+    attrs(root,'width height viewBox role aria-label')
+    attrs(defs[0],'');attrs(styles[0],'')
+    marker=ET.fromstring(f'<marker xmlns="{NS[1:-1]}" id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker>')
+    markers=defs[0].findall(NS+'marker');check(len(markers)==1 and same(markers[0],marker),'MARKER')
+    seen_icons=set()
+    for e in defs[0]:
+        if tag(e)=='symbol':
+            id=e.get('id');check(id in ICONS and id not in seen_icons and same(e,ICONS[id]),'ICON_SOURCE',id);seen_icons.add(id)
+        else:check(tag(e) in ('style','marker'),'DEFS_ROLE',tag(e))
+    groups={};header_owners=[];annotations=[];edge_groups=[];paper=0
+    themes={'theme-'+s for s in C['themes']}
+    for g in root:
+        if tag(g)=='defs':continue
+        if tag(g)=='rect':
+            attrs(g,'class width height');check(cls(g)=={'diagram-paper'},'PAPER');paper+=1;continue
+        check(tag(g)=='g','GROUP',tag(g));classes=cls(g);kind=g.get('data-kind');id=g.get('id');owner=g.get('data-owner')
+        if 'diagram-container' in classes or 'diagram-node' in classes:
+            attrs(g,'id class data-kind data-parent transform');check(id and id not in groups and kind in C['types'],'NODE',id)
+            container=kind in ('container','partition');base={'diagram-container' if container else 'diagram-node','kind-'+kind};allowed=base|themes|({'layout-fit','layout-stretch'} if container else set())
+            check(base<=classes<=allowed and len(classes&themes)==1 and (not container or len(classes&{'layout-fit','layout-stretch'})==1),'NODE_CLASS',id)
+            surface='container-surface' if container else 'node-surface';surfaces=[e for e in g if surface in cls(e)]
+            check(len(surfaces)==1,'SURFACE',id);s=surfaces[0]
+            variants=C['types'][kind] if kind!='final' else ['final-ring'];check(cls(s)-{surface} in [{v} for v in variants],'SURFACE_CLASS',id)
+            expected_tag='circle' if kind in ('initial','final') else 'polygon' if kind=='decision' else 'rect'
+            check(tag(s)==expected_tag,'SURFACE_TYPE',id);groups[id]=g
+            labels=[e for e in g if cls(e)=={'node-label'}]
+            check(len(labels)==(0 if container or kind in ('initial','final') else 1),'LABEL',id)
+            expected_children={surface} if container else {surface,'final-core'} if kind=='final' else {surface} if kind=='initial' else {surface,'node-label'} if kind=='decision' else {surface,'node-label','node-meta','component-icon'}
+            if kind=='final':check(sum(cls(e)=={'final-core'} for e in g)==1,'FINAL_CORE',id)
+            check(all(cls(e)&expected_children for e in g),'NODE_CHILD',id)
+        elif 'container-header' in classes:
+            attrs(g,'class data-owner transform');check(len(classes)==3 and len(classes&themes)==1 and len(classes&{'header-'+v for k in ('container','partition') for v in C['types'][k]})==1,'HEADER_CLASS',owner);header_owners.append(owner)
+            check(sum(cls(e) in ({'head'},{'laneLabel'}) for e in g)==1 and all(cls(e) in ({'head'},{'laneLabel'},{'meta'},{'component-icon'}) for e in g),'HEADER_CHILD',owner)
+        elif 'diagram-edge' in classes:
+            attrs(g,'id class data-source data-target data-kind');check(kind in C['flows'] and classes=={'diagram-edge','flow-'+kind},'EDGE_CLASS',id)
+            check(sum(cls(e)=={'edge-path'} for e in g)==1 and all(cls(e) in ({'edge-path'},{'guard'}) for e in g),'EDGE_CHILD',id);edge_groups.append(g)
+        elif 'diagram-annotation' in classes:
+            attrs(g,'id class data-owner');check(classes=={'diagram-annotation'} and len(g)==1 and g[0].get('class') in C['annotations'],'ANNOTATION',id);annotations.append(g)
+        else:check(False,'GROUP_CLASS',classes)
+        for e in g:
+            t=tag(e);c=cls(e)
+            if t=='rect':attrs(e,'class width height x y')
+            elif t=='circle':attrs(e,'class cx cy r');check(c in ({'node-surface','initial'},{'node-surface','final-ring'},{'final-core'}),'CIRCLE_CLASS',id)
+            elif t=='polygon':attrs(e,'class points');check(c=={'node-surface','decision'},'POLYGON_CLASS',id)
+            elif t=='text':attrs(e,'class x y text-anchor');check(e.get('class') in ['head','laneLabel','node-label','node-meta','guard','meta']+C['annotations'],'TEXT_CLASS',id)
+            elif t=='use':attrs(e,'class href x y width height');check(c=={'component-icon'} and e.get('href','').removeprefix('#') in seen_icons and e.get('href','').startswith('#'),'ICON_REF',id)
+            elif t=='path':attrs(e,'class d marker-end');check(c=={'edge-path'} and e.get('marker-end') in (None,'url(#arrow)'),'PATH_CLASS',id)
+            else:check(False,'ELEMENT',t)
+            check(len(e)==0,'NESTED_ELEMENT',t)
+    check(paper==1,'PAPER_COUNT');check(sorted(header_owners)==sorted(k for k,g in groups.items() if 'diagram-container' in cls(g)),'HEADER_OWNER')
+    allids=[e.get('id') for e in root.iter() if e.get('id')];check(len(allids)==len(set(allids)),'DUPLICATE_ID')
+    for k,g in groups.items():check(not g.get('data-parent') or g.get('data-parent') in groups and 'diagram-container' in cls(groups[g.get('data-parent')]),'PARENT',k)
+    for g in edge_groups:check(g.get('data-source') in groups and g.get('data-target') in groups,'EDGE_ENDPOINT',g.get('id'))
+    for g in annotations:check(g.get('data-owner') in groups or g.get('data-owner') in {e.get('id') for e in edge_groups},'ANNOTATION_OWNER',g.get('id'))
+
+MEASURE='''() => {
+ const svg=document.querySelector('svg'), inv=svg.getScreenCTM().inverse();
+ const point=(e,x,y)=>new DOMPoint(x,y).matrixTransform(e.getScreenCTM()).matrixTransform(inv);
+ const box=e=>{const b=e.getBBox(), p=[point(e,b.x,b.y),point(e,b.x+b.width,b.y),point(e,b.x,b.y+b.height),point(e,b.x+b.width,b.y+b.height)];return [Math.min(...p.map(v=>v.x)),Math.min(...p.map(v=>v.y)),Math.max(...p.map(v=>v.x)),Math.max(...p.map(v=>v.y))]};
+ const nodes=[...svg.querySelectorAll('.diagram-node,.diagram-container')].map(e=>({id:e.id,parent:e.dataset.parent,kind:e.dataset.kind,fit:e.classList.contains('layout-fit'),container:e.classList.contains('diagram-container'),box:box(e.querySelector('.node-surface,.container-surface'))}));
+ const texts=[...svg.querySelectorAll('text')].map(e=>({text:e.textContent,owner:e.parentElement.dataset.owner||e.parentElement.id,header:e.parentElement.classList.contains('container-header'),annotation:e.parentElement.classList.contains('diagram-annotation'),edge:e.parentElement.classList.contains('diagram-edge'),role:e.getAttribute('class'),font:parseFloat(getComputedStyle(e).fontSize),box:box(e)}));
+ const icons=[...svg.querySelectorAll('use')].map(e=>({owner:e.parentElement.dataset.owner||e.parentElement.id,box:box(e)}));
+ const paths=[...svg.querySelectorAll('.diagram-edge')].map(g=>{const p=g.querySelector('path'),l=p.getTotalLength();return {id:g.id,source:g.dataset.source,target:g.dataset.target,points:Array.from({length:Math.max(2,Math.ceil(l/2)+1)},(_,i)=>{const q=p.getPointAtLength(l*i/(Math.max(2,Math.ceil(l/2)+1)-1)),v=point(p,q.x,q.y);return [v.x,v.y]})}});
+ return {nodes,texts,icons,paths,view:[svg.viewBox.baseVal.x,svg.viewBox.baseVal.y,svg.viewBox.baseVal.x+svg.viewBox.baseVal.width,svg.viewBox.baseVal.y+svg.viewBox.baseVal.height]};
+}'''
+
+def rendered(page,svg):
+    page.set_content('<style>body{margin:0}</style>'+svg);page.evaluate('document.fonts.ready');m=page.evaluate(MEASURE)
+    # Read authoritative CSS independently, never the generated layout or renderer helpers.
+    tok={k:float(v) for k,v in re.findall(r'--([\w-]+):\s*([\d.]+)px;',CSS)};pad=tok['padding'];top=pad+tok['header-icon']+tok['header-content-gap'];tol=C['paddingTolerance']
+    ns={n['id']:n for n in m['nodes']};leaves=[n for n in ns.values() if not n['container']]
+    def contains(b,a,margin=0):return b[0]+margin-tol<=a[0] and b[1]+margin-tol<=a[1] and b[2]-margin+tol>=a[2] and b[3]-margin+tol>=a[3]
+    def overlap(a,b):return min(a[2],b[2])-max(a[0],b[0])>tol and min(a[3],b[3])-max(a[1],b[1])>tol
+    def inside(p,b):return b[0]+tol<p[0]<b[2]-tol and b[1]+tol<p[1]<b[3]-tol
+    checks=0
+    for n in ns.values():
+        b=n['box'];check(contains(m['view'],b),'VIEW_OVERFLOW',n['id'])
+        if n['parent']:check(contains(ns[n['parent']]['box'],b,pad),'PARENT_PADDING',n['id'])
+        children=[c['box'] for c in ns.values() if c['parent']==n['id']]
+        if n['container'] and children:
+            union=[min(c[0] for c in children),min(c[1] for c in children),max(c[2] for c in children),max(c[3] for c in children)]
+            actual=[union[0]-b[0],union[1]-b[1],b[2]-union[2],b[3]-union[3]];expected=[pad,top,pad,pad]
+            check(all(a>=e-tol for a,e in zip(actual,expected)),'CONTENT_PADDING',f'{n["id"]}: {actual}')
+            if n['fit']:check(all(abs(a-e)<=tol for a,e in zip(actual,expected)),'FIT_PADDING',f'{n["id"]}: {actual} != {expected}')
+            checks+=1
+    for i,n in enumerate(leaves):
+        for q in leaves[i+1:]:check(not overlap(n['box'],q['box']),'NODE_OVERLAP',f'{n["id"]}/{q["id"]}')
+    for i,t in enumerate(m['texts']):
+        check(contains(m['view'],t['box']),'TEXT_VIEW',t['text'])
+        role=t['role'].split()[0];font_token={'head':'font-header','laneLabel':'font-header','node-label':'font-node','node-meta':'font-meta','meta':'font-meta','guard':'font-edge','endLabel':'font-edge','edgeText':'font-edge'}[role]
+        check(abs(t['font']-tok[font_token])<.1,'FONT_ROLE',t['text'])
+        if not t['annotation'] and t['owner'] in ns:
+            b=ns[t['owner']]['box'];check(contains(b,t['box']),'TEXT_CLIP',t['text'])
+            if ns[t['owner']]['kind'] in ('component','action'):
+                check(t['box'][0]>=b[0]+tok['node-padding']-tol and t['box'][2]<=b[2]-tok['node-padding']+tol,'NODE_CONTENT_PADDING',t['text'])
+        if t['annotation'] and t['owner'] in ns and ns[t['owner']]['parent']:
+            check(contains(ns[ns[t['owner']]['parent']]['box'],t['box']),'ANNOTATION_CLIP',t['text'])
+        for q in m['texts'][i+1:]:check(not overlap(t['box'],q['box']),'TEXT_OVERLAP',f'{t["text"]}/{q["text"]}')
+    for i in m['icons']:
+        check(i['owner'] in ns and contains(ns[i['owner']]['box'],i['box']),'ICON_CLIP',i['owner'])
+        for t in m['texts']:
+            if i['owner']==t['owner'] and not t['annotation']:check(not overlap(i['box'],t['box']),'ICON_TEXT_OVERLAP',t['text'])
+    for e in m['paths']:
+        for p,id in [(e['points'][0],e['source']),(e['points'][-1],e['target'])]:
+            a,b,c,d=ns[id]['box'];check(a-tol<=p[0]<=c+tol and b-tol<=p[1]<=d+tol and min(abs(p[0]-a),abs(p[0]-c),abs(p[1]-b),abs(p[1]-d))<=tol,'PORT',f'{e["id"]}/{id}')
+        for n in leaves:
+            if n['id'] not in (e['source'],e['target']):check(not any(inside(p,n['box']) for p in e['points']),'EDGE_NODE',f'{e["id"]}/{n["id"]}')
+        for t in m['texts']:
+            if not t['header'] and t['owner'] not in (e['id'],e['source'],e['target']):check(not any(inside(p,t['box']) for p in e['points']),'EDGE_TEXT',f'{e["id"]}/{t["text"]}')
+    return {'containers':checks,'ports':len(m['paths'])*2,'texts':len(m['texts']),'nodes':len(ns)}
+
+class Images(HTMLParser):
+    def __init__(self):super().__init__();self.svg=set()
+    def handle_starttag(self,tag,attrs):
+        s=dict(attrs).get('src','')
+        if tag=='img' and s.endswith('.svg'):self.svg.add(s)
+
+def inventory(base):
+    definitions=[json.loads(p.read_text()) for p in sorted((ROOT/'diagrams/definitions').glob('*.json'))];assets=[m['asset'] for m in definitions];check(len(assets)==len(set(assets)) and all(re.fullmatch(r'assets/[\w-]+\.svg',a) for a in assets),'MANAGED_ASSETS')
+    if (ROOT/'index.html').exists():
+        parser=Images();parser.feed((ROOT/'index.html').read_text());legacy=set(json.loads((ROOT/'guard/legacy-diagrams.json').read_text()))
+        check(not set(assets)&legacy and parser.svg==set(assets)|legacy,'INVENTORY',str(parser.svg-(set(assets)|legacy)))
+        if base and set(base)!={'0'}:
+            r=subprocess.run(['git','-C',str(ROOT),'show',base+':guard/legacy-diagrams.json'],capture_output=True,text=True)
+            if r.returncode==0:check(legacy<=set(json.loads(r.stdout)),'LEGACY_GROWTH')
+            else:
+                r=subprocess.run(['git','-C',str(ROOT),'show',base+':index.html'],capture_output=True,text=True,check=True);old=Images();old.feed(r.stdout);check(legacy<=old.svg,'LEGACY_BOOTSTRAP')
+    return assets
+
+def self_test(svg,page=None):
+    def label(r):return next(e for e in r.iter() if e.get('class')=='node-label')
+    mutations=[
+        ('CLASS',lambda r:label(r).set('class','custom-label'),{'LABEL'}),
+        ('INLINE',lambda r:label(r).set('style','font-size:3px'),{'ATTR'}),
+        ('MISSING',lambda r:label(r).attrib.pop('class'),{'LABEL'}),
+        ('PRESENTATION',lambda r:label(r).set('fill','red'),{'ATTR'}),
+        ('TOKEN',lambda r:label(r).set('style','--font-node:4px'),{'ATTR'}),
+        ('CSS',lambda r:setattr(r.find('.//'+NS+'style'),'text',CSS+'\n.fake{fill:red}'),{'CSS_SOURCE'}),
+        ('EXTRA_STYLE',lambda r:ET.SubElement(r,NS+'style'),{'CSS_SOURCE'})
+    ]
+    if page:
+        page.set_content(svg);page.evaluate('document.fonts.ready')
+        target=page.evaluate("""() => {const e=document.querySelector('.kind-component > .node-label,.kind-action > .node-label'), b=e.getBBox();return {id:e.parentElement.id,x:2+(e.getAttribute('text-anchor')==='middle'?b.width/2:0)} }""")
+        def padding(r):next(g for g in r if g.get('id')==target['id']).find(NS+'text').set('x',str(target['x']))
+        mutations += [
+            ('PARENT',lambda r:next(e for e in r.iter() if 'container-surface' in e.get('class','')).set('width','20'),{'PARENT_PADDING','CONTENT_PADDING'}),
+            ('PADDING_WITHOUT_OVERFLOW',padding,{'NODE_CONTENT_PADDING'}),
+            ('PORT',lambda r:next(e for e in r.iter() if e.get('class')=='edge-path').set('d','M 0 0 L 1 1'),{'PORT'})
+        ]
+        root=ET.fromstring(svg);fit=next((g for g in root if 'layout-fit' in g.get('class','') and g.get('data-parent')),None)
+        if fit is not None:
+            id=fit.get('id')
+            def slack(r):
+                g=next(g for g in r if g.get('id')==id);surface=g.find(NS+'rect');surface.set('width',str(float(surface.get('width'))+12))
+            mutations.append(('FIT_EXTRA_SPACE',slack,{'FIT_PADDING'}))
+    for name,mutate,expected in mutations:
+        r=ET.fromstring(svg);mutate(r);s=ET.tostring(r,encoding='unicode')
+        try:static(s);rendered(page,s) if page else None
+        except ValueError as exc:
+            check(str(exc).split(':',1)[0] in expected,'MUTATION_WRONG_REASON',f'{name}: {exc}')
+            print('REJECTED',name,str(exc)[:160]);continue
+        raise ValueError('mutation passed: '+name)
+
+def main():
+    ap=argparse.ArgumentParser();ap.add_argument('--base-sha');ap.add_argument('--render',action='store_true');ap.add_argument('--self-test',action='store_true');a=ap.parse_args();assets=inventory(a.base_sha)
+    if a.render:
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            chrome=next((shutil.which(v) for v in ('google-chrome','google-chrome-stable','chromium','chromium-browser') if shutil.which(v)),None);b=p.chromium.launch(executable_path=chrome,args=['--no-sandbox']);page=b.new_page(viewport={'width':2200,'height':1400})
+            for asset in assets:
+                svg=(ROOT/asset).read_text();static(svg);print('PASS',asset,rendered(page,svg));self_test(svg,page) if a.self_test else None
+            b.close()
+    else:
+        for asset in assets:
+            svg=(ROOT/asset).read_text();static(svg);print('PASS',asset);self_test(svg) if a.self_test else None
+if __name__=='__main__':main()

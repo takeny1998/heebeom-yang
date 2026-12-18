@@ -36,3 +36,11 @@ PR Gate는 검증 가능한 항목만 유지한다.
 - 검증: HTML heading/asset 참조, 자산 파일 존재, 페이지별 contentContract, commit contract, 페이지 수, 깨진 이미지, overflow, 허용된 변경 페이지, before/after 렌더 비교
 - 제외: SVG 내부 XML 구조, UML 타입 수, edge source/target, SVG 텍스트, 구조 digest, 아이콘 수, viewBox 해시 검증
 - SVG 내부 의미와 연결 관계는 CI 통과 조건으로 사용하지 않고 실제 렌더 및 설계 검토에서 판정한다.
+
+## 공통 도식 디자인 계약
+
+- 도식의 기술적 의미 및 유형별 노드 개수는 기존과 같이 수동 검토한다. 공통 디자인 시스템을 사용하는 SVG에 한해 클래스·표현 속성·공통 CSS 원본·생성 산출물과 실제 렌더 경계를 기계적으로 검문한다.
+- `diagrams/definitions/`는 수동 행·열 구성만 선언하고 CSS Flexbox로 배치한다. 개별 스타일 및 노드 절대 좌표는 정의에서 허용하지 않는다.
+- `scripts/diagram_guard.py`는 생성기와 독립적으로 최종 SVG를 검문한다. 정상 산출물과 고의 변형에 대한 검문은 동일한 코드로 실행한다.
+- `guard/legacy-diagrams.json`의 기존 7개 도식은 순차 이전 대상으로 관리한다. 신규 SVG 참조를 이 목록에 추가해 디자인 계약을 우회할 수 없다.
+- 기존 claims, self-test, render 및 final-gate에 공통 도식 검문을 통합하며 `diagrams/**` 변경도 CI 실행 조건에 포함한다. 세부 적용 범위와 실행법은 `diagrams/README.md`를 따른다.

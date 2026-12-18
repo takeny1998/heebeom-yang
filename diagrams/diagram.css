@@ -17,7 +17,7 @@
   --subnet-app-border: #91a9bb;
   --subnet-data-bg: #e9eeeb;
   --subnet-data-border: #97aaa0;
-  --font-sans: "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
   --font-node: 18px;
   --font-header: 18px;
@@ -32,6 +32,21 @@
   --radius: 9px;
   --radius-container: 12px;
   --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
   --header-icon: 20px;
   --node-icon: 24px;
   --node-padding: 12px;
@@ -113,3 +128,51 @@ text { font-family: var(--font-sans); fill: var(--color-ink); }
 .tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .theme-db .component-icon { color: var(--db-text); }
 .theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
