@@ -94,18 +94,18 @@
 </figure></section>
 <section aria-labelledby="oms-index-heading-5"><h3 id="oms-index-heading-5">개선 결과</h3>
 <ul><li>SQL 실행 시간 <strong>800ms → 20ms</strong>, 약 40배 개선.</li><li>주문관리 화면 주요 콘텐츠 표시 시간 <strong>2초 → 0.6초</strong>.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>03 / 09</span></footer></section><section data-page="4" id="oms-ha"><h2 id="title-oms-ha">변경과 장애에 모두 복구 가능한 운영 아키텍처</h2>
-<p class="operations-lead">주문 관리 시스템이지만 기업 내부 업무 대부분을 담당하는 풀필먼트 시스템에 가까웠기에, 지속적인 요구사항 변경에 대응하면서도 업무 연속성을 확보해야 했습니다.</p>
+<p class="operations-lead">주문 관리 시스템이지만 기업 내부 업무 대부분을 담당하는 풀필먼트 시스템에 가까웠기에, 업무 연속성 확보가 중요했습니다.</p>
 <section aria-labelledby="oms-ha-heading-1" class="case-section operations-change"><h3 id="oms-ha-heading-1">고객 검증을 통한 운영 전환</h3>
 <figure class="deployment-activity"><img alt="개발 변경부터 CI/CD, Green 배포, 고객 검증, 트래픽 전환과 Blue 복귀까지의 UML 활동도" src="assets/oms-deployment-v43.svg"/></figure>
-<p>이전 사내 수입검사 프로그램을 개발하고 운영하며 실제 사용 이후에도 요구사항이 계속 바뀌는 경험을 했습니다. 배포 자체의 실패뿐 아니라 요구사항을 잘못 이해해 다시 수정해야 하는 상황도 주요 운영 위험으로 판단했습니다. 이에 Blue-Green 배포를 적용하고, 실제 업무를 가장 잘 아는 고객의 검증을 운영 전환의 기준으로 삼았습니다.</p>
+<p>이전 개발 경험을 바탕으로 요구사항 변경을 주요 운영 위험으로 판단했습니다. 특히 업무 요구사항을 잘못 구현한 경우에도 고객이 운영 전환 전에 검증하고 수정할 수 있도록 Blue-Green 배포를 적용했습니다.</p>
 </section>
 <section aria-labelledby="oms-ha-heading-2" class="case-section operations-ha"><h3 id="oms-ha-heading-2">단일 AZ 장애에 대비한 고가용성 설계</h3>
 <figure class="ha-infra-compact"><img alt="OMS AWS 운영 인프라: 세 가용 영역, VPC, ALB, WAS, MariaDB, Redis Sentinel, MHA와 Overlay VIP" src="assets/oms-infrastructure-v43.svg"/></figure>
-<p>예상 트래픽과 제한된 예산을 고려해 컴퓨팅 자원을 나누어 배치하고, 단일 AZ 장애에 대응하는 것을 고가용성 목표로 설정했습니다.</p>
-<div class="operations-decisions"><section aria-labelledby="oms-ha-rdbms"><h4 id="oms-ha-rdbms">01 RDBMS</h4><p>DB 장애에 대응하기 위해 Failover를 구성했습니다. 현재 트래픽 규모에서는 쓰기 분산의 이점보다 정합성 유지와 장애 조정에 필요한 비용이 크다고 판단했습니다. AWS VPC의 VIP 이전 제약은 Overlay VIP와 라우팅 대상 전환으로 해결했습니다.</p></section><section aria-labelledby="oms-ha-redis"><h4 id="oms-ha-redis">02 Redis</h4><p>Redis 데이터 노드의 장애 전환을 구성했습니다. 장애 판정에 필요한 정족수를 확보하기 위해 데이터 복제본까지 추가할 필요는 없다고 판단했습니다.</p></section></div>
+<p>예상 트래픽과 제한된 예산을 고려해 단일 AZ 장애 대응을 목표로 설계했습니다.</p>
+<ul class="operations-decisions"><li><strong>01 RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. 특히 AWS의 SDN 환경을 고려해 라우팅 테이블의 대상 변경을 통한 Overlay VIP 전환을 구현했습니다.</li><li><strong>02 Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
 </section>
 <section aria-labelledby="oms-ha-heading-4" class="operations-result"><h3 id="oms-ha-heading-4">운영 결과</h3>
-<p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 UI/UX 색상 체계의 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응했습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>
+<p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>
 <section aria-labelledby="srs-overview-heading-1" class="project-intro"><h2 id="srs-overview-heading-1">시장 간 가격 비교와 회원별 수익 계산</h2>
 <p>거래 플랫폼마다 다른 상품번호와 사이즈를 연결해 구매시장과 판매시장의 가격을 비교합니다. <strong>시장 가격으로 공통 수익 기회를 판단한 뒤 회원별 혜택을 별도로 계산</strong>해 알림을 전달하는 구조를 설계했습니다.</p><ul><li><strong>개발 기간</strong> 2026.07 ~ 2026.10</li><li><strong>참여 인원</strong> 개발자 1명(본인), 도메인 전문가 1명</li><li><strong>담당 범위</strong> 백엔드, 수집기, 웹, 인프라 및 배포 자동화</li><li><strong>운영 현황</strong> 스테이징에서 최종 사용자 검증(베타) 진행 중, 참여 사용자 약 5~10명, 시장 데이터 일 약 3만 건 처리</li><li><strong>데모 저장소</strong> <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo" rel="noopener noreferrer">github.com/takeny1998/shoe-price-comparison-system-demo</a></li></ul><figure>
 <img alt="기존 포트폴리오의 서비스 화면 자료." src="assets/portfolio-01-transparent-phones.png"/>
