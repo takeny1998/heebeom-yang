@@ -1041,6 +1041,17 @@
       "visualPages": [
         8
       ]
+    },
+    "P08-RECALC-DIRECT-BEZIER-001": {
+      "changeType": "replace-detour-with-single-cubic-bezier-request-flow-and-adjust-arrow-label",
+      "allowedFiles": [
+        "assets/personalization-components-v69-restyled-v35.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        8
+      ]
     }
   }
 }

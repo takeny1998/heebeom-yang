@@ -293,8 +293,8 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-06" points="760.94117647,349.76470588 770.82352941,354.70588235 760.94117647,359.64705882" class="uml-dependency-marker" stroke-linecap="round"/>
 <g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="조건 구성 후 계산 요청" data-uml-type="InformationFlow" id="flow-07" data-source="part-cond" data-target="part-req" points="870.70588235,409.41176471 870.70588235,458.82352941" class="edge-path" stroke-dasharray="7 5"/></g>
 <polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-07" points="865.76470588,448.94117647 870.70588235,458.82352941 875.64705882,448.94117647" class="uml-dependency-marker" stroke-linecap="round"/>
-<g class="diagram-edge"><path data-geometry-role="complete" data-meaning="Member에서 Product 계산 요청" data-uml-type="InformationFlow" id="flow-08" data-source="part-req" data-target="part-calc" d="M 770.82352941 508.23529412 H 216 C 196.117749 508.23529412 180 524.353043 180 544.23529412 V 739.76470588 C 180 759.646957 196.117749 775.76470588 216 775.76470588 H 240.70588235" class="edge-path" stroke-dasharray="7 5"/></g>
-<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-08" points="230.82352941,770.82352941 240.70588235,775.76470588 230.82352941,780.70588235" class="uml-dependency-marker" stroke-linecap="round"/>
+<g class="diagram-edge"><path data-geometry-role="complete" data-meaning="Member에서 Product 계산 요청" data-uml-type="InformationFlow" id="flow-08" data-source="part-req" data-target="part-calc" d="M 770.82352941 508.23529412 C 565 508.23529412 672 742 468.70588235 742" class="edge-path" stroke-dasharray="7 5"/></g>
+<polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-08" points="478.58823529,737.05882353 468.70588235,742 478.58823529,746.94117647" class="uml-dependency-marker" stroke-linecap="round"/>
 <g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="정책에서 계산으로" data-uml-type="InformationFlow" id="flow-09" data-source="part-policy" data-target="part-calc" points="354.70588235,690.35294118 354.70588235,729.88235294" class="edge-path" stroke-dasharray="7 5"/></g>
 <polyline data-uml-type="InformationFlowArrowhead" id="flow-arrow-09" points="349.76470588,720 354.70588235,729.88235294 359.64705882,720" class="uml-dependency-marker" stroke-linecap="round"/>
 <g class="diagram-edge"><polyline data-geometry-role="complete" data-meaning="Product 계산 결과 Member 판정" data-uml-type="InformationFlow" id="flow-10" data-source="part-calc" data-target="part-judge" points="468.70588235,775.76470588 770.82352941,775.76470588" class="edge-path" stroke-dasharray="7 5"/></g>
@@ -335,7 +335,7 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 <text id="send-id" x="535.05882353" y="1034.11764706" class="meta">send: Sender</text>
 <g class="diagram-node theme-neutral"><text id="api-caption" x="249.17647059" y="988.23529412" class="node-label">DM 메시지 전송 API</text></g>
 <text id="api-id" x="249.17647059" y="1023.52941176" class="meta">api: MessageEndpoint</text>
-<text id="flow-label-request" x="597.17647059" y="494.11764706" class="edgeText">«flow» 계산 요청</text>
+<text id="flow-label-request" x="510" y="583" class="edgeText">«flow» 계산 요청</text>
 <text id="flow-label-profit" x="566.11764706" y="756" class="edgeText">«flow» 회원별 예상 수익</text>
 <text id="flow-legend" x="24.70588235" y="405.88235294" class="meta">점선 화살표 = «flow»</text>
 <path d="M17.64705882 276 H195.52941176 L208.23529412 288.70588235 V340.94117647 H17.64705882 Z" id="note-1" fill="var(--color-paper)" stroke="var(--color-rule-solid)" stroke-width="var(--stroke-default)"/>
