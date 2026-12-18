@@ -496,12 +496,12 @@
       "headings": {
         "h1": [],
         "h2": [
-          "AI 생성 동적 조회를 고정 SQL 계약으로 바꿔 준비 비용 감소"
+          "AI 생성 코드의 구조적 검토를 통한 DB 병목 개선"
         ],
         "h3": [
-          "실행 경계와 모듈 컨벤션을 활용한 병목 추적",
+          "모듈 컨벤션을 활용한 병목 추적",
           "동적 쿼리 발견 및 SQL 최적화",
-          "고정 JPQL로 SQL 형상과 결과 귀속 단순화"
+          "개선 후 검증 결과"
         ],
         "h4": []
       },
@@ -511,7 +511,7 @@
       "semanticClaims": [
         {
           "id": "P09-SEM-001",
-          "statement": "AI 생성 코드를 모듈 책임과 의존 경계로 검토해 메시지 소비에서 실제 동적 SQL 생성 지점까지 병목을 좁히고 고정 JPQL을 선택한 판단을 설명한다."
+          "statement": "AI 생성 코드의 변경 영향 범위를 통제하기 위한 DDD·헥사고날 기반 모듈 컨벤션으로 DB 과부하 경로를 좁히고 조회 전략을 변경한 사례 및 후속 실행 관측을 설명한다."
         }
       ],
       "contentContract": {
@@ -525,17 +525,18 @@
             "id": "P09-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "AI가 DB 왕복을 줄이려고",
-              "MariaDB CPU 관측 최고치가 369%에서 3.16%"
+              "코드 변경에 따른 부작용과 영향 범위를 통제",
+              "MariaDB CPU 사용률이 최대 369%",
+              "3.16% 이하"
             ]
           },
           {
             "id": "P09-DECISION-001",
             "role": "decision",
             "anchors": [
-              "모듈 컨벤션",
+              "서브모듈별 책임과 의존 관계",
               "SQL 생성 지점",
-              "세미 조인으로 변환되지 못하고",
+              "세미 조인으로 변환되지 못해",
               "식별 키별 고정 JPQL"
             ]
           },
@@ -543,9 +544,10 @@
             "id": "P09-RESULT-001",
             "role": "result",
             "anchors": [
-              "FirstMatch 세미 조인이 적용",
-              "34.824ms → 0.202ms",
-              "결과 재분류를 제거"
+              "FirstMatch 세미 조인으로 변환",
+              "상품 생성 요청 398건",
+              "총 2,029건",
+              "최고 23.96%"
             ]
           }
         ]
@@ -778,6 +780,17 @@
       "allowedFiles": [
         "index.html",
         "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
+    },
+    "P09-OPERATION-RESULT-001": {
+      "changeType": "ai-code-impact-and-operational-observation-narrative",
+      "allowedFiles": [
+        "index.html",
         "guard/portfolio-claims.json"
       ],
       "requiresVisualDiff": true,
