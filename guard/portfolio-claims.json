@@ -1,5 +1,5 @@
 {
-  "version": 4,
+  "version": 5,
   "global": {
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
@@ -11,7 +11,26 @@
         "id": "GLOBAL-SEM-001",
         "statement": "페이지 의미와 기술 서사는 CI가 추론하지 않는다. metadata에 선언하고 실제 diff와 렌더를 검토해 판정한다."
       }
-    ]
+    ],
+    "logicLedger": {
+      "reviewedAgainst": [
+        "붙여넣은 텍스트(1)(20261213-124128).txt",
+        "이력서_최종개정.pdf",
+        "포트폴리오_OMS_SRS_V38_최종_한글폰트.pdf"
+      ],
+      "scopePolicy": "현재 9쪽의 OMS·SRS 소재를 유지하고, 동일 사례의 문제·판단·결과 누락만 보완한다.",
+      "excludedMaterials": [
+        {
+          "id": "SMD-CASE",
+          "reason": "사용자 지시로 현재 포트폴리오 소재를 유지하므로 신규 사례로 추가하지 않는다."
+        },
+        {
+          "id": "OMS-EXCEL-MEMORY",
+          "reason": "사용자 지시로 현재 포트폴리오 소재를 유지하므로 신규 사례로 추가하지 않는다."
+        }
+      ],
+      "unresolved": []
+    }
   },
   "pages": {
     "1": {
@@ -34,7 +53,22 @@
           "id": "P01-SEM-001",
           "statement": "OMS 프로젝트의 실제 기업 시스템 성격, 단독 개발 범위, 운영 맥락을 소개한다."
         }
-      ]
+      ],
+      "contentContract": {
+        "requiredRoles": [
+          "context"
+        ],
+        "claims": [
+          {
+            "id": "P01-CONTEXT-001",
+            "role": "context",
+            "anchors": [
+              "기존 코드와 DB 없이 단독 구축",
+              "약 2년간 운영"
+            ]
+          }
+        ]
+      }
     },
     "2": {
       "headings": {
@@ -58,7 +92,7 @@
       "semanticClaims": [
         {
           "id": "P02-SEM-001",
-          "statement": "OMS 상품/옵션 연동에서 외부 원본 보존과 운영자 관리 전환의 판단을 설명한다."
+          "statement": "고객의 수동 연동 요구를 실제 특주 옵션 업무 문제로 재해석하고, 원본과 업무 분류의 생명주기를 분리한 판단을 설명한다."
         }
       ],
       "requiredSvgText": {
@@ -68,6 +102,42 @@
           "주문",
           "상품옵션",
           "주문옵션"
+        ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P02-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "기존 수동 상품 연동",
+              "특주 옵션",
+              "개발자 수정이 반복"
+            ]
+          },
+          {
+            "id": "P02-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "주문 당시 외부 옵션은 보존",
+              "신규 옵션은 자동 등록",
+              "발주·배송용 분류는 운영자가 관리"
+            ]
+          },
+          {
+            "id": "P02-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "7개에서 32개",
+              "약 2년간 개발자 사전 매핑 없이",
+              "약 50개 상품과 600개 옵션"
+            ]
+          }
         ]
       }
     },
@@ -105,6 +175,39 @@
           "루트",
           "내부 노드"
         ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P03-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "주문 약 4만 건 이관",
+              "전체 정렬",
+              "디스크 임시 입출력"
+            ]
+          },
+          {
+            "id": "P03-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "주문일시 선두 복합 인덱스"
+            ]
+          },
+          {
+            "id": "P03-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "800ms → 20ms",
+              "2초 → 0.6초"
+            ]
+          }
+        ]
       }
     },
     "4": {
@@ -125,7 +228,7 @@
       "semanticClaims": [
         {
           "id": "P04-SEM-001",
-          "statement": "OMS 운영 인프라와 고가용성 판단이 주제이며 CI/CD는 보조 배포 흐름으로만 다룬다."
+          "statement": "새벽 물류 업무의 연속성을 위해 DB 승격, 접속 경로, 세션, 배포 복귀를 하나의 HA 판단으로 설명한다."
         },
         {
           "id": "P04-SEM-002",
@@ -137,6 +240,42 @@
         "structureSha256": "f94d8dfe4f4b380bd0f16bdde8b3af5559bb55dc6c76bfdbb6a8ef1a18d822c9",
         "imageCount": 6,
         "viewBox": "0 0 1352 1383"
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P04-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "새벽 운송장 조회",
+              "ARP 기반 VIP 이전",
+              "AWS VPC에서 전환되지 않았습니다"
+            ]
+          },
+          {
+            "id": "P04-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "고정 Overlay VIP",
+              "VPC Route Table의 Active DB ENI 전환",
+              "Spring Session",
+              "48시간 유지"
+            ]
+          },
+          {
+            "id": "P04-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "약 2년간 운영",
+              "물류 업무 중단은 0건"
+            ]
+          }
+        ]
       }
     },
     "5": {
@@ -158,7 +297,23 @@
           "id": "P05-SEM-001",
           "statement": "SRS 프로젝트 범위와 시장 가격 비교, 회원별 수익 계산의 전체 문제를 소개한다."
         }
-      ]
+      ],
+      "contentContract": {
+        "requiredRoles": [
+          "context"
+        ],
+        "claims": [
+          {
+            "id": "P05-CONTEXT-001",
+            "role": "context",
+            "anchors": [
+              "시장 가격으로 공통 수익 기회를 판단",
+              "회원별 혜택을 별도로 계산",
+              "시장 데이터 일 약 3만 건 처리"
+            ]
+          }
+        ]
+      }
     },
     "6": {
       "headings": {
@@ -178,7 +333,7 @@
       "semanticClaims": [
         {
           "id": "P06-SEM-001",
-          "statement": "SRS의 초기 시장 연쇄 조회 문제와 회원별 처리 제약만 정의하고 7·8쪽의 해결안을 선행 결론으로 제시하지 않는다."
+          "statement": "초기 시장 연쇄 조회가 다른 시장의 수익 기회를 누락시키고 외부 지연·실패를 전파한 문제와 회원별 실패 전파 문제만 정의한다."
         }
       ],
       "requiredSvgText": {
@@ -265,6 +420,29 @@
             "id": "flow-failure-end",
             "source": "publish-failure",
             "target": "failure-final"
+          }
+        ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem"
+        ],
+        "claims": [
+          {
+            "id": "P06-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "다른 시장의 유효한 수익 기회를 놓칠 수 있었고",
+              "API 지연·실패",
+              "다음 시장의 탐색과 식별까지 지연"
+            ]
+          },
+          {
+            "id": "P06-PROBLEM-002",
+            "role": "problem",
+            "anchors": [
+              "한 회원의 실패가 다른 회원과 공통 결과까지 되돌릴 수 있습니다"
+            ]
           }
         ]
       }
@@ -437,6 +615,38 @@
             "target": "commit"
           }
         ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P07-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "늦게 끝난 과거 회차가 최신 가격을 덮는 문제"
+            ]
+          },
+          {
+            "id": "P07-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "자신이 반영한 상태만 조건부로 복원",
+              "수익 확정과 알림 요청 기록을 한 로컬 트랜잭션"
+            ]
+          },
+          {
+            "id": "P07-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "과거 작업 133건을 최종 승인에서 차단",
+              "유효하지 않은 수익 결과가 공개되는 경로를 막았습니다"
+            ]
+          }
+        ]
       }
     },
     "8": {
@@ -567,6 +777,38 @@
           "Member Outbox에서 Sender",
           "Member Sender에서 Discord API"
         ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P08-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "5,400가지 조합",
+              "Outbox 교착과 16개 처리 흐름 롤백"
+            ]
+          },
+          {
+            "id": "P08-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "RabbitMQ Fanout",
+              "회원별 확정과 실패 격리"
+            ]
+          },
+          {
+            "id": "P08-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "공통 수익 결과까지 되돌리는 경로를 제거했습니다"
+            ]
+          }
+        ]
       }
     },
     "9": {
@@ -583,60 +825,78 @@
         "h4": []
       },
       "assets": [
-        "assets/srs-module-hierarchy-readable-v32-clean.svg"
+        "assets/srs-sql-trace-v39.svg"
       ],
       "semanticClaims": [
         {
           "id": "P09-SEM-001",
-          "statement": "AI 생성 동적 SQL의 병목 추적과 고정 JPQL 선택을 모듈 구조와 SQL 근거로 설명한다."
+          "statement": "AI 생성 코드를 모듈 책임과 의존 경계로 검토해 메시지 소비에서 실제 동적 SQL 생성 지점까지 병목을 좁히고 고정 JPQL을 선택한 판단을 설명한다."
         }
       ],
       "requiredSvgText": {
-        "assets/srs-module-hierarchy-readable-v32-clean.svg": [
+        "assets/srs-sql-trace-v39.svg": [
           "product-messaging",
           "product-domain",
           "product-data-access",
-          "product-application-service",
-          "product-domain-core",
+          "ProductCreationRequest",
+          "KafkaListener",
+          "ProductMessageListener",
+          "ArticleResolutionRepositoryImpl",
           "ArticleRepositoryImpl",
           "findAllBoundChunk(keys)"
         ]
       },
       "diagramContract": {
-        "asset": "assets/srs-module-hierarchy-readable-v32-clean.svg",
+        "asset": "assets/srs-sql-trace-v39.svg",
         "requiredDataEdges": [
-          "listener_uses_mapper",
-          "listener_depends_input_port",
-          "input_impl_realizes_port",
-          "app_impl_to_mediated_junction",
-          "mediated_uses_output_port",
-          "mediated_uses_application_mapper",
-          "mediated_uses_domain_service",
-          "domain_impl_realizes_service",
-          "resolution_uses_article",
-          "repo_impl_realizes_port",
-          "repo_impl_uses_mapper",
-          "mapper_uses_entity"
+          "trace-listener-input",
+          "trace-input-resolution",
+          "trace-input-article",
+          "trace-article-sql"
         ],
         "allowedDataKinds": [
-          "dependency",
-          "realization",
-          "mediated"
+          "trace"
         ],
         "requiredDataNodes": [
           "listener",
-          "messaging_mapper",
-          "input_port",
-          "application_mapper",
-          "input_impl",
-          "output_port",
-          "domain_service",
-          "domain_impl",
-          "article",
-          "resolution",
-          "article_entity",
-          "data_mapper",
-          "repo_impl"
+          "input-port",
+          "resolution-repo",
+          "article-repo",
+          "sql-builder"
+        ]
+      },
+      "contentContract": {
+        "requiredRoles": [
+          "problem",
+          "decision",
+          "result"
+        ],
+        "claims": [
+          {
+            "id": "P09-PROBLEM-001",
+            "role": "problem",
+            "anchors": [
+              "AI가 DB 왕복을 줄이려고",
+              "MariaDB CPU 관측 최고치가 369%에서 3.16%"
+            ]
+          },
+          {
+            "id": "P09-DECISION-001",
+            "role": "decision",
+            "anchors": [
+              "모듈 책임과 의존 경계",
+              "ArticleRepositoryImpl.findAllBoundChunk()",
+              "가변 OR 조립을 제거하는 고정 JPQL"
+            ]
+          },
+          {
+            "id": "P09-RESULT-001",
+            "role": "result",
+            "anchors": [
+              "34.824ms에서 0.202ms",
+              "더 단순한 SQL 계약"
+            ]
+          }
         ]
       }
     }
@@ -681,6 +941,24 @@
       "requiresVisualDiff": false,
       "visualPolicy": "none",
       "visualPages": []
+    },
+    "CONTENT-V39-001": {
+      "changeType": "content-and-diagram-revision",
+      "allowedFiles": [
+        "index.html",
+        "assets/srs-sql-trace-v39.svg",
+        "guard/portfolio-claims.json",
+        "scripts/portfolio_guard.py",
+        "PORTFOLIO_GUARD.md"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        2,
+        4,
+        6,
+        7,
+        9
+      ]
     }
   }
 }

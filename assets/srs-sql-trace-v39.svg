@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="560" viewBox="0 0 1500 560" data-diagram-type="trace">
+  <title>상품 SQL 병목 추적 경로</title>
+  <desc>메시지 소비 경계에서 애플리케이션 입력 포트와 두 데이터 접근 구현을 확인하고 ArticleRepositoryImpl의 findAllBoundChunk까지 좁힌 조사 경로. 실선 화살표는 조사 순서를 나타내며 직접 호출 관계를 의미하지 않는다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 12" markerWidth="10" markerHeight="10" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M2 2 L10 6 L2 10" fill="none" stroke="#526d80" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1500" height="560" fill="#ffffff"/>
+
+  <g>
+    <rect x="25" y="45" width="330" height="395" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6"/>
+    <text x="48" y="86" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="27" font-weight="700">product-messaging</text>
+    <g data-node="listener">
+      <rect x="55" y="145" width="270" height="125" fill="#ffffff" stroke="#263b49" stroke-width="2.5"/>
+      <text x="78" y="181" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22">메시지 소비 경계</text>
+      <text x="78" y="220" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="23" font-weight="700">ProductCreationRequest</text>
+      <text x="78" y="251" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="23" font-weight="700">KafkaListener</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="390" y="45" width="355" height="395" fill="#f8fafb" stroke="#aabdc7" stroke-width="2.6"/>
+    <text x="413" y="86" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="27" font-weight="700">product-domain</text>
+    <text x="413" y="116" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="20">product-application-service</text>
+    <g data-node="input-port">
+      <rect x="430" y="155" width="275" height="115" fill="#ffffff" stroke="#263b49" stroke-width="2.5"/>
+      <text x="453" y="191" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22">입력 포트</text>
+      <text x="453" y="231" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="24" font-weight="700">ProductMessageListener</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="780" y="45" width="695" height="395" fill="#f1f5f8" stroke="#aabdc7" stroke-width="2.6"/>
+    <text x="803" y="86" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="27" font-weight="700">product-data-access</text>
+    <g data-node="resolution-repo">
+      <rect x="820" y="125" width="315" height="105" fill="#ffffff" stroke="#263b49" stroke-width="2.5"/>
+      <text x="844" y="161" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21">조회 구현 확인</text>
+      <text x="844" y="201" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22.5" font-weight="700">ArticleResolutionRepositoryImpl</text>
+    </g>
+    <g data-node="article-repo">
+      <rect x="820" y="270" width="315" height="105" fill="#ffffff" stroke="#263b49" stroke-width="2.5"/>
+      <text x="844" y="306" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21">조회 구현 확인</text>
+      <text x="844" y="346" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="23.5" font-weight="700">ArticleRepositoryImpl</text>
+    </g>
+    <g data-node="sql-builder">
+      <rect x="1175" y="270" width="260" height="105" fill="#fffaf4" stroke="#b7792f" stroke-width="3"/>
+      <text x="1198" y="306" fill="#9a6429" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="21">동적 SQL 생성 지점</text>
+      <text x="1198" y="346" fill="#20313e" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="22.5" font-weight="700">findAllBoundChunk(keys)</text>
+    </g>
+  </g>
+
+  <path d="M325 207 H430" fill="none" stroke="#526d80" stroke-width="2.8" marker-end="url(#arrow)" data-edge="trace-listener-input" data-kind="trace" data-source="listener" data-target="input-port"/>
+  <path d="M705 212 H770 V177 H820" fill="none" stroke="#526d80" stroke-width="2.8" marker-end="url(#arrow)" data-edge="trace-input-resolution" data-kind="trace" data-source="input-port" data-target="resolution-repo"/>
+  <path d="M705 212 H770 V322 H820" fill="none" stroke="#526d80" stroke-width="2.8" marker-end="url(#arrow)" data-edge="trace-input-article" data-kind="trace" data-source="input-port" data-target="article-repo"/>
+  <path d="M1135 322 H1175" fill="none" stroke="#b7792f" stroke-width="3" marker-end="url(#arrow)" data-edge="trace-article-sql" data-kind="trace" data-source="article-repo" data-target="sql-builder"/>
+
+  <text x="750" y="500" text-anchor="middle" fill="#526d80" font-family="Noto Sans CJK KR, Noto Sans KR, sans-serif" font-size="20">실선 화살표 = 병목 조사 경로 · 직접 호출 관계를 의미하지 않음</text>
+</svg>

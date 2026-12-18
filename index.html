@@ -6,7 +6,7 @@
 <section aria-labelledby="oms-overview-heading-2"><h2 id="oms-overview-heading-2">업무에서 출발한 설계 기준</h2>
 <ul><li>신제품이 출시될 때마다 개발자가 상품과 옵션 매핑을 수정하던 방식을 바꿔야 했습니다.</li>
 <li>과거 주문의 판매 옵션은 보존하되, 현재 발주에 쓰는 분류는 운영자가 바꿀 수 있어야 했습니다.</li>
-<li>새벽에도 배송 조회가 필요한 환경이어서, 사용자가 적어도 제한된 예산 안에서 장애 복구 경로를 마련했습니다.</li></ul></section><figure class="oms-hero-ui"><img alt="OMS 주문와 옵션 연동와 배송 조회의 실제 화면 목업. 원본 이미지를 흐림와 반투명 효과 없이 표시" src="assets/portfolio-06.png"/></figure><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h2 id="title-oms-model">개발자 사전 매핑을 운영자 직접 관리로 전환</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">업무 문제와 설계 판단</h3><p>판매 옵션이 달라질 때마다 개발자가 매핑을 수정했고, 외부 값을 발주 코드로 덮어쓰면 주문 당시의 의미를 잃었습니다. <strong>원본을 수정하는 대신 외부 입력과 업무 분류를 별도 생명주기로 관리</strong>하기로 판단했습니다.</p></section>
+<li>새벽에도 배송 조회가 필요한 환경이어서, 사용자가 적어도 제한된 예산 안에서 장애 복구 경로를 마련했습니다.</li></ul></section><figure class="oms-hero-ui"><img alt="OMS 주문와 옵션 연동와 배송 조회의 실제 화면 목업. 원본 이미지를 흐림와 반투명 효과 없이 표시" src="assets/portfolio-06.png"/></figure><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h2 id="title-oms-model">개발자 사전 매핑을 운영자 직접 관리로 전환</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">업무 문제와 설계 판단</h3><p>고객사는 기존 수동 상품 연동을 그대로 구현해 달라고 요청했지만, 실제 업무를 확인하니 <strong>매트리스의 특주 옵션과 신제품 변경 때마다 개발자 수정이 반복되는 것</strong>이 문제였습니다. 주문 당시 외부 옵션은 보존하고 신규 옵션은 자동 등록하며, 발주·배송용 분류는 운영자가 관리하는 별도 생명주기로 나눴습니다.</p></section>
 <section aria-labelledby="oms-model-actions-title" class="case-actions"><h3 id="oms-model-actions-title">핵심 실행</h3>
 <h4 id="oms-model-heading-1">1. 외부 원본 옵션 보존과 자동 등록</h4>
 <ul><li>외부 옵션명을 주문 당시의 값으로 저장하고 새 옵션은 상품별로 자동 등록했습니다. 변경 때마다 개발자가 사전 코드를 추가하던 경로를 없앴습니다.</li></ul><figure>
@@ -78,7 +78,7 @@
 </tbody>
 </table><p>서로 다른 외부 옵션 '퀸 (Q)'와 '퀸 (1500mm)'를 같은 상품의 발주 기준 'Q'로 분류하는 예시입니다.</p></section>
 <section aria-labelledby="oms-model-heading-3"><h3 id="oms-model-heading-3">실제 업무 개선 성과</h3>
-<ul><li><strong>개발자 사전 매핑에서 운영자 관리로 전환</strong>했습니다. 관리 품목은 7개에서 32개로 확대됐고, 이후 약 50개 상품과 600개 옵션을 운영했습니다.</li>
+<ul><li><strong>개발자 사전 매핑에서 운영자 관리로 전환</strong>했습니다. 관리 품목은 7개에서 32개로 확대됐고, 이후 약 2년간 개발자 사전 매핑 없이 약 50개 상품과 600개 옵션을 운영했습니다.</li>
 <li>판매 옵션의 이름이나 형식이 바뀌어도 과거 주문의 원본을 훼손하지 않고 새 옵션을 연동할 수 있습니다.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>02 / 09</span></footer></section><section data-page="3" id="oms-index"><h2 id="title-oms-index">복합 인덱스로 최신 주문 조회를 약 40배 개선</h2>
 <section aria-labelledby="oms-index-heading-1" class="case-section index-asis"><h3 id="oms-index-heading-1">문제 발견: 최신 주문 일부 조회의 전체 정렬</h3>
 <p>주문 약 4만 건 이관 후 최신 주문 목록의 주요 콘텐츠 표시가 2초까지 늘어났습니다. 실행 계획에서 조회 대상 전체 정렬과 디스크 임시 입출력을 확인했습니다.</p><figure>
@@ -94,9 +94,9 @@
 </figure></section>
 <section aria-labelledby="oms-index-heading-5"><h3 id="oms-index-heading-5">개선 결과</h3>
 <ul><li>SQL 실행 시간 <strong>800ms → 20ms</strong>, 약 40배 개선.</li><li>주문관리 화면 주요 콘텐츠 표시 시간 <strong>2초 → 0.6초</strong>.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>03 / 09</span></footer></section><section data-page="4" id="oms-ha"><h2 id="title-oms-ha">운영 아키텍처</h2>
-<p class="operations-lead">실제 기업 주문 관리 시스템을 약 2년간 운영하며, 제한된 예산에서 단일 가용 영역 장애 복구와 배포 복귀 경로를 설계했습니다.</p>
+<p class="operations-lead">새벽 운송장 조회가 중단되면 물류 업무가 멈추는 환경에서, 제한된 예산으로 단일 AZ 장애와 배포 실패의 복귀 경로를 설계했습니다.</p>
 <section aria-labelledby="oms-ha-heading-1" class="case-section operations-actions"><h3 id="oms-ha-heading-1">고가용성 설계</h3>
-<p>MHA가 복제 DB를 승격해도 애플리케이션의 접속 주소가 새 주 DB를 가리키지 않는 문제가 남았습니다. <strong>고정 Overlay VIP와 VPC Route Table의 Active DB ENI 전환</strong>으로 접속 경로를 유지하고, Redis Sentinel로 세션 저장소의 장애 범위를 분리했습니다.</p>
+<p>MHA로 대기 DB를 승격해도 접속은 복구되지 않았고, ARP 기반 VIP 이전도 AWS VPC에서 전환되지 않았습니다. 그래서 <strong>고정 Overlay VIP와 MHA 승격 시 VPC Route Table의 Active DB ENI 전환</strong>을 연결했습니다. Redis Sentinel과 Spring Session으로 WAS와 세션 생명주기를 분리하고, Blue-Green 배포 후 기존 그룹을 48시간 유지해 복귀 경로를 확보했습니다.</p>
 <figure class="ha-infra-original"><img alt="OMS AWS 인프라와 CI/CD 구조. 세 가용 영역, VPC, ALB, Auto Scaling, MariaDB, Redis Sentinel, MHA와 배포 경로를 표시" src="assets/portfolio-14-restyled-v35.svg"/><figcaption>기존 AWS 인프라 구조와 배포 경로</figcaption></figure>
 </section>
 <section aria-labelledby="oms-ha-heading-4" class="operations-result"><h3 id="oms-ha-heading-4">운영 결과</h3>
@@ -107,14 +107,14 @@
 <figcaption>시장 가격 비교 및 개인화 예상 수익 화면</figcaption>
 </figure></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>05 / 09</span></footer></section><section data-page="6" id="srs-problems"><h2 id="title-srs-initial">시장 가격 비교의 초기 문제와 회원별 처리 제약</h2>
-<section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">1. 초기 연쇄 조회로 발생한 시장 가격 비교의 한계</h3><p>외부 플랫폼마다 호출 제한과 상품번호, 사이즈 규칙, 갱신 시점이 다릅니다. 초기에는 판매시장 거래량 상위 상품에서 구매시장 조회를 이어갔으나, <strong>하나의 응답 지연이 다음 시장의 탐색을 지연</strong>시켰습니다.</p><figure><img alt="외부 판매시장 원본을 수집한 후 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 외부 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption>초기 구조: 판매시장 후보 선정 이후 구매시장 API를 연쇄 호출</figcaption></figure><p>시장별 수집을 분리하더라도 <strong>서로 다른 시점의 데이터가 같은 상품과 사이즈를 가리키는지</strong>, 늦게 끝난 작업이 최신 상태를 덮지 않는지를 해결해야 했습니다.</p></section>
+<section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">1. 초기 연쇄 조회로 발생한 시장 가격 비교의 한계</h3><p>외부 플랫폼마다 호출 제한과 상품번호, 사이즈 규칙, 갱신 시점이 다릅니다. 초기에는 판매시장 거래량 상위 상품만 구매시장으로 이어 조회해 <strong>다른 시장의 유효한 수익 기회를 놓칠 수 있었고</strong>, 하나의 API 지연·실패가 다음 시장의 탐색과 식별까지 지연시켰습니다.</p><figure><img alt="외부 판매시장 원본을 수집한 후 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 외부 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption>초기 구조: 판매시장 후보 선정 이후 구매시장 API를 연쇄 호출</figcaption></figure><p>시장별 수집을 분리하더라도 <strong>서로 다른 시점의 데이터가 같은 상품과 사이즈를 가리키는지</strong>, 늦게 끝난 작업이 최신 상태를 덮지 않는지를 해결해야 했습니다.</p></section>
 <section aria-labelledby="problem-member"><h3 id="problem-member">2. 회원별 혜택과 처리 실패의 독립성 확보</h3><p>같은 시장 가격이라도 쿠폰과 결제수단, 회원등급에 따라 최종 수익은 달라집니다. <strong>회원별 계산을 공통 확정 트랜잭션에 묶으면 한 회원의 실패가 다른 회원과 공통 결과까지 되돌릴 수 있습니다.</strong> 그래서 공통 결과와 개인화 처리의 경계를 어디에 둘지가 두 번째 설계 문제였습니다.</p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>06 / 09</span></footer></section><section data-page="7" id="srs-market-architecture">
 <h2>시장별 독립 처리와 수익 결과의 정합성 확보</h2>
 <p class="market-lead">외부 시장을 독립적으로 수집하면 연쇄 지연은 줄지만, 늦게 끝난 과거 회차가 최신 가격을 덮는 문제는 남습니다. 그래서 <strong>상품과 사이즈의 식별 결과에 처리 회차의 최신성 조건을 함께 적용</strong>하고, 실패 시 자신이 반영한 상태만 되돌리도록 복원 범위를 제한했습니다.</p>
 <figure class="market-architecture-figure"><img alt="Collector, Product, Integration, Opportunity의 처리와 조건부 보상, 피봇 트랜잭션을 나타낸 원본 UML 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption>수집과 상품 식별을 분리하고 수익 확정 시점을 피봇 트랜잭션으로 고정했습니다.</figcaption></figure>
 <div class="market-architecture-notes"><section aria-labelledby="srs-market-async"><h3 id="srs-market-async">시장별 독립 처리와 비동기 상태 검증</h3><p>실패한 작업이 다른 회차의 변경까지 되돌리지 않도록 자신이 반영한 상태만 조건부로 복원하도록 설계했습니다.</p></section><section aria-labelledby="srs-market-pivot"><h3 id="srs-market-pivot">수익 결과 확정의 경계</h3><p>알림은 DB 롤백으로 회수할 수 없으므로 <strong>수익 확정과 알림 요청 기록을 한 로컬 트랜잭션에 묶고</strong>, 확정 이후 발송 실패는 재시도 대상으로 분리했습니다.</p></section></div>
-<section aria-labelledby="srs-market-result" class="architecture-result-section market-result"><h3 id="srs-market-result">결과: 최신 상태 보호와 비가역 알림 분리</h3><p>지연된 과거 작업이 최신 상태를 덮는 경로를 막고, 외부 알림처럼 되돌릴 수 없는 작업은 수익 결과 확정 이후로 분리했습니다. 처리 회차 충돌 검증에서 133건을 검출해 최신성 판정과 조건부 복원 경계를 점검했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>07 / 09</span></footer></section><section data-page="8" id="srs-member-architecture">
+<section aria-labelledby="srs-market-result" class="architecture-result-section market-result"><h3 id="srs-market-result">결과: 최신 상태 보호와 비가역 알림 분리</h3><p>지연된 과거 작업이 최신 상태를 덮는 경로를 막고, 외부 알림처럼 되돌릴 수 없는 작업은 수익 결과 확정 이후로 분리했습니다. 처리 회차 충돌 검증에서 <strong>최신 상품 정보와 충돌한 과거 작업 133건을 최종 승인에서 차단</strong>해 유효하지 않은 수익 결과가 공개되는 경로를 막았습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>07 / 09</span></footer></section><section data-page="8" id="srs-member-architecture">
 <h2>공통 수익 결과를 유지하면서 회원별 실패 범위 축소</h2>
 <p class="member-lead">공통 수익 기회는 한 번 확정하고 회원별 계산과 알림은 각 회원의 트랜잭션으로 분리했습니다. <strong>처리 속도보다 한 회원의 실패가 다른 회원과 공통 결과로 전파되지 않는 경계</strong>를 우선한 판단입니다.</p>
 <figure class="personalization-figure"><img alt="Opportunity, RabbitMQ, Member, Product, Discord API의 V69 UML 컴포넌트 구조. 원래 노드, 흐름, 메모와 배치를 유지하고 현재 팔레트만 적용" class="v69-restyled-personalization" src="assets/personalization-components-v69-restyled-v35.svg"/><figcaption>V69의 컴포넌트 배치와 흐름은 그대로 유지하고 현재 도식 팔레트로 통일했습니다.</figcaption></figure>
@@ -122,8 +122,8 @@
 <section aria-labelledby="srs-member-isolation" class="member-decision"><h3 id="srs-member-isolation">Kafka 일괄 처리 대신 RabbitMQ Fanout을 선택한 이유</h3><p>회원 1,000명과 수익 후보 8개를 다룬 비교 과정에서 Kafka 일괄 처리의 Outbox 교착과 16개 처리 흐름 롤백을 확인했습니다. 그래서 처리량보다 <strong>회원별 확정과 실패 격리, 재처리 범위 축소</strong>를 우선해 RabbitMQ Fanout을 선택했습니다.</p></section>
 <section aria-labelledby="srs-member-result" class="architecture-result-section member-result"><h3 id="srs-member-result">결과: 회원별 실패를 공통 수익 결과와 분리</h3><p>공통 수익 기회는 유지한 채 회원별 계산과 알림을 독립적으로 확정하도록 바꿨습니다. 특정 회원의 쿠폰 오류나 알림 실패가 다른 회원과 공통 수익 결과까지 되돌리는 경로를 제거했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>08 / 09</span></footer></section><section data-page="9" id="srs-ai-sql">
 <h2>AI 생성 동적 조회를 고정 SQL 계약으로 바꿔 준비 비용 감소</h2>
-<p>AI가 DB 왕복을 줄이려고 여러 식별 조건을 하나의 동적 쿼리에 합쳤습니다. 하지만 <strong>왕복 횟수를 줄이는 선택이 실제 DB 실행 비용까지 낮추는지</strong> 확인해야 한다고 판단했습니다.</p>
-<section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단했을 때 MariaDB CPU 관측 최고치가 369%에서 3.16%로 내려간 것을 단서로 <strong>상품 처리 경로부터 조사하기로 판단</strong>했습니다. 메시징 입력에서 애플리케이션의 출력 포트를 따라 <code>product-data-access</code>의 <code>ArticleRepositoryImpl.findAllBoundChunk()</code>까지 추적했습니다.</p><figure class="sql-analysis-figure"><img alt="프로젝트 메시징, 애플리케이션 서비스와 도메인 코어, 데이터 접근 모듈의 구성요소 및 1와 2와 3으로 강조한 병목 조사 대상" src="assets/srs-module-hierarchy-readable-v32-clean.svg"/><figcaption>메시지 소비 경계에서 실제 QueryDSL 쿼리 생성 지점까지 모듈별 책임을 따라 조사</figcaption></figure></section>
+<p>AI가 DB 왕복을 줄이려고 여러 식별 조건을 하나의 동적 쿼리에 합쳤습니다. 생성 코드를 그대로 신뢰하지 않고, <strong>모듈 책임과 의존 경계를 따라 실제 SQL 생성 지점까지 추적</strong>해 왕복 감소가 DB 실행 비용까지 낮추는지 검증했습니다.</p>
+<section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><h3 id="srs-sql-discovery">컨테이너 부하에서 SQL 생성 메서드까지 추적</h3><p>상품 메시지 소비를 중단했을 때 MariaDB CPU 관측 최고치가 369%에서 3.16%로 내려간 것을 단서로 상품 처리 경로를 조사했습니다. <code>ProductCreationRequestKafkaListener</code>에서 <code>ProductMessageListener</code>로 들어가는 경계와 두 데이터 접근 구현을 확인한 뒤, <code>ArticleRepositoryImpl.findAllBoundChunk()</code>까지 병목 범위를 좁혔습니다.</p><figure class="sql-analysis-figure"><img alt="상품 메시지 소비 경계에서 애플리케이션 입력 포트와 두 데이터 접근 구현을 확인하고 ArticleRepositoryImpl.findAllBoundChunk()까지 병목을 좁힌 추적도" src="assets/srs-sql-trace-v39.svg"/><figcaption>메시지 소비 경계에서 두 데이터 접근 구현을 확인하고 실제 QueryDSL 동적 SQL 생성 지점까지 좁힌 조사 경로</figcaption></figure></section>
 <section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">왕복 감소보다 SQL 형상 고정을 우선</h3><p>입력 32개에서 <code>OR(EXISTS)</code>가 확장되고 실행 계획에도 종속 서브쿼리 32개가 나타났습니다. DB 왕복을 줄인 대신 입력마다 SQL 구조가 달라지는 비용이 커진다고 보고, <strong>가변 OR 조립을 제거하는 고정 JPQL</strong>을 선택했습니다.</p><div class="sql-evidence"><div class="sql-evidence-card"><p class="sql-evidence-title">변경 전 조회 구조 (기존 포트폴리오 SQL 예시)</p><pre>SELECT DISTINCT p.id FROM product p
 WHERE (
   (p.brand = ? AND EXISTS (
