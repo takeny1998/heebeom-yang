@@ -4,7 +4,8 @@
     "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
     "rasterAllowedPages": [
       1,
-      5
+      5,
+      6
     ],
     "semanticClaims": [
       {
@@ -337,39 +338,45 @@
           "초기 아키텍처의 한계와 설계 과제"
         ],
         "h3": [
-          "시장 간 연쇄 조회의 한계",
-          "회원별 수익 계산의 처리 제약"
+          "핵심 제약",
+          "초기 아키텍처와 한계"
         ],
-        "h4": []
+        "h4": [
+          "외부 데이터의 가용성과 시의성",
+          "비정형 데이터 식별"
+        ]
       },
       "assets": [
+        "assets/29cm-option-ui-clean.webp",
         "assets/srs-initial-market-activity-v6.svg"
       ],
       "semanticClaims": [
         {
           "id": "P06-SEM-001",
-          "statement": "초기 시장 연쇄 조회가 다른 시장의 수익 기회를 누락시키고 외부 지연·실패를 전파한 문제와 회원별 실패 전파 문제만 정의한다."
+          "statement": "외부 데이터 가용성과 시의성, 상품 및 사이즈 식별의 가변성에서 출발하여 거래량 기반 초기 설계와 시장 간 조회 종속의 한계를 설명한다. 기존 상품 옵션 UI 사례를 사용자 제공 원본 그대로 복원한다."
         }
       ],
       "contentContract": {
         "requiredRoles": [
-          "problem"
+          "problem",
+          "decision"
         ],
         "claims": [
           {
             "id": "P06-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "다른 시장의 유효한 수익 기회를 놓칠 수 있었고",
-              "API 지연·실패",
-              "다음 시장의 탐색과 식별까지 지연"
+              "제한된 호출량 내에서 유효한 수익 기회를 탐색",
+              "기존 식별 결과도 달라질 수 있었습니다",
+              "판매시장의 우선순위가 전체 수익 탐색 범위를 결정하는 구조",
+              "외부 API의 지연과 실패"
             ]
           },
           {
-            "id": "P06-PROBLEM-002",
-            "role": "problem",
+            "id": "P06-DECISION-001",
+            "role": "decision",
             "anchors": [
-              "한 회원의 실패가 다른 회원과 공통 결과까지 되돌릴 수 있습니다"
+              "판매시장의 거래량을 기준으로 구매시장 조회의 우선순위를 결정"
             ]
           }
         ]
@@ -382,9 +389,10 @@
           "비동기 가격비교 아키텍처 설계"
         ],
         "h3": [
+          "핵심 결과 및 판단",
           "비동기 데이터 정합성 확보",
-          "수익 결과 확정과 외부 알림의 분리",
-          "검증 결과"
+          "피봇 트랜잭션 설계",
+          "설계 결과"
         ],
         "h4": []
       },
@@ -394,11 +402,11 @@
       "semanticClaims": [
         {
           "id": "P07-SEM-001",
-          "statement": "시장별 독립 처리와 최신성 검증, 조건부 복원, 수익 확정 경계를 UML 활동도로 설명한다."
+          "statement": "기존 UML 활동도의 실행 절차를 유지하며 시장별 독립 수집과 식별 변경에 따른 가격 교체, 최신성 검증과 조건부 보상, 피봇 트랜잭션의 판단을 본문에서 설명한다."
         },
         {
           "id": "P07-SEM-002",
-          "statement": "7쪽 도식의 활동 흐름 의미는 렌더와 내용 검토로 확인하며 SVG 내부 UML 타입은 PR Gate에서 판정하지 않는다."
+          "statement": "이틀간 실제 데이터 처리에서 관측한 상품 옵션 기준 약 800건의 갱신은 사용자 정정에 따른 발생 규모이며 보상 성공 건수나 전체 검증 통과 건수가 아니다."
         }
       ],
       "contentContract": {
@@ -412,23 +420,27 @@
             "id": "P07-PROBLEM-001",
             "role": "problem",
             "anchors": [
-              "늦게 끝난 과거 회차가 최신 가격을 덮는 문제"
+              "수집 순서와 처리 완료 순서가 달라지고",
+              "가격 반영 도중에도 새로운 데이터가 수집"
             ]
           },
           {
             "id": "P07-DECISION-001",
             "role": "decision",
             "anchors": [
-              "자신이 반영한 상태만 조건부로 복원",
-              "수익 확정과 알림 요청 기록을 한 로컬 트랜잭션"
+              "구매시장과 판매시장을 독립적으로 수집하고 내부에 확보한 시장 데이터를 비교하는 구조",
+              "기존 식별에 연결된 가격을 제거한 뒤 새로운 식별에 가격을 반영",
+              "상품 정보 저장 전과 최종 승인 시점에 최신성을 검증",
+              "해당 회차의 변경이 여전히 적용된 경우에만 복원",
+              "수익 결과와 알림 요청을 확정하는 로컬 트랜잭션을 피봇으로 설정"
             ]
           },
           {
             "id": "P07-RESULT-001",
             "role": "result",
             "anchors": [
-              "과거 작업 133건을 최종 승인에서 차단",
-              "유효하지 않은 수익 결과가 공개되는 경로를 막았습니다"
+              "일 약 3만 건의 시장 데이터를 처리하면서 이틀 만에",
+              "처리 도중 갱신된 상품 옵션 약 800건"
             ]
           }
         ]
@@ -1174,6 +1186,19 @@
       ],
       "requiresVisualDiff": true,
       "visualPages": [
+        7
+      ]
+    },
+    "P06-P07-CONSTRAINT-RESULT-001": {
+      "changeType": "constraint-narrative-and-observation-result-revision",
+      "allowedFiles": [
+        "index.html",
+        "assets/29cm-option-ui-clean.webp",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        6,
         7
       ]
     }
