@@ -360,7 +360,7 @@
       "arrow": true,
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "orthogonal"
+      "route": "auto-curve"
     },
     {
       "id": "e-request-apply",
@@ -411,7 +411,7 @@
       "arrow": true,
       "sourceSide": "bottom",
       "targetSide": "top",
-      "route": "approach",
+      "route": "auto-curve",
       "label": "[성공]"
     },
     {
@@ -531,11 +531,11 @@
             "node": "partition-collector",
             "content": {
               "layout": "column",
-              "gap": "tight",
+              "gap": "route",
               "items": [
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "flow-terminal",
                   "items": [
                     {
@@ -570,27 +570,50 @@
             "node": "partition-market",
             "content": {
               "layout": "column",
-              "gap": "tight",
+              "gap": "route",
               "items": [
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "flow",
                   "track": "flow-terminal",
                   "items": [
                     {
-                      "slot": "flow-terminal"
+                      "layout": "row",
+                      "gap": "route",
+                      "track": "flow-terminal",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
                     },
                     {
-                      "slot": "activity"
-                    },
-                    {
-                      "slot": "flow-terminal"
+                      "layout": "row",
+                      "gap": "route",
+                      "track": "flow-terminal",
+                      "items": [
+                        {
+                          "slot": "flow-terminal"
+                        },
+                        {
+                          "slot": "activity"
+                        },
+                        {
+                          "slot": "flow-terminal"
+                        }
+                      ]
                     }
                   ]
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -621,11 +644,11 @@
               "items": [
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -639,7 +662,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         "stale-end",
@@ -653,7 +676,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -667,11 +690,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         {
@@ -685,7 +708,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -703,7 +726,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -719,11 +742,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -739,7 +762,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -755,7 +778,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "flow-terminal",
                       "items": [
                         {
@@ -783,11 +806,11 @@
               "items": [
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -801,7 +824,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         "fail-end",
@@ -815,7 +838,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -831,11 +854,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         {
@@ -849,7 +872,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -867,7 +890,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -883,11 +906,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -901,7 +924,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -915,7 +938,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "flow-terminal",
                       "items": [
                         {
@@ -943,11 +966,11 @@
               "items": [
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -961,7 +984,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         {
@@ -977,7 +1000,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -993,11 +1016,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity-decision",
                       "items": [
                         {
@@ -1009,7 +1032,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -1023,7 +1046,7 @@
                 },
                 {
                   "layout": "row",
-                  "gap": "tight",
+                  "gap": "route",
                   "track": "activity",
                   "items": [
                     {
@@ -1039,11 +1062,11 @@
                 },
                 {
                   "layout": "column",
-                  "gap": "tight",
+                  "gap": "route",
                   "items": [
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -1057,7 +1080,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "activity",
                       "items": [
                         {
@@ -1071,7 +1094,7 @@
                     },
                     {
                       "layout": "row",
-                      "gap": "tight",
+                      "gap": "route",
                       "track": "flow-terminal",
                       "items": [
                         {

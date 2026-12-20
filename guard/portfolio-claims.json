@@ -1152,6 +1152,18 @@
         6,
         8
       ]
+    },
+    "P07-CSS-FLOW-SPACING-002": {
+      "changeType": "align-collector-product-tracks-and-guarantee-flow-terminal-and-opportunity-route-clearance-with-shared-css",
+      "allowedFiles": [
+        "diagrams/definitions/srs-market-activity.json",
+        "assets/activity_revised-readable-v32.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }
