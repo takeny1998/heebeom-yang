@@ -411,7 +411,7 @@
       "arrow": true,
       "sourceSide": "bottom",
       "targetSide": "top",
-      "route": "auto-curve",
+      "route": "return",
       "label": "[성공]"
     },
     {

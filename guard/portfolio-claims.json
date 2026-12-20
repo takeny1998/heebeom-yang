@@ -1164,6 +1164,18 @@
       "visualPages": [
         7
       ]
+    },
+    "P07-SUCCESS-RETURN-003": {
+      "changeType": "route-success-with-shared-return-curve-and-horizontal-trunk",
+      "allowedFiles": [
+        "diagrams/definitions/srs-market-activity.json",
+        "assets/activity_revised-readable-v32.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        7
+      ]
     }
   }
 }

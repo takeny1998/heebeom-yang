@@ -383,8 +383,8 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 </g>
 <g id="e-fail-end" class="diagram-edge flow-control" data-source="fail" data-target="fail-end" data-kind="control"><path class="edge-path" d="M 446 375 L 414 375" marker-end="url(#arrow)"/>
 </g>
-<g id="e-applied-approval" class="diagram-edge flow-control" data-source="applied" data-target="approval" data-kind="control"><path class="edge-path" d="M 910 420 C 910 482 182 482 182 544" marker-end="url(#arrow)"/>
-<text class="guard" x="546" y="471" text-anchor="middle">[성공]</text>
+<g id="e-applied-approval" class="diagram-edge flow-control" data-source="applied" data-target="approval" data-kind="control"><path class="edge-path" d="M 910 420 C 910 510 878 510 846 510 L 246 510 C 214 510 182 510 182 544" marker-end="url(#arrow)"/>
+<text class="guard" x="546" y="499" text-anchor="middle">[성공]</text>
 </g>
 <g id="e-approval-cancel" class="diagram-edge flow-control" data-source="approval" data-target="cancel" data-kind="control"><path class="edge-path" d="M 282 589 L 446 589" marker-end="url(#arrow)"/>
 <text class="guard" x="364" y="578" text-anchor="middle">[거절]</text>
