@@ -80,6 +80,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .oms-hero-ui img{width:100%;height:auto;max-height:123mm;object-fit:contain;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;}
 .index-asis figure,.index-tobe figure{margin:1mm 0;}
 .market-problem figure{margin:1mm 0;}
+.option-identification-example{width:90%;align-self:center;}
 
 .operations-lead{line-height:1.40;margin:0 0 1.5mm;}
 .operations-actions{flex:0 1 auto;}
