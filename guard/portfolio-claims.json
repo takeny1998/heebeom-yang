@@ -544,7 +544,7 @@
       "semanticClaims": [
         {
           "id": "P09-SEM-001",
-          "statement": "AI 생성 코드의 변경 영향 범위를 통제하기 위한 DDD·헥사고날 기반 모듈 컨벤션으로 DB 과부하 경로를 좁히고 조회 전략을 변경한 사례 및 후속 실행 관측을 설명한다."
+          "statement": "AI 생성 코드의 변경 영향 범위를 통제하기 위한 DDD·헥사고날 기반 모듈 컨벤션으로 DB 과부하 경로를 좁히고 조회 전략을 변경한 사례 및 후속 실행 관측을 설명한다. CPU 지표의 기존 기록상 측정 환경은 MariaDB이며 실행계획 비교 환경은 MySQL이다. 본문은 CPU 지표에 일반 DB 명칭을 사용하고 실행계획에는 MySQL 명칭을 유지한다. CPU 지표는 별도 검증 조건에서 비교된 수치이다."
         }
       ],
       "contentContract": {
@@ -559,7 +559,7 @@
             "role": "problem",
             "anchors": [
               "코드 변경에 따른 부작용과 영향 범위를 통제",
-              "MariaDB CPU 사용률이 최대 369%"
+              "DB CPU 사용률이 최대 369%"
             ]
           },
           {
@@ -1328,6 +1328,17 @@
       "visualPages": [
         5,
         6
+      ]
+    },
+    "P09-CPU-LABEL-001": {
+      "changeType": "cpu-label-clarification",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
       ]
     }
   }
