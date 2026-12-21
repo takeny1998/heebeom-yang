@@ -84,7 +84,9 @@
 <figcaption class="diagram-caption"><strong>도식 1-3.</strong> 전체 후보를 읽는 정렬 경로</figcaption>
 </figure></section>
 <section aria-labelledby="oms-index-heading-2" class="case-section index-tobe"><h3 id="oms-index-heading-2">업무 조회 패턴에 따른 인덱스 설계</h3>
-<p>정렬 버퍼 증설은 디스크 입출력을 줄일 수 있지만 <strong>전체 정렬 비용 자체를 해결하지 못합니다</strong>.</p><p>파티셔닝도 고려할 수 있었으나, 취소와 환불은 외부 판매채널에서 처리하고 <strong>내부에서는 주로 최신 주문의 발주와 배송 업무를 수행</strong>한다는 점에서 데이터 규모와 조회 특성상 필요성이 낮다고 판단했습니다.</p><p>이에 최신 주문 중심의 페이지네이션에 맞춰 <strong>주문일시를 선두에 두고 검색 조건을 후행에 배치한 복합 인덱스</strong>를 설계했습니다. 인덱스의 정렬 순서대로 탐색해 <strong>전체 정렬을 제거하고 불필요한 테이블 접근을 줄였습니다</strong>.</p><figure>
+<h4>정렬 버퍼 증설</h4><p>정렬 버퍼 증설은 디스크 입출력을 줄일 수 있지만 <strong>전체 정렬 비용 자체를 해결하지 못합니다</strong>.</p>
+<h4>파티셔닝</h4><p>파티셔닝도 고려할 수 있었으나, 취소와 환불은 외부 판매채널에서 처리하고 <strong>내부에서는 주로 최신 주문의 발주와 배송 업무를 수행</strong>한다는 점에서 데이터 규모와 조회 특성상 필요성이 낮다고 판단했습니다.</p>
+<h4>복합 인덱스</h4><p>이에 최신 주문 중심의 페이지네이션에 맞춰 <strong>주문일시를 선두에 두고 검색 조건을 후행에 배치한 복합 인덱스</strong>를 설계했습니다. 인덱스의 정렬 순서대로 탐색해 <strong>전체 정렬을 제거하고 불필요한 테이블 접근을 줄였습니다</strong>.</p><figure>
 <img alt="주문일시 선두 복합 인덱스를 통한 순서 있는 Top-N 후보 접근의 원리 설명. 테이블 접근은 실제 SQL의 필터와 커버링 조건와 실행 계획에 따라 달라질 수 있음" src="assets/oms-index-checked-v31.svg"/>
 <figcaption class="diagram-caption"><strong>도식 1-4.</strong> 복합 인덱스를 통한 최신 주문 조회 (원리 도식)</figcaption>
 </figure></section>
@@ -103,7 +105,7 @@
 <section aria-labelledby="oms-ha-heading-4" class="operations-result"><h3 id="oms-ha-heading-4">운영 결과</h3>
 <p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>
 <section aria-labelledby="srs-overview-heading-1" class="project-intro"><h2 id="srs-overview-heading-1">시장 간 가격 비교와 회원별 수익 계산</h2>
-<p>거래 플랫폼마다 다른 상품번호와 사이즈를 연결해 구매시장과 판매시장의 가격을 비교합니다. <strong>시장 가격으로 공통 수익 기회를 판단한 뒤 회원별 혜택을 별도로 계산</strong>해 알림을 전달하는 구조를 설계했습니다.</p><ul><li><strong>개발 기간</strong> 2026.07 ~ 2026.10</li><li><strong>참여 인원</strong> 개발자 1명(본인), 도메인 전문가 2명</li><li><strong>담당 범위</strong> 백엔드, 수집기, 웹, 인프라 및 배포 자동화</li><li><strong>운영 현황</strong> 스테이징에서 최종 사용자 검증(베타) 진행 중, 참여 사용자 약 5~10명, 시장 데이터 일 약 3만 건 처리</li><li><strong>데모 저장소</strong> <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo" rel="noopener noreferrer">github.com/takeny1998/shoe-price-comparison-system-demo</a></li></ul><figure>
+<p>거래 플랫폼마다 다른 상품번호와 사이즈를 연결해 구매시장과 판매시장의 가격을 비교합니다. <strong>시장 가격으로 공통 수익 기회를 판단한 뒤 회원별 혜택을 별도로 계산</strong>해 알림을 전달하는 구조를 설계했습니다.</p><ul><li><strong>개발 기간</strong> 2026.07 ~ 2026.10</li><li><strong>참여 인원</strong> 개발자 1명(본인), 도메인 전문가 2명</li><li><strong>담당 범위</strong> 백엔드, 수집기, 웹, 인프라 및 배포 자동화</li><li><strong>운영 현황</strong><ul><li>스테이징에서 최종 사용자 검증(베타) 진행 중, 참여 사용자 약 5~10명</li><li>시장 데이터 일 약 3만 건 처리</li><li>DB 트랜잭션 12~14 TPS, 쿼리 약 250 QPS</li><li>DB 조회량 초당 약 1.4만 행</li></ul></li><li><strong>데모 저장소</strong> <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo" rel="noopener noreferrer">github.com/takeny1998/shoe-price-comparison-system-demo</a></li></ul><figure>
 <img alt="기존 포트폴리오의 서비스 화면 자료." src="assets/portfolio-01-transparent-phones.png"/>
 <figcaption class="diagram-caption"><strong>도식 2-1.</strong> 시장 가격 비교 및 개인화 예상 수익 화면</figcaption>
 </figure></section>

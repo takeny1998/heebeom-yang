@@ -58,7 +58,7 @@ footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:var(--f
 
 /* 프로젝트 소개는 h1, 상세 사례는 h2, 사례 하위 절은 h3 순서로 구성한다. */
 section[data-page].project-overview {
-  background:#edf3f7 linear-gradient(180deg,#eaf2f6 0%,#f6f9fb 56%,#eaf1f5 100%);
+  background:#edf2f7;
   -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
 .project-overview > h1 {

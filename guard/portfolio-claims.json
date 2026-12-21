@@ -172,7 +172,11 @@
           "업무 조회 패턴에 따른 인덱스 설계",
           "개선 결과"
         ],
-        "h4": []
+        "h4": [
+          "정렬 버퍼 증설",
+          "파티셔닝",
+          "복합 인덱스"
+        ]
       },
       "assets": [
         "assets/oms-sort-readable-v18.svg",
@@ -317,7 +321,7 @@
       "semanticClaims": [
         {
           "id": "P05-SEM-001",
-          "statement": "SRS 프로젝트 범위와 시장 가격 비교, 회원별 수익 계산의 전체 문제를 소개한다."
+          "statement": "SRS 프로젝트 범위와 시장 가격 비교, 회원별 수익 계산의 전체 문제를 소개하고 사용자가 제공한 베타 운영 규모, 시장 데이터 일 처리량 및 운영 DB의 TPS, QPS, 초당 조회 행 수를 구분하여 제시한다."
         }
       ],
       "contentContract": {
@@ -331,7 +335,11 @@
             "anchors": [
               "시장 가격으로 공통 수익 기회를 판단",
               "회원별 혜택을 별도로 계산",
-              "시장 데이터 일 약 3만 건 처리"
+              "시장 데이터 일 약 3만 건 처리",
+              "참여 사용자 약 5~10명",
+              "12~14 TPS",
+              "약 250 QPS",
+              "초당 약 1.4만 행"
             ]
           }
         ]
@@ -1292,6 +1300,20 @@
         3,
         6,
         7
+      ]
+    },
+    "P01-P03-P05-OVERVIEW-AND-DECISIONS-001": {
+      "changeType": "overview-background-and-operation-metrics-and-decision-hierarchy",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        1,
+        3,
+        5
       ]
     }
   }
