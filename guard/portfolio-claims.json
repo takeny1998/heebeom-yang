@@ -1269,6 +1269,17 @@
         2,
         6
       ]
+    },
+    "P06-CONSTRAINT-SEMANTIC-EMPHASIS-001": {
+      "changeType": "semantic-emphasis",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        6
+      ]
     }
   }
 }
