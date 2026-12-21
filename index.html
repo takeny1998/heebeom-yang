@@ -109,8 +109,9 @@
 </figure></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>05 / 09</span></footer></section><section data-page="6" id="srs-problems"><h2 id="title-srs-initial">초기 아키텍처의 한계와 설계 과제</h2>
 <section aria-labelledby="problem-constraints" class="market-problem"><h3 id="problem-constraints">핵심 제약</h3>
-<h4>외부 데이터의 가용성과 시의성</h4><p>시장마다 API 호출 한도와 응답 시간이 다르고, 조회가 지연되는 동안에도 가격과 재고가 변경됩니다. <strong>제한된 호출량 내에서 유효한 수익 기회를 탐색</strong>해야 했습니다.</p>
-<h4>비정형 데이터 식별</h4><figure><img alt="같은 시장에서 상품별로 다른 제품코드와 사이즈 옵션 표기 사례" src="assets/29cm-option-ui-clean.webp"/></figure><p>같은 시장에서도 상품명, 제품코드와 사이즈 표기가 일관되지 않았습니다. 공식 상품 정보의 추가와 식별 기준의 보정에 따라 <strong>기존 식별 결과도 달라질 수 있었습니다.</strong></p></section>
+<ul><li><strong>외부 API 제약과 데이터 변동:</strong> 시장마다 호출 한도와 응답 시간이 다르고, 조회 중에도 가격과 재고가 변경됩니다. 제한된 호출량 내에서 유효한 수익 기회를 탐색해야 했습니다.</li>
+<li><strong>비정형 데이터 식별:</strong> 상품명, 제품코드와 사이즈 표기가 같은 시장에서도 일관되지 않으며, 공식 상품 정보의 추가와 식별 기준의 보정에 따라 기존 식별 결과도 달라질 수 있었습니다.</li></ul>
+<figure><img alt="같은 시장에서 상품별로 다른 제품코드와 사이즈 옵션 표기 사례" src="assets/29cm-option-ui-clean.webp"/></figure></section>
 <section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">초기 아키텍처와 한계</h3><figure><img alt="판매시장 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 2-2.</strong> 초기 시장 연쇄 조회 활동도</figcaption></figure><p>초기에는 제한된 API 호출량을 효율적으로 사용하기 위해 판매시장의 거래량 상위 상품을 선정하고 구매상품 조회와 식별을 연쇄적으로 수행하도록 설계했습니다.</p><p>MVP 운영 중 Kafka 관리 도구에서 수백 건의 요청이 누적되는 것을 확인했고, API 호출 제한으로 관측을 중단했습니다.</p><p>요청 관리 서비스를 구현했지만 작업의 반복적인 대기와 재개, 작업 유형과 도착 시점에 따른 우선순위, 대기 중 변경되는 데이터의 유효성까지 관리해야 했습니다. <strong>통제할 수 없는 외부 데이터의 생명주기에 내부 업무를 종속시킨 것이 문제였습니다.</strong></p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>06 / 09</span></footer></section><section data-page="7" id="srs-market-architecture">
 <h2>비동기 가격비교 아키텍처 설계</h2>

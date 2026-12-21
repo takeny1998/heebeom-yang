@@ -347,10 +347,7 @@
           "핵심 제약",
           "초기 아키텍처와 한계"
         ],
-        "h4": [
-          "외부 데이터의 가용성과 시의성",
-          "비정형 데이터 식별"
-        ]
+        "h4": []
       },
       "assets": [
         "assets/29cm-option-ui-clean.webp",
@@ -359,7 +356,7 @@
       "semanticClaims": [
         {
           "id": "P06-SEM-001",
-          "statement": "외부 데이터 가용성과 식별 결과 가변성을 제약으로 제시하고, API 호출량 중심의 초기 설계, 사용자 진술에 따른 MVP 요청 누적 및 관측 중단, 연쇄 작업의 상태와 우선순위 관리 부담 및 외부 데이터 생명주기 종속 문제를 설명한다. 기존 상품 옵션 UI를 유지한다."
+          "statement": "외부 API 호출 제약과 시장 데이터의 변동성, 비정형 상품 식별 결과의 가변성을 간결한 목록으로 제시하고, 기존 MVP의 문제 발견과 생명주기 종속 논증 및 상품 옵션 UI와 활동도를 유지한다."
         }
       ],
       "contentContract": {
@@ -378,7 +375,9 @@
               "API 호출 제한으로 관측을 중단",
               "작업의 반복적인 대기와 재개",
               "작업 유형과 도착 시점에 따른 우선순위",
-              "통제할 수 없는 외부 데이터의 생명주기에 내부 업무를 종속"
+              "통제할 수 없는 외부 데이터의 생명주기에 내부 업무를 종속",
+              "외부 API 제약과 데이터 변동",
+              "비정형 데이터 식별"
             ]
           },
           {
@@ -1256,6 +1255,19 @@
         3,
         6,
         7
+      ]
+    },
+    "P02-P06-CONSTRAINT-COMPACT-001": {
+      "changeType": "common-heading-color-and-constraint-list-compaction",
+      "allowedFiles": [
+        "index.html",
+        "style.css",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        2,
+        6
       ]
     }
   }
