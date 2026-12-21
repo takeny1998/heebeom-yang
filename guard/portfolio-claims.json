@@ -1201,6 +1201,17 @@
         6,
         7
       ]
+    },
+    "P05-SRS-PARTICIPANTS-001": {
+      "changeType": "project-participant-count-correction",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        5
+      ]
     }
   }
 }
