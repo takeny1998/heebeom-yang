@@ -1212,6 +1212,16 @@
       "visualPages": [
         5
       ]
+    },
+    "PORTFOLIO-DOCUMENT-TITLE-001": {
+      "changeType": "document-title",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": false,
+      "visualPolicy": "none",
+      "visualPages": []
     }
   }
 }
