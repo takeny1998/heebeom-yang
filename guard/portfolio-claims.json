@@ -514,7 +514,7 @@
         ],
         "h3": [
           "모듈 컨벤션을 활용한 병목 추적",
-          "실행계획 분석과 SQL 최적화",
+          "MySQL 실행계획 분석과 SQL 최적화",
           "검증 결과"
         ],
         "h4": []
@@ -1222,6 +1222,17 @@
       "requiresVisualDiff": false,
       "visualPolicy": "none",
       "visualPages": []
+    },
+    "P09-MYSQL-PLAN-LABEL-001": {
+      "changeType": "mysql-execution-plan-label-clarification",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        9
+      ]
     }
   }
 }
