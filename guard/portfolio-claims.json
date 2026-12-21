@@ -436,7 +436,7 @@
             "role": "decision",
             "anchors": [
               "외부 관측과 내부 수익 탐색의 생명주기를 분리",
-              "개별 유효기간을 가진 시장 가격을 갱신",
+              "개별 유효기간을 가진 시장 가격 을 갱신",
               "기존 가격을 제거하고 새로운 식별에 가격을 반영",
               "시장 간 연쇄 조회 작업의 대기, 재개 및 우선순위 관리 자체를 제거",
               "비동기 Saga를 도입",
@@ -1279,6 +1279,19 @@
       "requiresVisualDiff": true,
       "visualPages": [
         6
+      ]
+    },
+    "P03-P06-P07-SEMANTIC-EMPHASIS-001": {
+      "changeType": "semantic-emphasis",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        3,
+        6,
+        7
       ]
     }
   }
