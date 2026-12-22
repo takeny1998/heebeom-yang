@@ -250,19 +250,9 @@
       "target": "vip",
       "flow": "db",
       "arrow": false,
-      "sourceSide": "top",
+      "sourceSide": "right",
       "targetSide": "left",
-      "route": "curve",
-      "curve": [
-        [
-          0,
-          -80
-        ],
-        [
-          -24,
-          0
-        ]
-      ]
+      "route": "line"
     },
     {
       "id": "jdbc-b",

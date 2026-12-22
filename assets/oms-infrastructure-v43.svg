@@ -376,7 +376,7 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 </g>
 <g id="http-a" class="diagram-edge flow-http" data-source="alb" data-target="spring-a" data-kind="http"><path class="edge-path" d="M 112 370 C 112 218 181 183 256 183" marker-end="url(#arrow)"/>
 </g>
-<g id="jdbc-a" class="diagram-edge flow-db" data-source="spring-a" data-target="vip" data-kind="db"><path class="edge-path" d="M 360 160 C 360 80 488 183 512 183"/>
+<g id="jdbc-a" class="diagram-edge flow-db" data-source="spring-a" data-target="vip" data-kind="db"><path class="edge-path" d="M 464 183 L 512 183"/>
 </g>
 <g id="jdbc-b" class="diagram-edge flow-db" data-source="spring-b" data-target="vip" data-kind="db"><path class="edge-path" d="M 360 370 C 360 310 500 183 512 183"/>
 </g>
