@@ -250,9 +250,19 @@
       "target": "vip",
       "flow": "db",
       "arrow": false,
-      "sourceSide": "right",
+      "sourceSide": "top",
       "targetSide": "left",
-      "route": "line"
+      "route": "curve",
+      "curve": [
+        [
+          0,
+          -80
+        ],
+        [
+          -24,
+          0
+        ]
+      ]
     },
     {
       "id": "jdbc-b",
@@ -260,16 +270,15 @@
       "target": "vip",
       "flow": "db",
       "arrow": false,
-      "sourceSide": "right",
+      "sourceSide": "top",
       "targetSide": "left",
-      "sourceOffset": -14,
       "curve": [
         [
-          38,
-          0
+          0,
+          -60
         ],
         [
-          -22,
+          -12,
           0
         ]
       ],
@@ -291,9 +300,19 @@
       "target": "session",
       "flow": "redis",
       "arrow": false,
-      "sourceSide": "right",
-      "targetSide": "left",
-      "route": "line"
+      "sourceSide": "bottom",
+      "targetSide": "bottom",
+      "route": "curve",
+      "curve": [
+        [
+          0,
+          75
+        ],
+        [
+          0,
+          75
+        ]
+      ]
     },
     {
       "id": "session-a",
@@ -301,17 +320,16 @@
       "target": "session",
       "flow": "redis",
       "arrow": false,
-      "sourceSide": "right",
-      "targetSide": "left",
-      "sourceOffset": 14,
+      "sourceSide": "bottom",
+      "targetSide": "top",
       "curve": [
         [
-          38,
-          0
+          0,
+          78
         ],
         [
-          -22,
-          0
+          0,
+          -78
         ]
       ],
       "route": "curve"
@@ -322,16 +340,16 @@
       "target": "redis-a",
       "flow": "redis",
       "arrow": false,
-      "sourceSide": "right",
+      "sourceSide": "top",
       "targetSide": "bottom",
       "curve": [
         [
-          10,
-          -240
+          0,
+          -95
         ],
         [
           0,
-          90
+          89
         ]
       ],
       "route": "curve"

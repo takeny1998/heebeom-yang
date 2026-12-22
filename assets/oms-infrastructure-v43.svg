@@ -376,17 +376,17 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 </g>
 <g id="http-a" class="diagram-edge flow-http" data-source="alb" data-target="spring-a" data-kind="http"><path class="edge-path" d="M 112 370 C 112 218 181 183 256 183" marker-end="url(#arrow)"/>
 </g>
-<g id="jdbc-a" class="diagram-edge flow-db" data-source="spring-a" data-target="vip" data-kind="db"><path class="edge-path" d="M 464 183 L 512 183"/>
+<g id="jdbc-a" class="diagram-edge flow-db" data-source="spring-a" data-target="vip" data-kind="db"><path class="edge-path" d="M 360 160 C 360 80 488 183 512 183"/>
 </g>
-<g id="jdbc-b" class="diagram-edge flow-db" data-source="spring-b" data-target="vip" data-kind="db"><path class="edge-path" d="M 464 379 C 502 379 490 183 512 183"/>
+<g id="jdbc-b" class="diagram-edge flow-db" data-source="spring-b" data-target="vip" data-kind="db"><path class="edge-path" d="M 360 370 C 360 310 500 183 512 183"/>
 </g>
 <g id="jdbc-target" class="diagram-edge flow-db" data-source="vip" data-target="rdb-a" data-kind="db"><path class="edge-path" d="M 772 183 L 820 183"/>
 </g>
-<g id="session-b" class="diagram-edge flow-redis" data-source="spring-b" data-target="session" data-kind="redis"><path class="edge-path" d="M 464 393 L 512 393"/>
+<g id="session-b" class="diagram-edge flow-redis" data-source="spring-b" data-target="session" data-kind="redis"><path class="edge-path" d="M 360 416 C 360 491 642 498 642 423"/>
 </g>
-<g id="session-a" class="diagram-edge flow-redis" data-source="spring-a" data-target="session" data-kind="redis"><path class="edge-path" d="M 464 197 C 502 197 490 393 512 393"/>
+<g id="session-a" class="diagram-edge flow-redis" data-source="spring-a" data-target="session" data-kind="redis"><path class="edge-path" d="M 360 206 C 360 284 642 285 642 363"/>
 </g>
-<g id="session-redis" class="diagram-edge flow-redis" data-source="session" data-target="redis-a" data-kind="redis"><path class="edge-path" d="M 772 393 C 782 153 1148 296 1148 206"/>
+<g id="session-redis" class="diagram-edge flow-redis" data-source="session" data-target="redis-a" data-kind="redis"><path class="edge-path" d="M 642 363 C 642 268 1148 295 1148 206"/>
 </g>
 <g id="db-replication" class="diagram-edge flow-dbrep" data-source="rdb-a" data-target="rdb-b" data-kind="dbrep"><path class="edge-path" d="M 924 206 L 924 370"/>
 </g>

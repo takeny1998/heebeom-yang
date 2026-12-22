@@ -1380,6 +1380,18 @@
         7,
         8
       ]
+    },
+    "P04-OMS-VERTICAL-CENTER-PORTS-001": {
+      "changeType": "restore-approved-vertical-center-edge-ports",
+      "allowedFiles": [
+        "diagrams/definitions/aws.json",
+        "assets/oms-infrastructure-v43.svg",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        4
+      ]
     }
   }
 }
