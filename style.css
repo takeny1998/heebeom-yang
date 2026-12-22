@@ -166,7 +166,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .mockup-alert-purchase,.mockup-alert-sale{z-index:1;margin-inline:8.725%;border:1.2px solid var(--mockup-reference);border-radius:2cqw;align-self:stretch;min-height:0;}
 .mockup-alert-purchase{grid-area:2/1;--mockup-reference:#78afe5;}
 .mockup-alert-sale{grid-area:4/1;--mockup-reference:#efae68;}
-.mockup-note{grid-column:3;display:flex;flex-direction:column;gap:0;padding:.15mm .45mm;align-self:center;justify-self:start;width:max-content;max-width:100%;min-width:0;border:.6pt solid var(--mockup-reference);border-radius:1.2mm;background:color-mix(in srgb,var(--mockup-reference) 5%,white);line-height:1.15;font-size:var(--font-caption);}
+.mockup-note{grid-column:3;display:flex;flex-direction:column;gap:0;padding:.6mm 1mm;align-self:center;justify-self:start;width:max-content;max-width:100%;min-width:0;border:.6pt solid var(--mockup-reference);border-radius:1.2mm;background:color-mix(in srgb,var(--mockup-reference) 5%,white);line-height:1.15;font-size:var(--font-caption);}
 .mockup-note strong{color:var(--mockup-reference);font-size:var(--font-body);}
 .mockup-note-settings-purchase,.mockup-link-settings-purchase{grid-row:2;}
 .mockup-note-alert-purchase,.mockup-link-alert-purchase{grid-row:3;}
