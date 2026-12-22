@@ -339,7 +339,8 @@
               "참여 사용자 약 5~10명",
               "12~14 TPS",
               "약 250 QPS",
-              "초당 약 1.4만 행"
+              "초당 약 1.4만 행",
+              "관련 업계 종사자 2명"
             ]
           }
         ]
@@ -1339,6 +1340,17 @@
       "requiresVisualDiff": true,
       "visualPages": [
         9
+      ]
+    },
+    "P05-PARTICIPANT-ROLE-001": {
+      "changeType": "participant-role-wording",
+      "allowedFiles": [
+        "index.html",
+        "guard/portfolio-claims.json"
+      ],
+      "requiresVisualDiff": true,
+      "visualPages": [
+        5
       ]
     }
   }
