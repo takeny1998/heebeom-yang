@@ -122,8 +122,9 @@
 <section aria-labelledby="srs-market-async"><h3 id="srs-market-async">비동기 데이터 정합성 확보</h3><p>독립적으로 관측한 데이터를 비동기로 반영하면 수집 순서와 처리 완료 순서가 달라질 수 있어 Saga를 도입했습니다.</p>
 <h4 id="srs-market-pivot">피봇 트랜잭션 설계</h4><p>발송된 알림은 회수할 수 없으므로 <strong>수익 결과와 알림 발행 요청의 확정을 피봇 트랜잭션으로 설정</strong>했습니다. 이를 기준으로 확정 이전의 보상 처리와 이후의 재시도를 분리했습니다.</p>
 <h4>최신성 검증과 조건부 보상</h4><p>확정 이전에는 <strong>상품 정보 저장 전과 최종 승인 시점에 최신성을 검증</strong>했습니다. 처리 순서가 역전되더라도 다른 회차의 변경을 훼손하지 않도록 해당 회차의 변경이 여전히 적용된 경우에만 조건부로 복원했습니다.</p></section>
-<section aria-labelledby="srs-market-result" class="architecture-result-section"><h3 id="srs-market-result">설계 결과</h3><p>그 결과 <strong>약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 비동기 처리 순서 역전에 대비한 설계로 <strong>시장 데이터 약 8,000건 규모의 취소를 종결</strong>했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>07 / 09</span></footer></section>
+<footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>07 / 09</span></footer></section>
 <section data-page="8" id="srs-member-architecture">
+<section aria-labelledby="srs-market-result" class="architecture-result-section"><h3 id="srs-market-result">비동기 가격비교 아키텍처 설계 결과</h3><p>그 결과 <strong>약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 비동기 처리 순서 역전에 대비한 설계로 <strong>시장 데이터 약 8,000건 규모의 취소를 종결</strong>했습니다.</p></section>
 <h2>개인화 수익 알림 아키텍처 설계</h2>
 <figure><img alt="공통 수익 기회 분배와 회원별 수익 계산 및 알림 전달 UML 컴포넌트 구조" src="assets/personalization-components-v69-restyled-v35.svg"/><figcaption class="diagram-caption"><strong>도식 2-4.</strong> 공통 수익 확정 및 회원별 처리 컴포넌트 구조</figcaption></figure>
 <section aria-labelledby="srs-member-calculation"><h3 id="srs-member-calculation">핵심 문제와 설계 방향</h3><p>개인화 수익 계산에는 회원마다 다른 결제수단, 쿠폰, 회원등급을 반영해야 합니다. 결제수단 20종, 쿠폰 30종, 회원등급 9단계만으로 5,400가지 조합이 가능하고 혜택 정책과 회원 설정도 독립적으로 변경됩니다. 이에 <strong>시장 기준의 수익 기회만 공통으로 확정하고 회원별 수익은 별도로 계산</strong>하도록 설계했습니다.</p></section>
