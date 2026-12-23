@@ -1,10 +1,10 @@
 name: 포트폴리오 검증
 on:
   pull_request:
-    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','resume.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
   push:
     branches: [main, 'guard/**']
-    paths: ['index.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
+    paths: ['index.html','resume.html','style.css','assets/**','diagrams/**','guard/**','scripts/**','.github/workflows/portfolio-guard.yml']
 permissions:
   contents: read
 
@@ -38,7 +38,7 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk
           fc-match "Noto Sans CJK KR" | tee /tmp/portfolio-font.txt
           grep -qi "NotoSansCJK" /tmp/portfolio-font.txt
-          python -m pip install --disable-pip-version-check playwright==1.49.1 pillow==11.0.0 beautifulsoup4==4.12.3
+          python -m pip install --disable-pip-version-check playwright==1.49.1 pillow==11.0.0 beautifulsoup4==4.12.3 pypdf==5.9.0
           if command -v google-chrome >/dev/null 2>&1 || command -v google-chrome-stable >/dev/null 2>&1 || command -v chromium >/dev/null 2>&1 || command -v chromium-browser >/dev/null 2>&1; then
             echo "system browser detected"
           else

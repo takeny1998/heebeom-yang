@@ -6,9 +6,10 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from PIL import Image, ImageChops, ImageDraw
 from playwright.sync_api import sync_playwright
+from pypdf import PdfReader
 
-def embedded(root: Path) -> str:
-    soup=BeautifulSoup((root/'index.html').read_text(encoding='utf-8'),'html.parser')
+def embedded(root: Path,filename: str) -> str:
+    soup=BeautifulSoup((root/filename).read_text(encoding='utf-8'),'html.parser')
     css=(root/'style.css').read_text(encoding='utf-8')
     for link in soup.select('link[rel="stylesheet"]'):
         style=soup.new_tag('style'); style.string=css; link.replace_with(style)
@@ -27,21 +28,23 @@ def browser_launch_kwargs():
             kwargs['executable_path']=executable; break
     return kwargs
 
-def render(root:Path,output_dir:Path):
+def render(root:Path,output_dir:Path,filename='index.html'):
     output_dir.mkdir(parents=True,exist_ok=True)
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(**browser_launch_kwargs())
         page=browser.new_page(viewport={'width':1100,'height':1400},device_scale_factor=1)
-        page.emulate_media(media='print'); page.set_content(embedded(root),wait_until='load'); page.evaluate('document.fonts.ready')
+        page.emulate_media(media='print'); page.set_content(embedded(root,filename),wait_until='load'); page.evaluate('document.fonts.ready')
         info=page.evaluate("""() => ({
           count: document.querySelectorAll('section[data-page]').length,
           broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('alt') || 'image'),
           overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight}))
         })""")
-        for n in range(1,10):
+        for n in range(1,info['count']+1):
             locator=page.locator(f'section[data-page="{n}"]')
             if locator.count()==1: locator.screenshot(path=str(output_dir/f'page-{n}.png'))
-        page.pdf(path=str(output_dir.parent/'final-portfolio.pdf'),format='A4',print_background=True,prefer_css_page_size=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
+        pdf_path=output_dir.parent/('final-resume.pdf' if filename=='resume.html' else 'final-portfolio.pdf')
+        page.pdf(path=str(pdf_path),format='A4',print_background=True,prefer_css_page_size=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
+        info['pdfCount']=len(PdfReader(pdf_path).pages)
         browser.close(); return info
 
 def compare_page(before_path:Path,after_path:Path,artifact_dir:Path,n:int):
@@ -63,15 +66,18 @@ def main():
             before_info=render(base,artifact_dir/'before'); after_info=render(root,artifact_dir/'after')
         finally:
             subprocess.run(['git','-C',str(root),'worktree','remove','--force',str(base)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+    resume_info=render(root,artifact_dir/'resume','resume.html')
     comparisons=[compare_page(artifact_dir/'before'/f'page-{n}.png',artifact_dir/'after'/f'page-{n}.png',artifact_dir,n) for n in range(1,10) if (artifact_dir/'before'/f'page-{n}.png').exists() and (artifact_dir/'after'/f'page-{n}.png').exists()]
     changed_pages=[x['page'] for x in comparisons if x['changedPixels']>0 or x['sizeChanged']]
-    report={'before':before_info,'after':after_info,'pages':comparisons,'changedPages':changed_pages}
+    report={'before':before_info,'after':after_info,'pages':comparisons,'changedPages':changed_pages,'resume':resume_info}
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
-    if after_info['count']!=9: failures.append(f"pageCount={after_info['count']}")
-    if after_info['broken']: failures.append(f"broken={after_info['broken']!r}")
-    bad=[v for v in after_info['overflow'] if v['x']>1 or v['y']>1]
-    if bad: failures.append(f"overflow={bad!r}")
+    for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,1)):
+        if info['count']!=expected_pages: failures.append(f"{filename}: pageCount={info['count']}")
+        if info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
+        if info['broken']: failures.append(f"{filename}: broken={info['broken']!r}")
+        bad=[v for v in info['overflow'] if v['x']>1 or v['y']>1]
+        if bad: failures.append(f"{filename}: overflow={bad!r}")
     for failure in failures: print('FAIL',failure)
     print(json.dumps(report,ensure_ascii=False,indent=2))
     return 1 if failures else 0
