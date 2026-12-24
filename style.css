@@ -3,10 +3,11 @@
 :root {
   --page-padding:12mm 16mm 18mm;
   --font-display:32pt;
-  --font-h1:27pt;
-  --font-h2:16pt;
-  --font-h3:12pt;
-  --font-h4:11pt;
+  --font-h1:22pt;
+  --font-h2:18pt;
+  --font-h3:14pt;
+  --font-h4:12pt;
+  --font-h5:11pt;
   --font-body:10pt;
   --font-caption:9pt;
   --font-code:8pt;
@@ -23,12 +24,12 @@ section[data-page] {
 }
 section[data-page]:last-child { break-after:auto; }
 /* 제목 계층: 문서 전체에서 같은 태그는 같은 크기와 장식을 사용한다. */
-h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 3.8mm; font-weight:700; color:#20313e; }
-h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 2.3mm; font-weight:700; color:#1c5a72; border-bottom:0.7pt solid #c5d2d9; padding-bottom:1.2mm; }
+h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 3.8mm; font-weight:700; color:#20313e; border-bottom:1.2pt solid #1c5a72; padding-bottom:1.5mm; }
+h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 2.3mm; font-weight:700; color:#1c5a72; }
 h3 { font-size:var(--font-h3); line-height:1.42; margin:3.05mm 0 1.75mm; font-weight:700; color:#20313e; }
 .diagram-focus-heading { color:#923719; }
 h4 { font-size:var(--font-h4); line-height:1.45; margin:2.4mm 0 1.65mm; font-weight:700; color:#20313e; }
-h5 { font-size:var(--font-body); line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
+h5 { font-size:var(--font-h5); line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
 h6 { font-size:var(--font-caption); line-height:1.45; margin:2mm 0 1mm; font-weight:700; color:#20313e; }
 /* 문단 및 목록 */
 p { margin:0 0 2.45mm; }
@@ -58,13 +59,12 @@ footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:var(--f
 
 
 
-/* 프로젝트 소개는 h1, 상세 사례는 h2, 사례 하위 절은 h3 순서로 구성한다. */
+/* 포트폴리오의 프로젝트명은 Display, 사례 제목은 h3, 사례 하위 절은 h4를 사용한다. */
 section[data-page].project-overview {
   background:#edf2f7;
   -webkit-print-color-adjust:exact; print-color-adjust:exact;
 }
-.project-overview > h1 {
-  color:#20313e; line-height:1.22; font-weight:800;
+.project-overview > .display {
   margin:1mm 0 3.5mm; padding:0 0 2.4mm;
   border-bottom:2pt solid #1c5a72;
 }
@@ -80,7 +80,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .case-actions>figure,.case-section>figure,.operations-actions>figure,.project-intro>figure,.market-problem>figure{flex:0 1 auto;min-height:0;}
 /* 본문과 제목을 유지하고 프로젝트 목업이 남은 세로 공간을 사용한다. */
 .project-overview > .project-intro{flex:1 1 0;}
-.project-overview > h1,.project-overview > section:not(.project-intro),.project-intro > p,.project-intro > ul{flex:0 0 auto;}
+.project-overview > .display,.project-overview > section:not(.project-intro),.project-intro > p,.project-intro > ul{flex:0 0 auto;}
 .project-intro > .project-hero-ui{flex:1 1 0;margin-bottom:1mm;padding:0;width:100%;}
 .project-hero-art{flex:1 1 0;min-height:0;container-type:size;display:flex;align-items:center;justify-content:center;}
 .project-hero-art img{flex:none;width:100%;height:100%;object-fit:contain;opacity:1;filter:none;-webkit-mask-image:none;mask-image:none;}
@@ -93,8 +93,8 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 
 .operations-lead{line-height:1.40;margin:0 0 1.5mm;}
 .operations-actions{flex:0 1 auto;}
-.operations-actions h3{margin:.8mm 0 .4mm;}
-.operations-result h3{margin:2mm 0 1mm;}
+.operations-actions h4{margin:.8mm 0 .4mm;}
+.operations-result h4{margin:2mm 0 1mm;}
 .operations-actions>p{line-height:1.31;margin:0 0 .45mm;}
 .ha-infra-original{margin:1.5mm 0 1.5mm;flex:0 0 auto;}
 .ha-infra-original img{width:100%;height:auto;max-height:151mm;object-fit:contain;}
@@ -103,7 +103,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 
 
 
-.sql-case h3{margin:2mm 0 1.2mm;}
+.sql-case h4{margin:2mm 0 1.2mm;}
 .sql-case>p{margin-bottom:1.1mm;}
 .sql-analysis-figure{margin:0 0 .4mm;}
 .sql-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:2.2mm;margin-top:1.2mm;}
@@ -113,7 +113,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .sql-plan{background:#193849;color:#f7fafb;border-color:#27465b;}
 .sql-evidence-note{color:#526473;font-size:var(--font-caption);line-height:1.32;margin:.8mm 0 .1mm;}
 .sql-result-block{margin:1mm 0 .5mm;padding:1mm 0 1.8mm;}
-.sql-result-block h3{margin:1.7mm 0 .8mm;}
+.sql-result-block h4{margin:1.7mm 0 .8mm;}
 .sql-result-block p{margin:.5mm 0 1.3mm;}
 .sql-result-block>p:last-child{line-height:1.46;}
 .sql-result-metric{display:flex;justify-content:space-between;gap:3mm;}
@@ -122,7 +122,7 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 
 /* V40: OMS 변경 대응 Activity + 런타임 인프라의 역할 분리 */
 .operations-change,.operations-ha{display:flex;flex-direction:column;min-height:0;}
-.operations-change h3,.operations-ha h3{margin:2mm 0 1mm;}
+.operations-change h4,.operations-ha h4{margin:2mm 0 1mm;}
 .operations-change>p,.operations-ha>p{line-height:1.40;margin:0 0 1.5mm;}
 .deployment-activity{margin:.7mm 0 .75mm;flex:0 0 auto;}
 .deployment-activity img{display:block;width:100%;height:auto;max-height:68.5mm;object-fit:contain;}

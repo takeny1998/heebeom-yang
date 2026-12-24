@@ -3,13 +3,14 @@
   "typography": {
     "tokens": {
       "--font-display": "32pt",
-      "--font-h1": "27pt",
-      "--font-h2": "16pt",
-      "--font-h3": "12pt",
-      "--font-h4": "11pt",
+      "--font-h1": "22pt",
+      "--font-h2": "18pt",
+      "--font-h3": "14pt",
+      "--font-h4": "12pt",
       "--font-body": "10pt",
       "--font-caption": "9pt",
-      "--font-code": "8pt"
+      "--font-code": "8pt",
+      "--font-h5": "11pt"
     },
     "fontSizeRules": {
       ":root": "var(--font-body)",
@@ -17,7 +18,7 @@
       "h2": "var(--font-h2)",
       "h3": "var(--font-h3)",
       "h4": "var(--font-h4)",
-      "h5": "var(--font-body)",
+      "h5": "var(--font-h5)",
       "h6": "var(--font-caption)",
       "code,pre": "var(--font-code)",
       "table": "var(--font-body)",

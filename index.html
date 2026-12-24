@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>양희범 | 백엔드 개발자 포트폴리오</title><link href="style.css" rel="stylesheet"/></head><body><main><article aria-labelledby="project-8" class="portfolio-project" data-project="oms" id="oms-project"><section class="project-overview" data-page="1" id="oms-overview"><h1 id="project-8">주문 관리 시스템</h1>
+<html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>양희범 | 백엔드 개발자 포트폴리오</title><link href="style.css" rel="stylesheet"/></head><body><main><article aria-labelledby="project-8" class="portfolio-project" data-project="oms" id="oms-project"><section class="project-overview" data-page="1" id="oms-overview"><p class="display" role="heading" aria-level="2" id="project-8">주문 관리 시스템</p>
 
 <section aria-label="프로젝트 소개" class="project-intro">
 <p>경북 소재 침대 및 매트리스 기업의 온라인과 매장 주문을 통합하고, 상품 연동부터 발주와 배송까지 관리하는 풀필먼트 시스템입니다. 기존 코드와 DB 없이 <strong>단독으로 구축해 약 2년간 운영했습니다.</strong></p>
@@ -8,9 +8,9 @@
 <ul><li><strong>최초 개발</strong> 2025.03~06</li><li><strong>참여 구성</strong> 개발자 1명(본인), 고객사 업무 담당자와 협의</li><li><strong>담당 범위</strong> 단독 설계, 백엔드, 인프라, 배포, 유지보수 및 후속 고도화</li><li><strong>운영 규모</strong> 업무 사용자 약 10~20명</li><li><strong>기술 스택</strong> Java, Spring Boot, JPA, MariaDB, Redis, AWS</li><li><strong>데모 저장소</strong> <a href="https://github.com/manibogo-oms/manibogo-oms-v2" rel="noopener noreferrer">github.com/manibogo-oms/manibogo-oms-v2</a></li></ul></section>
 <section aria-labelledby="oms-overview-heading-2"><h3 id="oms-overview-heading-2">주요 설계 과제</h3>
 <ul><li>신제품 출시마다 개발자가 개입하던 상품 및 옵션 연동을 <strong>운영자가 직접 관리</strong>할 수 있어야 했습니다.</li><li><strong>과거 주문의 판매 옵션을 보존</strong>하면서 현재 발주에 사용하는 분류를 변경할 수 있어야 했습니다.</li><li>새벽에도 배송 조회가 필요한 업무 특성을 고려해 제한된 예산 내에서 <strong>업무 연속성을 확보</strong>해야 했습니다.</li></ul></section>
-<section aria-labelledby="oms-overview-heading-3"><h3 id="oms-overview-heading-3">배운 점 및 아쉬움</h3><p>실제 기업의 업무 흐름을 모델링하고 지속적으로 유지보수한 경험은 <strong>DDD와 소프트웨어 아키텍처를 학습하는 계기</strong>가 되었습니다.</p><p>운영 중 다양한 문제를 해결하며 데이터베이스와 네트워크 등 기반 기술의 중요성을 체감했습니다. 특히 <strong>운영 환경의 관측성을 충분히 확보하지 못한 점</strong>이 아쉬움으로 남았습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h2 id="title-oms-model">운영자 중심의 상품 연동 모델 설계</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">기존 상품 연동 방식의 한계</h3><p>고객사는 기존 수동 상품 연동을 그대로 구현해 달라고 요청했지만, 실제 업무를 확인하니 <strong>매트리스의 특주 옵션과 신제품 변경 때마다 개발자 수정이 반복되는 것</strong>이 문제였습니다. 주문 당시 외부 옵션은 보존하고 신규 옵션은 자동 등록하며, 발주 및 배송용 분류는 운영자가 관리하는 별도 생명주기로 나눴습니다.</p></section>
-<section aria-labelledby="oms-model-actions-title" class="case-actions"><h3 id="oms-model-actions-title">상품 연동 모델 설계</h3>
-<h4 id="oms-model-heading-1">외부 원본 옵션 보존과 자동 등록</h4>
+<section aria-labelledby="oms-overview-heading-3"><h3 id="oms-overview-heading-3">배운 점 및 아쉬움</h3><p>실제 기업의 업무 흐름을 모델링하고 지속적으로 유지보수한 경험은 <strong>DDD와 소프트웨어 아키텍처를 학습하는 계기</strong>가 되었습니다.</p><p>운영 중 다양한 문제를 해결하며 데이터베이스와 네트워크 등 기반 기술의 중요성을 체감했습니다. 특히 <strong>운영 환경의 관측성을 충분히 확보하지 못한 점</strong>이 아쉬움으로 남았습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>01 / 09</span></footer></section><section data-page="2" id="oms-business"><h3 id="title-oms-model">운영자 중심의 상품 연동 모델 설계</h3><section aria-labelledby="oms-business-problem"><h4 id="oms-business-problem">기존 상품 연동 방식의 한계</h4><p>고객사는 기존 수동 상품 연동을 그대로 구현해 달라고 요청했지만, 실제 업무를 확인하니 <strong>매트리스의 특주 옵션과 신제품 변경 때마다 개발자 수정이 반복되는 것</strong>이 문제였습니다. 주문 당시 외부 옵션은 보존하고 신규 옵션은 자동 등록하며, 발주 및 배송용 분류는 운영자가 관리하는 별도 생명주기로 나눴습니다.</p></section>
+<section aria-labelledby="oms-model-actions-title" class="case-actions"><h4 id="oms-model-actions-title">상품 연동 모델 설계</h4>
+<h5 id="oms-model-heading-1">외부 원본 옵션 보존과 자동 등록</h5>
 <ul><li>외부 옵션명을 주문 당시의 값으로 저장하고 새 옵션은 상품별로 자동 등록했습니다. 변경 때마다 개발자가 사전 코드를 추가하던 경로를 없앴습니다.</li></ul><figure>
 <img alt="주문 연동 논리 스키마: 상품, 판매상품, 주문, 상품옵션, 주문옵션의 식별자 및 참조 관계" src="assets/oms-erd-readable-v31.svg"/>
 <figcaption class="diagram-caption"><strong>도식 1-1.</strong> 주문 연동 논리 ERD (
@@ -18,7 +18,7 @@
         V1, 2025.05.12
        </a>
        )</figcaption>
-</figure><h4 id="oms-model-heading-2">변경 가능한 업무용 분류 분리</h4>
+</figure><h5 id="oms-model-heading-2">변경 가능한 업무용 분류 분리</h5>
 <ul><li>운영자가 현재 발주 분류를 지정하도록 했습니다. 과거 주문의 원본은 그대로 남겨 추적성을 유지하면서도 현재 업무 규칙을 변경할 수 있습니다.</li></ul><table>
 <caption>
        상품옵션 레이블링 예시
@@ -77,35 +77,35 @@
 </tr>
 </tbody>
 </table><p>서로 다른 외부 옵션 '퀸 (Q)'와 '퀸 (1500mm)'를 같은 상품의 발주 기준 'Q'로 분류하는 예시입니다.</p></section>
-<section aria-labelledby="oms-model-heading-3"><h3 id="oms-model-heading-3">업무 개선 결과</h3>
+<section aria-labelledby="oms-model-heading-3"><h4 id="oms-model-heading-3">업무 개선 결과</h4>
 <ul><li><strong>개발자 사전 매핑에서 운영자 관리로 전환</strong>했습니다. 관리 품목은 7개에서 32개로 확대됐고, 이후 약 2년간 개발자 사전 매핑 없이 약 50개 상품과 600개 옵션을 운영했습니다.</li>
-<li>판매 옵션의 이름이나 형식이 바뀌어도 과거 주문의 원본을 훼손하지 않고 새 옵션을 연동할 수 있습니다.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>02 / 09</span></footer></section><section data-page="3" id="oms-index"><h2 id="title-oms-index">복합 인덱스를 활용한 주문 조회 최적화</h2>
-<section aria-labelledby="oms-index-heading-1" class="case-section index-asis"><h3 id="oms-index-heading-1">기존 조회 경로 분석</h3>
+<li>판매 옵션의 이름이나 형식이 바뀌어도 과거 주문의 원본을 훼손하지 않고 새 옵션을 연동할 수 있습니다.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>02 / 09</span></footer></section><section data-page="3" id="oms-index"><h3 id="title-oms-index">복합 인덱스를 활용한 주문 조회 최적화</h3>
+<section aria-labelledby="oms-index-heading-1" class="case-section index-asis"><h4 id="oms-index-heading-1">기존 조회 경로 분석</h4>
 <p>주문 약 4만 건을 이관한 이후 최신순 페이지네이션 조회에서 화면 주요 콘텐츠 표시 시간이 2초까지 증가했습니다. 주문 ID와 주문일시의 순서가 달라 <strong>일부 주문만 조회하더라도 전체 정렬과 디스크 임시 입출력이 발생</strong>하는 것을 실행계획에서 확인했습니다.</p><figure>
 <img alt="기존 조회: 전체 테이블 블록 접근, 정렬 버퍼와 디스크 임시 청크" src="assets/oms-sort-readable-v18.svg"/>
 <figcaption class="diagram-caption"><strong>도식 1-2.</strong> 전체 후보를 읽는 정렬 경로</figcaption>
 </figure></section>
-<section aria-labelledby="oms-index-heading-2" class="case-section index-tobe"><h3 id="oms-index-heading-2">업무 조회 패턴에 따른 인덱스 설계</h3>
-<h4>정렬 버퍼 증설</h4><p>정렬 버퍼 증설은 디스크 입출력을 줄일 수 있지만 <strong>전체 정렬 비용 자체를 해결하지 못합니다</strong>.</p>
-<h4>파티셔닝</h4><p>파티셔닝도 고려할 수 있었으나, 취소와 환불은 외부 판매채널에서 처리하고 <strong>내부에서는 주로 최신 주문의 발주와 배송 업무를 수행</strong>한다는 점에서 데이터 규모와 조회 특성상 필요성이 낮다고 판단했습니다.</p>
-<h4>복합 인덱스</h4><p>이에 최신 주문 중심의 페이지네이션에 맞춰 <strong>주문일시를 선두에 두고 검색 조건을 후행에 배치한 복합 인덱스</strong>를 설계했습니다. 인덱스의 정렬 순서대로 탐색해 <strong>전체 정렬을 제거하고 불필요한 테이블 접근을 줄였습니다</strong>.</p><figure>
+<section aria-labelledby="oms-index-heading-2" class="case-section index-tobe"><h4 id="oms-index-heading-2">업무 조회 패턴에 따른 인덱스 설계</h4>
+<h5>정렬 버퍼 증설</h5><p>정렬 버퍼 증설은 디스크 입출력을 줄일 수 있지만 <strong>전체 정렬 비용 자체를 해결하지 못합니다</strong>.</p>
+<h5>파티셔닝</h5><p>파티셔닝도 고려할 수 있었으나, 취소와 환불은 외부 판매채널에서 처리하고 <strong>내부에서는 주로 최신 주문의 발주와 배송 업무를 수행</strong>한다는 점에서 데이터 규모와 조회 특성상 필요성이 낮다고 판단했습니다.</p>
+<h5>복합 인덱스</h5><p>이에 최신 주문 중심의 페이지네이션에 맞춰 <strong>주문일시를 선두에 두고 검색 조건을 후행에 배치한 복합 인덱스</strong>를 설계했습니다. 인덱스의 정렬 순서대로 탐색해 <strong>전체 정렬을 제거하고 불필요한 테이블 접근을 줄였습니다</strong>.</p><figure>
 <img alt="주문일시 선두 복합 인덱스를 통한 순서 있는 Top-N 후보 접근의 원리 설명. 테이블 접근은 실제 SQL의 필터와 커버링 조건와 실행 계획에 따라 달라질 수 있음" src="assets/oms-index-checked-v31.svg"/>
 <figcaption class="diagram-caption"><strong>도식 1-3.</strong> 복합 인덱스를 통한 최신 주문 조회 (원리 도식)</figcaption>
 </figure></section>
-<section aria-labelledby="oms-index-heading-5"><h3 id="oms-index-heading-5">개선 결과</h3>
-<p>복합 인덱스 적용으로 SQL 실행 시간을 <strong>800ms에서 20ms로 약 40배 개선</strong>했으며, 주문 관리 화면의 주요 콘텐츠 표시 시간도 <strong>2초에서 0.6초로 약 70% 단축</strong>했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>03 / 09</span></footer></section><section data-page="4" id="oms-ha"><h2 id="title-oms-ha">업무 연속성을 고려한 운영 아키텍처 설계</h2>
+<section aria-labelledby="oms-index-heading-5"><h4 id="oms-index-heading-5">개선 결과</h4>
+<p>복합 인덱스 적용으로 SQL 실행 시간을 <strong>800ms에서 20ms로 약 40배 개선</strong>했으며, 주문 관리 화면의 주요 콘텐츠 표시 시간도 <strong>2초에서 0.6초로 약 70% 단축</strong>했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>03 / 09</span></footer></section><section data-page="4" id="oms-ha"><h3 id="title-oms-ha">업무 연속성을 고려한 운영 아키텍처 설계</h3>
 <p class="operations-lead">주문 관리 시스템이지만 기업 내부 업무 대부분을 담당하는 풀필먼트 시스템에 가까웠기에, 업무 연속성 확보가 중요했습니다.</p>
-<section aria-labelledby="oms-ha-heading-1" class="case-section operations-change"><h3 id="oms-ha-heading-1">고객 검증 기반 Blue-Green 배포</h3>
+<section aria-labelledby="oms-ha-heading-1" class="case-section operations-change"><h4 id="oms-ha-heading-1">고객 검증 기반 Blue-Green 배포</h4>
 <figure class="deployment-activity"><img alt="개발 변경부터 CI/CD, Green 배포, 고객 검증, 트래픽 전환과 Blue 복귀까지의 UML 활동도" src="assets/oms-deployment-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-4.</strong> 고객 검증 기반 Blue-Green 배포 활동도</figcaption></figure>
 <p>이전 개발 경험을 바탕으로 요구사항 변경을 주요 운영 위험으로 판단했습니다. 특히 업무 요구사항을 잘못 구현한 경우에도 고객이 운영 전환 전에 검증하고 수정할 수 있도록 Blue-Green 배포를 적용했습니다.</p>
 </section>
-<section aria-labelledby="oms-ha-heading-2" class="case-section operations-ha"><h3 id="oms-ha-heading-2">단일 AZ 장애에 대비한 고가용성 설계</h3>
+<section aria-labelledby="oms-ha-heading-2" class="case-section operations-ha"><h4 id="oms-ha-heading-2">단일 AZ 장애에 대비한 고가용성 설계</h4>
 <figure class="ha-infra-compact"><img alt="OMS AWS 운영 인프라: 세 가용 영역, VPC, ALB, WAS, MariaDB, Redis Sentinel, MHA와 Overlay VIP" src="assets/oms-infrastructure-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-5.</strong> AWS 고가용성 운영 아키텍처</figcaption></figure>
 <p>예상 트래픽과 제한된 예산을 고려해 단일 AZ 장애 대응을 목표로 설계했습니다.</p>
 <ul class="operations-decisions"><li><strong>RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. 특히 AWS의 SDN 환경을 고려해 라우팅 테이블의 대상 변경을 통한 Overlay VIP 전환을 구현했습니다.</li><li><strong>Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
 </section>
-<section aria-labelledby="oms-ha-heading-4" class="operations-result"><h3 id="oms-ha-heading-4">운영 결과</h3>
-<p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><h1 id="project-2">신발 가격비교 시스템</h1>
+<section aria-labelledby="oms-ha-heading-4" class="operations-result"><h4 id="oms-ha-heading-4">운영 결과</h4>
+<p>약 2년간 업무 중단 없이 시스템을 운영했습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section><footer><span>백엔드 개발 포트폴리오 | 2026.12.17</span><span>04 / 09</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="5" id="srs-overview"><p class="display" role="heading" aria-level="2" id="project-2">신발 가격비교 시스템</p>
 
 <section aria-label="프로젝트 소개" class="project-intro">
 <p>신발 거래 플랫폼 간 동일 상품과 사이즈를 식별해 가격을 비교하고 수익 기회를 탐색하는 시스템입니다. <strong>회원별 결제수단, 쿠폰, 회원등급을 반영해 예상 수익을 계산</strong>하고 알림을 전달합니다.</p>
@@ -151,30 +151,30 @@
 <ul><li><strong>개발 기간</strong> 2026.07 ~ 2026.10</li><li><strong>참여 인원</strong> 개발자 1명(본인), 관련 업계 종사자 2명</li><li><strong>담당 범위</strong> 백엔드, 수집기, 웹, 인프라 및 배포 자동화</li><li><strong>운영 현황</strong><ul><li>스테이징에서 최종 사용자 검증(베타) 진행 중, <strong>참여 사용자 약 5~10명</strong></li><li>시장 데이터 <strong>일 약 3만 건 처리</strong>, DB <strong>12~14 TPS</strong>, <strong>약 250 QPS</strong>, <strong>초당 약 1.4만 행 조회</strong></li></ul></li><li><strong>기술 스택</strong> Java, Spring Boot, JPA, MySQL, Kafka, RabbitMQ, OCI</li><li><strong>데모 저장소</strong> <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo" rel="noopener noreferrer">github.com/takeny1998/shoe-price-comparison-system-demo</a></li></ul></section>
 <section aria-labelledby="srs-overview-heading-2"><h3 id="srs-overview-heading-2">주요 설계 과제</h3>
 <ul><li>제한된 외부 API 호출량과 지속적으로 변동하는 시장 데이터 속에서 <strong>유효한 수익 기회를 탐색</strong>해야 했습니다.</li><li>시장마다 일관되지 않은 상품과 사이즈 표기를 식별하고 <strong>비동기 처리 과정에서 데이터 정합성</strong>을 유지해야 했습니다.</li><li>회원마다 다른 혜택 정책을 반영하면서 <strong>개인화 수익 계산과 알림을 독립적으로 처리</strong>해야 했습니다.</li></ul></section>
-<section aria-labelledby="srs-overview-heading-3"><h3 id="srs-overview-heading-3">배운 점 및 아쉬움</h3><p>수익 계산 아키텍처를 설계하며 AI 에이전트를 활용하더라도 비즈니스 요구사항과 외부 시스템의 제약을 고려한 <strong>아키텍처적 판단은 개발자의 몫</strong>임을 체감했습니다.</p><p>AI가 생성한 동적 쿼리로 인해 DB 과부하를 경험하면서, <strong>아키텍처와 컨벤션을 기반으로 AI의 코드 변경 의도와 영향 범위를 파악하고 기술적 타당성을 검토하는 역량</strong>이 중요함을 배웠습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>05 / 09</span></footer></section><section data-page="6" id="srs-problems"><h2 id="title-srs-initial">초기 아키텍처의 한계와 설계 과제</h2>
-<section aria-labelledby="problem-constraints" class="market-problem"><h3 id="problem-constraints">핵심 제약</h3>
+<section aria-labelledby="srs-overview-heading-3"><h3 id="srs-overview-heading-3">배운 점 및 아쉬움</h3><p>수익 계산 아키텍처를 설계하며 AI 에이전트를 활용하더라도 비즈니스 요구사항과 외부 시스템의 제약을 고려한 <strong>아키텍처적 판단은 개발자의 몫</strong>임을 체감했습니다.</p><p>AI가 생성한 동적 쿼리로 인해 DB 과부하를 경험하면서, <strong>아키텍처와 컨벤션을 기반으로 AI의 코드 변경 의도와 영향 범위를 파악하고 기술적 타당성을 검토하는 역량</strong>이 중요함을 배웠습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>05 / 09</span></footer></section><section data-page="6" id="srs-problems"><h3 id="title-srs-initial">초기 아키텍처의 한계와 설계 과제</h3>
+<section aria-labelledby="problem-constraints" class="market-problem"><h4 id="problem-constraints">핵심 제약</h4>
 <ol><li><strong>외부 API 제약과 데이터 변동:</strong> 시장마다 <strong>호출 한도와 응답 시간이 다르고, 조회 중에도 가격과 재고가 변경됩니다</strong>. 제한된 호출량 내에서 유효한 수익 기회를 탐색해야 했습니다.</li>
 <li><strong>비정형 데이터 식별:</strong> 상품명, 제품코드와 사이즈 표기가 같은 시장에서도 일관되지 않으며, 공식 상품 정보의 추가와 식별 기준의 보정에 따라 <strong>기존 식별 결과도 달라질 수 있었습니다</strong>.</li></ol>
 <figure class="option-identification-example"><img alt="같은 시장에서 상품별로 다른 제품코드와 사이즈 옵션 표기 사례" src="assets/29cm-option-ui-clean.webp"/></figure></section>
-<section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">초기 아키텍처와 한계</h3><figure><img alt="판매시장 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 2-1.</strong> 초기 시장 연쇄 조회 활동도</figcaption></figure><p>초기에는 제한된 API 호출량을 효율적으로 사용하기 위해 판매시장의 거래량 상위 상품을 선정하고 <strong>구매상품 조회와 식별, 가격 비교까지 연쇄적으로 처리</strong>하도록 설계했습니다.</p><p>MVP 운영 중 <strong>판매상품 수백 건의 요청만으로 가격 비교 처리가 지연됨을 확인</strong>했습니다. 신규 판매상품 관측과 구매상품 식별이 API 호출 한도를 공유했기 때문입니다.</p><p>요청 관리 서비스를 구현했지만 작업의 반복적인 대기와 재개, 우선순위, 대기 중 변경되는 데이터의 유효성까지 관리해야 했습니다. <strong>외부 데이터에 내부 업무의 생명주기를 종속시킨 것이 문제라고 판단했습니다.</strong></p></section>
+<section aria-labelledby="problem-market" class="market-problem"><h4 id="problem-market">초기 아키텍처와 한계</h4><figure><img alt="판매시장 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 2-1.</strong> 초기 시장 연쇄 조회 활동도</figcaption></figure><p>초기에는 제한된 API 호출량을 효율적으로 사용하기 위해 판매시장의 거래량 상위 상품을 선정하고 <strong>구매상품 조회와 식별, 가격 비교까지 연쇄적으로 처리</strong>하도록 설계했습니다.</p><p>MVP 운영 중 <strong>판매상품 수백 건의 요청만으로 가격 비교 처리가 지연됨을 확인</strong>했습니다. 신규 판매상품 관측과 구매상품 식별이 API 호출 한도를 공유했기 때문입니다.</p><p>요청 관리 서비스를 구현했지만 작업의 반복적인 대기와 재개, 우선순위, 대기 중 변경되는 데이터의 유효성까지 관리해야 했습니다. <strong>외부 데이터에 내부 업무의 생명주기를 종속시킨 것이 문제라고 판단했습니다.</strong></p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>06 / 09</span></footer></section><section data-page="7" id="srs-market-architecture">
-<h2>비동기 가격비교 아키텍처 설계</h2>
+<h3>비동기 가격비교 아키텍처 설계</h3>
 <figure><img alt="Collector, Product, Integration, Opportunity의 처리와 조건부 보상, 피봇 트랜잭션을 나타낸 UML 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 2-2.</strong> 시장별 독립 처리와 조건부 보상 활동도</figcaption></figure>
-<section aria-labelledby="srs-market-decision"><h3 id="srs-market-decision">외부 관측과 내부 업무의 생명주기 분리</h3><p>시장별로 독립적으로 관측하고, 관측마다 상품과 사이즈를 식별해 <strong>개별 유효기간을 가진 시장 가격</strong>을 갱신하도록 설계했습니다. 식별 결과가 변경되면 기존 가격을 제거하고 새로운 식별에 가격을 반영했습니다.</p><p>이로써 <strong>추가 API 호출 없이 유효한 시장 가격을 비교</strong>할 수 있었으며, 시장 간 연쇄 조회 작업의 대기, 재개 및 우선순위 관리 자체를 제거했습니다.</p></section>
-<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">비동기 데이터 정합성 확보</h3><p>독립적으로 관측한 데이터를 비동기로 반영하면 수집 순서와 처리 완료 순서가 달라질 수 있어 Saga를 도입했습니다.</p>
-<h4 id="srs-market-pivot">피봇 트랜잭션 설계</h4><p>발송된 알림은 회수할 수 없으므로 <strong>수익 결과와 알림 발행 요청의 확정을 피봇 트랜잭션으로 설정</strong>했습니다. 이를 기준으로 확정 이전의 보상 처리와 이후의 재시도를 분리했습니다.</p>
-<h4>최신성 검증과 조건부 보상</h4><p>확정 이전에는 <strong>상품 정보 저장 전과 최종 승인 시점에 최신성을 검증</strong>했습니다. 처리 순서가 역전되더라도 다른 회차의 변경을 훼손하지 않도록 해당 회차의 변경이 여전히 적용된 경우에만 조건부로 복원했습니다.</p></section>
+<section aria-labelledby="srs-market-decision"><h4 id="srs-market-decision">외부 관측과 내부 업무의 생명주기 분리</h4><p>시장별로 독립적으로 관측하고, 관측마다 상품과 사이즈를 식별해 <strong>개별 유효기간을 가진 시장 가격</strong>을 갱신하도록 설계했습니다. 식별 결과가 변경되면 기존 가격을 제거하고 새로운 식별에 가격을 반영했습니다.</p><p>이로써 <strong>추가 API 호출 없이 유효한 시장 가격을 비교</strong>할 수 있었으며, 시장 간 연쇄 조회 작업의 대기, 재개 및 우선순위 관리 자체를 제거했습니다.</p></section>
+<section aria-labelledby="srs-market-async"><h4 id="srs-market-async">비동기 데이터 정합성 확보</h4><p>독립적으로 관측한 데이터를 비동기로 반영하면 수집 순서와 처리 완료 순서가 달라질 수 있어 Saga를 도입했습니다.</p>
+<h5 id="srs-market-pivot">피봇 트랜잭션 설계</h5><p>발송된 알림은 회수할 수 없으므로 <strong>수익 결과와 알림 발행 요청의 확정을 피봇 트랜잭션으로 설정</strong>했습니다. 이를 기준으로 확정 이전의 보상 처리와 이후의 재시도를 분리했습니다.</p>
+<h5>최신성 검증과 조건부 보상</h5><p>확정 이전에는 <strong>상품 정보 저장 전과 최종 승인 시점에 최신성을 검증</strong>했습니다. 처리 순서가 역전되더라도 다른 회차의 변경을 훼손하지 않도록 해당 회차의 변경이 여전히 적용된 경우에만 조건부로 복원했습니다.</p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>07 / 09</span></footer></section>
 <section data-page="8" id="srs-member-architecture">
-<section aria-labelledby="srs-market-result" class="architecture-result-section"><h3 id="srs-market-result">비동기 가격비교 아키텍처 설계 결과</h3><p>그 결과 <strong>약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 비동기 처리 순서 역전에 대비한 설계로 <strong>시장 데이터 약 8,000건 규모의 취소를 종결</strong>했습니다.</p></section>
-<h2>개인화 수익 알림 아키텍처 설계</h2>
+<section aria-labelledby="srs-market-result" class="architecture-result-section"><h4 id="srs-market-result">비동기 가격비교 아키텍처 설계 결과</h4><p>그 결과 <strong>약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 비동기 처리 순서 역전에 대비한 설계로 <strong>시장 데이터 약 8,000건 규모의 취소를 종결</strong>했습니다.</p></section>
+<h3>개인화 수익 알림 아키텍처 설계</h3>
 <figure><img alt="공통 수익 기회 분배와 회원별 수익 계산 및 알림 전달 UML 컴포넌트 구조" src="assets/personalization-components-v69-restyled-v35.svg"/><figcaption class="diagram-caption"><strong>도식 2-3.</strong> 공통 수익 확정 및 회원별 처리 컴포넌트 구조</figcaption></figure>
-<section aria-labelledby="srs-member-calculation"><h3 id="srs-member-calculation">핵심 문제와 설계 방향</h3><p>개인화 수익 계산에는 회원마다 다른 결제수단, 쿠폰, 회원등급을 반영해야 합니다. 결제수단 20종, 쿠폰 30종, 회원등급 9단계만으로 5,400가지 조합이 가능하고 혜택 정책과 회원 설정도 독립적으로 변경됩니다. 이에 <strong>시장 기준의 수익 기회만 공통으로 확정하고 회원별 수익은 별도로 계산</strong>하도록 설계했습니다.</p></section>
-<section aria-labelledby="srs-member-isolation"><h3 id="srs-member-isolation" class="diagram-focus-heading">(1) 메시지 분배 방식과 트랜잭션 경계</h3><p>회원 전체를 일괄 처리할 경우 트랜잭션 장기화가 우려돼 가상 회원 1,000명과 수익 기회 8건의 동시 발생을 가정하고 Kafka 일괄 처리, Kafka 기반 작업 관리, RabbitMQ Fanout을 비교했습니다. 별도 고병렬 실험에서 Kafka 일괄 처리의 Outbox 삽입 교착으로 16개 처리 흐름 전체가 롤백됐습니다. 이에 <strong>회원별 트랜잭션을 분리하고 작업 분배를 브로커에 위임하는 RabbitMQ Fanout</strong>을 선택했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>08 / 09</span></footer></section><section data-page="9" id="srs-ai-sql">
-<h2>AI 생성 코드 검토와 DB 성능 최적화</h2>
+<section aria-labelledby="srs-member-calculation"><h4 id="srs-member-calculation">핵심 문제와 설계 방향</h4><p>개인화 수익 계산에는 회원마다 다른 결제수단, 쿠폰, 회원등급을 반영해야 합니다. 결제수단 20종, 쿠폰 30종, 회원등급 9단계만으로 5,400가지 조합이 가능하고 혜택 정책과 회원 설정도 독립적으로 변경됩니다. 이에 <strong>시장 기준의 수익 기회만 공통으로 확정하고 회원별 수익은 별도로 계산</strong>하도록 설계했습니다.</p></section>
+<section aria-labelledby="srs-member-isolation"><h4 id="srs-member-isolation" class="diagram-focus-heading">(1) 메시지 분배 방식과 트랜잭션 경계</h4><p>회원 전체를 일괄 처리할 경우 트랜잭션 장기화가 우려돼 가상 회원 1,000명과 수익 기회 8건의 동시 발생을 가정하고 Kafka 일괄 처리, Kafka 기반 작업 관리, RabbitMQ Fanout을 비교했습니다. 별도 고병렬 실험에서 Kafka 일괄 처리의 Outbox 삽입 교착으로 16개 처리 흐름 전체가 롤백됐습니다. 이에 <strong>회원별 트랜잭션을 분리하고 작업 분배를 브로커에 위임하는 RabbitMQ Fanout</strong>을 선택했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>08 / 09</span></footer></section><section data-page="9" id="srs-ai-sql">
+<h3>AI 생성 코드 검토와 DB 성능 최적화</h3>
 <p>AI 에이전트를 활용한 개발에서 가장 큰 어려움은 코드 변경에 따른 부작용과 영향 범위를 통제하는 것입니다. 이를 위해 <strong>DDD와 헥사고날 아키텍처를 기반으로 서브모듈별 책임과 의존 관계를 명시한 컨벤션을 도입</strong>했으며, 이를 활용해 실제 운영 중 발생한 DB 과부하의 원인을 신속하게 식별하고 개선했습니다.</p>
-<section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><figure class="sql-analysis-figure"><img alt="상품 모듈 구조와 병목 조사 대상 강조. 도메인 서비스와 Article 사이 점선은 같은 도메인 맥락을 나타냅니다." src="assets/srs-module-hierarchy-restored.svg"/><figcaption class="diagram-caption"><strong>도식 2-4.</strong> 상품 서비스의 모듈 구조와 병목 조사 경로</figcaption></figure><h3 id="srs-sql-discovery">모듈 컨벤션을 활용한 병목 추적</h3><p>서비스별 자원 사용량을 분석해 상품 서비스를 조사 대상으로 특정했습니다. 수집기를 중단한 이후에도 <strong>DB CPU 사용률이 최대 369%에 달하는 점</strong>에 주목해, 메시지 수신보다 데이터 조회 과정에 문제가 있을 것으로 판단했습니다.</p></section>
-<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">MySQL 실행계획 분석과 SQL 최적화</h3><p>AI가 DB 호출 횟수를 줄이기 위해 N개의 조회 조건을 하나의 동적 쿼리로 통합한 것을 확인했습니다. 그러나 OR로 결합된 N개의 서브쿼리가 세미 조인으로 변환되지 못해 외부 테이블의 후보 행마다 반복 평가될 수 있는 구조였습니다.</p><p>이를 식별 키별 고정 JPQL로 변경했으며, 별도 MySQL 실행계획 비교에서 <strong>FirstMatch 세미 조인으로 변환되는 것을 확인</strong>했습니다.</p><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
+<section aria-labelledby="srs-sql-discovery" class="case-section sql-case"><figure class="sql-analysis-figure"><img alt="상품 모듈 구조와 병목 조사 대상 강조. 도메인 서비스와 Article 사이 점선은 같은 도메인 맥락을 나타냅니다." src="assets/srs-module-hierarchy-restored.svg"/><figcaption class="diagram-caption"><strong>도식 2-4.</strong> 상품 서비스의 모듈 구조와 병목 조사 경로</figcaption></figure><h4 id="srs-sql-discovery">모듈 컨벤션을 활용한 병목 추적</h4><p>서비스별 자원 사용량을 분석해 상품 서비스를 조사 대상으로 특정했습니다. 수집기를 중단한 이후에도 <strong>DB CPU 사용률이 최대 369%에 달하는 점</strong>에 주목해, 메시지 수신보다 데이터 조회 과정에 문제가 있을 것으로 판단했습니다.</p></section>
+<section aria-labelledby="srs-sql-explain"><h4 id="srs-sql-explain">MySQL 실행계획 분석과 SQL 최적화</h4><p>AI가 DB 호출 횟수를 줄이기 위해 N개의 조회 조건을 하나의 동적 쿼리로 통합한 것을 확인했습니다. 그러나 OR로 결합된 N개의 서브쿼리가 세미 조인으로 변환되지 못해 외부 테이블의 후보 행마다 반복 평가될 수 있는 구조였습니다.</p><p>이를 식별 키별 고정 JPQL로 변경했으며, 별도 MySQL 실행계획 비교에서 <strong>FirstMatch 세미 조인으로 변환되는 것을 확인</strong>했습니다.</p><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
   -&gt; Filter: type='ARTICLE' AND
        <span class="code-keyword">OR(brand='NIKE' AND EXISTS) × 32</span>
     -&gt; Table scan on e (rows=200458)
@@ -187,4 +187,4 @@
       -&gt; Table scan on e (rows=200458)
     -&gt; Filter: locate(b.binding, ...) &gt; 0
       -&gt; Index lookup on b (fk_..._entry)</pre></div><figcaption class="diagram-caption"><strong>도식 2-6.</strong> MySQL 고정 SQL 실행계획 (식별자 축약)</figcaption></figure></div></section>
-<section aria-labelledby="srs-sql-outcome" class="sql-result-block"><h3 id="srs-sql-outcome">검증 결과</h3><p>변경 내용을 확인하기 위해 약 2,000건의 통합 및 상세 데이터를 생성하는 검증을 진행했습니다. 그 결과 <strong>DB CPU 사용률은 기존 고부하 구간의 최고 369%보다 낮은 23.96%</strong>를 기록했습니다.</p><p>이 과정에서 로컬 환경의 테스트만으로는 실제 운영 부하에서 발생하는 문제를 파악하기 어렵다는 점을 체감했습니다. 이를 계기로 <strong>운영 환경에서도 서비스별 자원 사용량과 처리 흐름을 추적할 수 있는 관측성 확보의 필요성</strong>을 인식했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>09 / 09</span></footer></section></article></main></body></html>
+<section aria-labelledby="srs-sql-outcome" class="sql-result-block"><h4 id="srs-sql-outcome">검증 결과</h4><p>변경 내용을 확인하기 위해 약 2,000건의 통합 및 상세 데이터를 생성하는 검증을 진행했습니다. 그 결과 <strong>DB CPU 사용률은 기존 고부하 구간의 최고 369%보다 낮은 23.96%</strong>를 기록했습니다.</p><p>이 과정에서 로컬 환경의 테스트만으로는 실제 운영 부하에서 발생하는 문제를 파악하기 어렵다는 점을 체감했습니다. 이를 계기로 <strong>운영 환경에서도 서비스별 자원 사용량과 처리 흐름을 추적할 수 있는 관측성 확보의 필요성</strong>을 인식했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.17</span><span>09 / 09</span></footer></section></article></main></body></html>
