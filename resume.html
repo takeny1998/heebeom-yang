@@ -8,76 +8,134 @@
 </head>
 <body>
 <main class="resume" aria-labelledby="resume-title">
-    <header>
-      <h1 id="resume-title">양희범</h1>
-      <p><strong>백엔드 개발자</strong> · <a href="mailto:takeny1998@gmail.com">takeny1998@gmail.com</a> · <a href="https://github.com/takeny1998">GitHub</a> · <a href="https://takeny1998.github.io/heebeom-yang/">포트폴리오</a></p>
-      <p>비즈니스 요구사항을 데이터 모델과 처리 구조로 해결하고, 운영 과정에서 성능과 안정성을 개선합니다.</p>
-    </header>
+  <header>
+    <p class="display" id="resume-title">양희범</p>
+    <p><strong>백엔드 개발자</strong></p>
+    <p><a href="mailto:takeny1998@gmail.com">takeny1998@gmail.com</a> · <a href="https://github.com/takeny1998">GitHub</a> · <a href="https://takeny1998.github.io/heebeom-yang/">포트폴리오</a></p>
+    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 기업의 주문 관리 시스템을 단독으로 구축해 약 2년간 운영하고 있습니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 처리 구조를 설계하고, 운영 중 발생하는 성능과 안정성 문제를 해결해 왔습니다.</p>
+  </header>
 
-    <h2>주요 개발 경험</h2>
+  <section class="resume-group" aria-labelledby="projects-title">
+    <h1 id="projects-title">프로젝트</h1>
     <article aria-labelledby="oms-title">
       <header>
-        <h3 id="oms-title">주문 관리 시스템</h3>
-        <p>2025.03–06 최초 개발 · Java, Spring Boot, JPA, MariaDB, Redis, AWS · <a href="https://takeny1998.github.io/heebeom-yang/#oms-overview">상세</a> · <a href="https://github.com/manibogo-oms/manibogo-oms-v2">데모 코드</a></p>
-        <p>침대·매트리스 기업의 주문·발주·배송을 통합하는 풀필먼트 시스템 단독 설계·개발·운영(업무 사용자 10~20명).</p>
+        <h2 id="oms-title">주문 관리 시스템</h2>
+        <p>침대·매트리스 기업의 주문부터 발주·배송까지의 업무를 효율화하고자 개발했습니다.</p>
+        <dl class="project-meta">
+          <dt>최초 개발</dt><dd>2025.03~06</dd>
+          <dt>참여 구성</dt><dd>개발자 1명(본인), 고객사 업무 담당자와 협업</dd>
+          <dt>담당 범위</dt><dd>단독 설계·개발·배포·운영</dd>
+          <dt>운영 현황</dt><dd>약 2년간 운영 중, 업무 사용자 10~20명</dd>
+        </dl>
+        <ul class="chip-list" aria-label="기술 스택">
+          <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MariaDB</li><li class="chip">Redis</li><li class="chip">AWS</li>
+        </ul>
+        <p><a href="https://takeny1998.github.io/heebeom-yang/#oms-overview">포트폴리오</a> · <a href="https://github.com/manibogo-oms/manibogo-oms-v2">데모 코드</a></p>
       </header>
-      <section>
-        <h4>운영자 중심의 업무 모델링</h4>
-        <p>특주 옵션이 빈번한 매트리스의 특성상 개발자 사전 매핑이 신제품 등록과 발주를 지연시키는 문제를 파악.</p>
-        <p><strong>신규 옵션은 원본 그대로 자동 등록하고, 운영자가 이후 여러 판매 옵션을 동일한 발주·배송 기준으로 라벨링하도록 설계.</strong></p>
-        <p><strong>약 2년간 개발자 개입 없이 상품 50개와 옵션 600개 연동 운영.</strong></p>
+      <section class="entry">
+        <h3>운영자 중심의 업무 모델링</h3>
+        <p>특주 옵션이 빈번한 매트리스의 특성상 개발자 사전 매핑이 신제품 등록과 발주를 지연시키는 문제를 파악했습니다.</p>
+        <p>이에 <strong>신규 옵션은 원본 그대로 자동 등록하고, 운영자가 이후 여러 판매 옵션을 동일한 발주·배송 기준으로 라벨링하도록 설계했습니다.</strong></p>
+        <p>그 결과 <strong>약 2년간 개발자 개입 없이 상품 50개와 옵션 600개를 연동해 운영하고 있습니다.</strong></p>
       </section>
-      <section>
-        <h4>주문 조회 최적화</h4>
-        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가해, 최신 주문 중심의 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회로 최적화.</strong></p>
-        <p><strong>SQL 실행 시간을 800ms에서 20ms로 개선</strong>하고, <strong>화면 LCP를 70% 단축.</strong></p>
+      <section class="entry">
+        <h3>주문 조회 최적화</h3>
+        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가해, 최신 주문 중심의 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회로 최적화했습니다.</strong></p>
+        <p>그 결과 <strong>SQL 실행 시간을 800ms에서 20ms로 개선</strong>하고, <strong>화면 LCP를 70% 단축했습니다.</strong></p>
       </section>
-      <section>
-        <h4>업무 연속성을 고려한 운영 아키텍처</h4>
-        <p>기업 내부의 핵심 업무를 상시 지원해야 한다는 점에서 업무 연속성 확보를 주요 설계 목표로 설정.</p>
-        <p>요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD를 구축</strong>하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라를 구축.</strong></p>
-        <p>지속적인 요구사항 변경에도 <strong>약 2년간 업무 중단 없이 운영.</strong></p>
+      <section class="entry">
+        <h3>업무 연속성을 고려한 운영 아키텍처</h3>
+        <p>기업 내부의 핵심 업무를 상시 지원해야 한다는 점에서 업무 연속성 확보를 주요 설계 목표로 설정했습니다.</p>
+        <p>요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD를 구축</strong>하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라를 구축했습니다.</strong></p>
+        <p>이를 통해 지속적인 요구사항 변경에도 <strong>약 2년간 업무 중단 없이 운영하고 있습니다.</strong></p>
       </section>
     </article>
 
     <article aria-labelledby="srs-title">
       <header>
-        <h3 id="srs-title">신발 가격비교 시스템</h3>
-        <p>2026.07–10 개발 · Java, Spring Boot, JPA, MySQL, Kafka, RabbitMQ, OCI · <a href="https://takeny1998.github.io/heebeom-yang/#srs-overview">상세</a> · <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo">데모 코드</a></p>
-        <p>신발 거래시장 간 동일 상품·사이즈 가격비교 및 개인화 수익 알림 서비스. 업계 종사자 2명과 협업해 단독 개발(스테이징 베타 5~10명).</p>
+        <h2 id="srs-title">신발 가격비교 시스템</h2>
+        <p>신발 거래시장의 가격 차이와 회원별 혜택을 활용해 개인화된 수익 기회를 제공하고자 개발했습니다.</p>
+        <dl class="project-meta">
+          <dt>개발 기간</dt><dd>2026.07~10</dd>
+          <dt>참여 구성</dt><dd>개발자 1명(본인), 업계 종사자 2명</dd>
+          <dt>담당 범위</dt><dd>백엔드·수집기·웹·인프라 및 배포 자동화</dd>
+          <dt>운영 현황</dt><dd>스테이징 베타 운영 중, 참여 사용자 5~10명</dd>
+        </dl>
+        <ul class="chip-list" aria-label="기술 스택">
+          <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MySQL</li><li class="chip">Kafka</li><li class="chip">RabbitMQ</li><li class="chip">OCI</li>
+        </ul>
+        <p><a href="https://takeny1998.github.io/heebeom-yang/#srs-overview">포트폴리오</a> · <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo">데모 코드</a></p>
       </header>
-      <section>
-        <h4>비동기 가격비교 아키텍처 설계</h4>
-        <p>외부 데이터 제약을 고려해 <strong>비정형 데이터에서 상품과 사이즈를 식별한 뒤 가격 데이터를 교체하고 유효한 가격을 비교하는 비동기 구조로 설계.</strong></p>
-        <p>비동기 처리 순서 역전과 알림의 비가역성을 고려해 <strong>수익과 알림 발행 요청의 확정을 피벗 트랜잭션으로 설정하고, 그 이전에 최신성 검증과 조건부 보상을 적용한 Saga 설계.</strong></p>
-        <p><strong>가격비교 과정에서 외부 API 호출을 제거</strong>하고, 약 14 TPS, 250 QPS의 운영 환경에서 <strong>데이터의 정합성을 유지.</strong></p>
+      <section class="entry">
+        <h3>비동기 가격비교 아키텍처 설계</h3>
+        <p>외부 데이터 제약을 고려해 <strong>비정형 데이터에서 상품과 사이즈를 식별한 뒤 가격 데이터를 교체하고 유효한 가격을 비교하는 비동기 구조로 설계했습니다.</strong></p>
+        <p>비동기 처리 순서 역전과 알림의 비가역성을 고려해 <strong>수익과 알림 발행 요청의 확정을 피벗 트랜잭션으로 설정하고, 그 이전에 최신성 검증과 조건부 보상을 적용한 Saga를 설계했습니다.</strong></p>
+        <p>이를 통해 <strong>가격비교 과정에서 외부 API 호출을 제거</strong>했으며, 약 14 TPS, 250 QPS의 운영 환경에서 <strong>데이터의 정합성을 유지하고 있습니다.</strong></p>
       </section>
-      <section>
-        <h4>개인화 수익 계산 아키텍처 설계</h4>
-        <p>수천 가지 회원별 혜택 조합과 정책·설정의 독립적인 변경을 고려해 <strong>공통 수익 기회와 개인화 수익 계산을 분리.</strong></p>
-        <p>트랜잭션 장기화와 작업 관리 비용을 고려해 <strong>공통 수익 기회를 Fan-out하고 회원별 독립 트랜잭션으로 처리.</strong></p>
-        <p>가상 회원 1,000명과 동시 수익 기회 8건의 비교 실험에서 <strong>회원별 완료 지연 P95 중앙값 5.22초를 보인 RabbitMQ 선택.</strong></p>
+      <section class="entry">
+        <h3>개인화 수익 계산 아키텍처 설계</h3>
+        <p>수천 가지 회원별 혜택 조합과 정책·설정의 독립적인 변경을 고려해 <strong>공통 수익 기회와 개인화 수익 계산을 분리했습니다.</strong></p>
+        <p>트랜잭션 장기화와 작업 관리 비용을 고려해 <strong>공통 수익 기회를 Fan-out하고 회원별 독립 트랜잭션으로 처리하도록 설계했습니다.</strong></p>
+        <p>가상 회원 1,000명과 동시 수익 기회 8건의 비교 실험을 통해 <strong>회원별 완료 지연 P95 중앙값 5.22초를 보인 RabbitMQ를 선택했습니다.</strong></p>
       </section>
-      <section>
-        <h4>유지보수성을 고려한 아키텍처 설계</h4>
-        <p>코드 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션 수립.</strong></p>
-        <p>이를 활용해 운영 DB 과부하를 추적하고, AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조를 실행계획으로 분석.</strong></p>
-        <p><strong>세미 조인 최적화가 가능한 조회 구조로 변경</strong>해 <strong>DB CPU 사용률을 최고 369%에서 23.96%로 개선.</strong></p>
+      <section class="entry">
+        <h3>유지보수성을 고려한 아키텍처 설계</h3>
+        <p>코드 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션을 수립했습니다.</strong></p>
+        <p>이를 활용해 운영 DB 과부하를 추적하고, AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조를 실행계획으로 분석했습니다.</strong></p>
+        <p>이에 <strong>세미 조인 최적화가 가능한 조회 구조로 변경</strong>해 <strong>DB CPU 사용률을 최고 369%에서 23.96%로 개선했습니다.</strong></p>
       </section>
     </article>
+  </section>
 
-    <section>
-      <h2>학력 및 교육</h2>
-      <p><strong>청주대학교 컴퓨터정보공학과 학사</strong> (2017.03–2023.02) · 학점 4.23/4.5<br>
-        부스트캠프 웹·모바일 8기 챌린지·멤버십 (2023.07–12) · 삼성SDS 대학생 알고리즘 특강 (2023.01–02)</p>
+  <section class="resume-group" aria-labelledby="education-awards-title">
+    <h1 id="education-awards-title">교육, 자격 및 수상</h1>
+    <section aria-labelledby="education-title">
+      <h2 id="education-title">교육</h2>
+      <section class="entry">
+        <h3>부스트캠프 웹·모바일 8기</h3>
+        <p class="caption">2023.07~12 · 챌린지 및 멤버십</p>
+        <p>JavaScript로 HTTP 통신, Git, 스트림, 웹 서버를 직접 구현하며 <strong>기술의 사용법보다 동작 원리와 설계 의도를 이해하는 학습 방식을 익혔습니다.</strong></p>
+      </section>
+      <section class="entry">
+        <h3>삼성SDS 대학생 알고리즘 특강</h3>
+        <p class="caption">2023.01~02</p>
+        <p>입력 규모와 시간 복잡도, 구현 비용을 비교하며 <strong>문제의 제약을 분석하고 적합한 해결책을 선택하는 방법을 배웠습니다.</strong></p>
+      </section>
+      <section class="entry">
+        <h3>청주대학교 컴퓨터정보공학과</h3>
+        <p class="caption">2017.03~2023.02 · 학사 · 학점 4.23/4.5</p>
+      </section>
     </section>
 
-    <section>
-      <h2>수상 및 자격</h2>
-      <p>SQLD (2025.12) · 삼성SDS SW역량테스트 Professional (2023.02) · 정보처리기사 (2022.06)<br>
-        충청북도 공공데이터 창업경진대회 최우수상 (2022.09) · 아이당 백엔드 개발<br>
-        제9회 K-HACKATHON 장려상 (2021.11) · 주차나라 Django 기반 풀스택 개발</p>
+    <section aria-labelledby="awards-title">
+      <h2 id="awards-title">자격 및 수상</h2>
+      <section class="entry">
+        <h3>SQL 개발자(SQLD)</h3>
+        <p class="caption">2025.12.12 · 한국데이터산업진흥원</p>
+        <p class="caption">자격번호: SQLD-059017642</p>
+      </section>
+      <section class="entry">
+        <h3>삼성SDS SW역량테스트 Professional</h3>
+        <p class="caption">2023.02.24 · 삼성SDS</p>
+        <p class="caption">인증번호: 231-02-137</p>
+      </section>
+      <section class="entry">
+        <h3>충청북도 공공데이터 활용 창업경진대회 최우수상</h3>
+        <p class="caption">2022.09.22 · 아이당 · 백엔드 개발</p>
+        <p>당뇨 환자의 식단 기록 부담을 줄이는 이미지 기반 서비스를 개발했습니다. 이를 통해 <strong>비즈니스 문제와 기술을 연결하고 구현과 시연으로 해결 가능성을 입증하는 경험을 쌓았습니다.</strong></p>
+      </section>
+      <section class="entry">
+        <h3>정보처리기사</h3>
+        <p class="caption">2022.06.17 · 한국산업인력공단</p>
+        <p class="caption">자격번호: 22201120390B</p>
+      </section>
+      <section class="entry">
+        <h3>제9회 K-HACKATHON 장려상</h3>
+        <p class="caption">2021.11.12 · 주차나라 · Django 기반 풀스택 개발</p>
+        <p>주차장 공유 서비스를 개발하며 <strong>기능 구현뿐만 아니라 서비스의 실제 실행 가능성을 입증하는 것이 중요하다는 점을 배웠습니다.</strong></p>
+      </section>
     </section>
+  </section>
 </main>
 </body>
 </html>

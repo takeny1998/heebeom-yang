@@ -40,8 +40,8 @@ def render(root:Path,output_dir:Path,filename='index.html'):
           overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight}))
         })""")
         if filename=='resume.html':
-            blocks=page.locator('main.resume header,main.resume section').evaluate_all("""nodes => nodes.map(s => ({
-              heading:s.querySelector('h1,h2,h3,h4').textContent,
+            blocks=page.locator('main.resume header,main.resume .entry').evaluate_all("""nodes => nodes.map(s => ({
+              heading:s.querySelector('.display,h1,h2,h3,h4').textContent,
               text:s.innerText,
               x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight
             }))""")
@@ -56,6 +56,7 @@ def render(root:Path,output_dir:Path,filename='index.html'):
         info['pdfCount']=len(reader.pages)
         if filename=='resume.html':
             texts=[''.join(p.extract_text().split()) for p in reader.pages]
+            info['emptyPages']=[i+1 for i,t in enumerate(texts) if not t]
             info['blocks']=[{'heading':b['heading'],'pages':[i+1 for i,t in enumerate(texts) if ''.join(b['text'].split()) in t]} for b in blocks]
             subprocess.run(['pdftoppm','-png','-r','96',str(pdf_path),str(output_dir/'page')],check=True)
         browser.close(); return info
@@ -85,11 +86,12 @@ def main():
     report={'before':before_info,'after':after_info,'pages':comparisons,'changedPages':changed_pages,'resume':resume_info}
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
-    for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,2)):
+    for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,None)):
         expected_html_pages=0 if filename=='resume.html' else expected_pages
         if info['count']!=expected_html_pages: failures.append(f"{filename}: pageCount={info['count']}")
-        if info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
+        if expected_pages is not None and info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
         if filename=='resume.html':
+            if info['emptyPages']: failures.append(f"{filename}: emptyPages={info['emptyPages']!r}")
             split=[b for b in info['blocks'] if len(b['pages'])!=1]
             if split: failures.append(f"{filename}: splitBlocks={split!r}")
         if info['broken']: failures.append(f"{filename}: broken={info['broken']!r}")

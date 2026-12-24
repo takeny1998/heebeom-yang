@@ -2,6 +2,7 @@
   "baselinePageSpecificSelectorsFile": "guard/css-page-specific-baseline.json",
   "typography": {
     "tokens": {
+      "--font-display": "32pt",
       "--font-h1": "27pt",
       "--font-h2": "16pt",
       "--font-h3": "12pt",
@@ -27,7 +28,10 @@
       ".mockup-screen": "3.6cqw",
       ".mockup-note": "var(--font-caption)",
       ".mockup-note strong": "var(--font-body)",
-      ".mockup-link span": "var(--font-caption)"
+      ".mockup-link span": "var(--font-caption)",
+      ".display": "var(--font-display)",
+      ".caption": "var(--font-caption)",
+      ".chip": "var(--font-caption)"
     },
     "policy": "레이아웃을 맞추기 위한 페이지·컴포넌트별 임의 font-size를 금지한다. SQL과 실행계획은 전역 code/pre 코드 스니펫 스타일을 공유하며, 공간 부족은 도식 크기·여백·문장 압축으로 해결한다. 서비스 목업 내부 화면은 기기 프레임 너비에 비례하는 별도 UI 크기를 사용하며, 외부 주석은 공통 본문 및 캡션 토큰을 사용한다."
   }

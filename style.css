@@ -2,6 +2,7 @@
 @page { size:A4 portrait; margin:0; }
 :root {
   --page-padding:12mm 16mm 18mm;
+  --font-display:32pt;
   --font-h1:27pt;
   --font-h2:16pt;
   --font-h3:12pt;
@@ -185,11 +186,22 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 :is(h1,h2,h3,h4,h5,h6) > a { color:inherit; text-decoration:none; }
 :is(h1,h2,h3,h4,h5,h6) > a:is(:hover,:focus-visible) { text-decoration:underline; }
 
-/* 이력서는 연속 문서로 구성하고 하위 경험 단위로 인쇄 페이지를 나눈다. */
+/* 공통 문서 요소 */
+.display { font-size:var(--font-display); line-height:1.22; font-weight:700; color:#20313e; margin:0 0 3.8mm; }
+.caption { font-size:var(--font-caption); line-height:1.45; color:#526473; margin:0 0 1.2mm; }
+.chip-list { display:flex; flex-wrap:wrap; gap:1.2mm; list-style:none; padding:0; margin:1.5mm 0 2mm; }
+.chip { font-size:var(--font-caption); line-height:1.35; color:#20313e; background:#eef2f5; border:.6pt solid #c5d2d9; border-radius:1.5mm; padding:.6mm 1.8mm; margin:0; }
+/* 이력서의 정보 계층과 인쇄 분할 */
 @page resume { margin:var(--page-padding); }
 main.resume { width:210mm; margin:7mm auto; padding:var(--page-padding); background:white; }
+.resume > header { margin-bottom:6mm; }
+.resume-group + .resume-group { margin-top:8mm; }
+.resume article + article { margin-top:6mm; }
+.project-meta { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:3mm; row-gap:.7mm; margin:0 0 1.5mm; }
+.project-meta dt { font-weight:700; }
+.project-meta dd { margin:0; }
 @media print {
   main.resume { page:resume; width:auto; margin:0; padding:0; }
-  .resume section,.resume header { break-inside:avoid; }
-  .resume header,.resume h2 { break-after:avoid; }
+  .resume .entry,.resume header { break-inside:avoid; }
+  .resume header,.resume :is(h1,h2,h3) { break-after:avoid; }
 }
