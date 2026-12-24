@@ -11,7 +11,7 @@
   <header class="document-flow">
     <p class="display" id="resume-title">양희범</p>
     <p class="resume-contact"><strong>백엔드 개발자</strong> · <a href="mailto:takeny1998@gmail.com">takeny1998@gmail.com</a> · <a href="https://github.com/takeny1998">GitHub</a> · <a href="https://takeny1998.github.io/heebeom-yang/">포트폴리오</a></p>
-    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 기업의 주문 관리 시스템을 단독으로 구축해 약 2년간 운영하고 있습니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 처리 구조를 설계하고, 운영 중 발생하는 성능과 안정성 문제를 해결해 왔습니다.</p>
+    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 아키텍처를 설계하고, 개발부터 운영까지 책임져 왔습니다.</p>
   </header>
 
   <section class="document-group document-flow" aria-labelledby="projects-title">
@@ -47,7 +47,7 @@
       <header class="document-flow">
         <div class="heading-row"><div class="inline-group"><h2 id="srs-title">신발 가격비교 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/takeny1998/shoe-price-comparison-system-demo"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 저장소</a></span></div><p class="caption">2026.07~10</p></div>
         <p>신발 거래 플랫폼 간 가격을 비교하고 회원별 혜택을 반영해 개인화된 수익 기회를 제공하는 서비스입니다.</p>
-        <p>시장마다 상품과 사이즈 표기가 일관되지 않고, 가격과 재고는 수시로 변하지만 데이터 조회 횟수는 제한적입니다. 이러한 제약 속에서 유효한 수익 기회를 탐색할 수 있도록 비동기 아키텍처를 설계했으며, 현재 5~10명의 사용자를 대상으로 베타 운영 중입니다.</p>
+        <p>시장마다 상품과 사이즈 표기가 다르고, 가격과 재고는 수시로 변하지만 데이터 조회 횟수는 제한적입니다. 현재 5~10명의 사용자를 대상으로 베타 운영 중입니다.</p>
         <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
           <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>업계 종사자 2명</span></li><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MySQL</li><li class="chip">Kafka</li><li class="chip">RabbitMQ</li><li class="chip">OCI</li>
         </ul>
@@ -60,9 +60,9 @@
       </section>
       <section class="entry document-flow">
         <h3>개인화 수익 계산 아키텍처 설계</h3>
-        <p>수천 가지 혜택 조합과 정책·회원 설정의 독립적인 변경을 고려해 <strong>공통 수익 기회만 확정하고 구독 회원에게 필요한 수익을 후속 계산</strong>하도록 설계했습니다.</p>
-        <p>트랜잭션 장기화와 비동기 작업의 정합성 관리 비용을 고려해 <strong>RabbitMQ 기반 회원별 독립 처리 구조</strong>를 선택했습니다.</p>
-        <p>이를 통해 <strong>전체 혜택 조합의 사전 계산 없이 개인화된 수익 기회를 제공</strong>하며, 가상 회원 1,000명과 동시 수익 기회 8건의 비교 실험에서 회원별 완료 지연 P95 중앙값 5.22초를 기록했습니다.</p>
+        <p>수천 가지 혜택 조합과 정책·회원 설정의 독립적인 변경을 고려해 <strong>공통 수익 기회와 개인화 수익 계산을 분리</strong>했습니다.</p>
+        <p>트랜잭션 장기화와 비동기 작업 관리 비용을 고려해, 가상 회원 1,000명·동시 수익 기회 8건의 비교 실험에서 회원별 완료 지연 <strong>P95 중앙값을 17.49초에서 5.22초로 단축한 RabbitMQ 기반 회원별 독립 처리 구조</strong>를 채택했습니다.</p>
+        <p>이를 통해 <strong>전체 혜택 조합의 사전 계산 없이 구독 회원에게 필요한 수익만 계산해 제공</strong>하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>유지보수성을 고려한 아키텍처 설계</h3>
@@ -79,8 +79,7 @@
       <h2 id="education-title">교육</h2>
       <section class="entry document-flow document-item">
         <div class="item-heading">
-          <div class="heading-row"><h4>부스트캠프 웹·모바일 8기</h4><p class="caption">2023.07~12</p></div>
-          <p class="caption">챌린지 및 멤버십</p>
+          <div class="heading-row"><h4>부스트캠프 웹·모바일 8기</h4><p class="caption">챌린지 및 멤버십 · 2023.07~12</p></div>
         </div>
       </section>
       <section class="entry document-flow document-item">
@@ -90,8 +89,7 @@
       </section>
       <section class="entry document-flow document-item">
         <div class="item-heading">
-          <div class="heading-row"><h4>청주대학교 컴퓨터정보공학과</h4><p class="caption">2017.03~2023.02</p></div>
-          <p class="caption">학사 · 학점 4.23/4.5</p>
+          <div class="heading-row"><h4>청주대학교 컴퓨터정보공학과</h4><p class="caption">학사 · 학점 4.23/4.5 · 2017.03~2023.02</p></div>
         </div>
       </section>
     </section>
@@ -100,14 +98,12 @@
       <h2 id="awards-title">자격 및 수상</h2>
       <section class="entry document-flow document-item">
         <div class="item-heading">
-          <div class="heading-row"><p class="item-name"><strong>SQL 개발자(SQLD)</strong></p><p class="caption">2025.12.12</p></div>
-          <p class="caption">한국데이터산업진흥원</p>
+          <div class="heading-row"><p class="item-name"><strong>SQL 개발자(SQLD)</strong></p><p class="caption">한국데이터산업진흥원 · 2025.12.12</p></div>
         </div>
       </section>
       <section class="entry document-flow document-item">
         <div class="item-heading">
-          <div class="heading-row"><p class="item-name"><strong>삼성SDS SW역량테스트 Professional</strong></p><p class="caption">2023.02.24</p></div>
-          <p class="caption">삼성SDS</p>
+          <div class="heading-row"><p class="item-name"><strong>삼성SDS SW역량테스트 Professional</strong></p><p class="caption">삼성SDS · 2023.02.24</p></div>
         </div>
       </section>
       <section class="entry document-flow document-item">
@@ -118,8 +114,7 @@
       </section>
       <section class="entry document-flow document-item">
         <div class="item-heading">
-          <div class="heading-row"><p class="item-name"><strong>정보처리기사</strong></p><p class="caption">2022.06.17</p></div>
-          <p class="caption">한국산업인력공단</p>
+          <div class="heading-row"><p class="item-name"><strong>정보처리기사</strong></p><p class="caption">한국산업인력공단 · 2022.06.17</p></div>
         </div>
       </section>
       <section class="entry document-flow document-item">
