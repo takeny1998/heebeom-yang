@@ -217,8 +217,8 @@ main.resume.is-paginated { padding:0; margin:0 auto; background:transparent; }
 
 /* 이력서의 가로형 정보 칩과 이력 메타데이터: 공통 본문 행간과 문단 여백 유지 */
 .resume .project-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1mm 3mm; margin:3.6mm 0 2.3mm; }
-.resume .project-heading-title { display:flex; align-items:baseline; flex-wrap:wrap; gap:1mm 3mm; }
-.resume .project-links { white-space:nowrap; }
+.resume .chip-link { display:inline-flex; align-items:center; gap:.9mm; color:#1c5a72; text-decoration:none; }
+.resume .chip-link:is(:hover,:focus-visible) { text-decoration:underline; }
 .resume .chip { display:inline-flex; align-items:center; gap:.9mm; padding:.4mm 1.4mm; }
 .chip-icon { width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .resume .chip-list { gap:.7mm; margin:.6mm 0 .8mm; }
