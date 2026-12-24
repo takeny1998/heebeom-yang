@@ -40,12 +40,18 @@ def render(root:Path,output_dir:Path,filename='index.html'):
           overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight}))
         })""")
         if filename=='resume.html':
+            page.wait_for_selector('main.resume.is-paginated')
+            info['screenPages']=page.locator('.resume-page').count()
+            info['pageOverflow']=page.locator('.resume-page-content').evaluate_all("""nodes => nodes.map((n,i) => ({p:i+1,x:n.scrollWidth-n.clientWidth,y:n.scrollHeight-n.clientHeight}))""")
             blocks=page.locator('main.resume header,main.resume .entry').evaluate_all("""nodes => nodes.map(s => ({
               heading:s.querySelector('.display,h1,h2,h3,h4').textContent,
               text:s.innerText,
+              screenPage:[...document.querySelectorAll('.resume-page')].indexOf(s.closest('.resume-page'))+1,
               x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight
             }))""")
             info['overflow']=[{'block':b['heading'],'x':b['x'],'y':b['y']} for b in blocks]
+            for i in range(info['screenPages']):
+                page.locator('.resume-page').nth(i).screenshot(path=str(output_dir/f'screen-{i+1}.png'))
             page.emulate_media(media='print')
         for n in range(1,info['count']+1):
             locator=page.locator(f'section[data-page="{n}"]')
@@ -57,7 +63,7 @@ def render(root:Path,output_dir:Path,filename='index.html'):
         if filename=='resume.html':
             texts=[''.join(p.extract_text().split()) for p in reader.pages]
             info['emptyPages']=[i+1 for i,t in enumerate(texts) if not t]
-            info['blocks']=[{'heading':b['heading'],'pages':[i+1 for i,t in enumerate(texts) if ''.join(b['text'].split()) in t]} for b in blocks]
+            info['blocks']=[{'heading':b['heading'],'screenPage':b['screenPage'],'pages':[i+1 for i,t in enumerate(texts) if ''.join(b['text'].split()) in t]} for b in blocks]
             subprocess.run(['pdftoppm','-png','-r','96',str(pdf_path),str(output_dir/'page')],check=True)
         browser.close(); return info
 
@@ -92,7 +98,10 @@ def main():
         if expected_pages is not None and info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
         if filename=='resume.html':
             if info['emptyPages']: failures.append(f"{filename}: emptyPages={info['emptyPages']!r}")
-            split=[b for b in info['blocks'] if len(b['pages'])!=1]
+            if info['pdfCount']!=info['screenPages']: failures.append(f"{filename}: screen/pdf page count mismatch")
+            bad_pages=[v for v in info['pageOverflow'] if v['x']>1 or v['y']>1]
+            if bad_pages: failures.append(f"{filename}: pageOverflow={bad_pages!r}")
+            split=[b for b in info['blocks'] if b['pages']!=[b['screenPage']]]
             if split: failures.append(f"{filename}: splitBlocks={split!r}")
         if info['broken']: failures.append(f"{filename}: broken={info['broken']!r}")
         bad=[v for v in info['overflow'] if v['x']>1 or v['y']>1]

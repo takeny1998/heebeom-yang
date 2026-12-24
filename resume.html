@@ -137,5 +137,84 @@
     </section>
   </section>
 </main>
+<script>
+// 원래 정보 계층을 유지하며, 실제 A4 본문 높이 안에 들어가는 항목을 순서대로 배치한다.
+document.fonts.ready.then(() => {
+  const main = document.querySelector('main.resume');
+  const original = [...main.childNodes];
+  const units = [];
+  let pending = [];
+  for (const node of main.querySelectorAll('header, .resume-group > h1, .resume-group > section > h2, .entry')) {
+    const parents = [];
+    for (let p = node.parentElement; p !== main; p = p.parentElement) parents.unshift(p);
+    pending.push({node, parents});
+    if (node.matches('.entry, main > header')) {
+      units.push(pending);
+      pending = [];
+    }
+  }
+  main.replaceChildren();
+  main.classList.add('is-paginated');
+  let page, content, parents;
+  for (const unit of units) {
+    if (!page) {
+      page = document.createElement('div');
+      page.className = 'resume-page';
+      content = document.createElement('div');
+      content.className = 'resume-page-content';
+      page.append(content);
+      main.append(page);
+      parents = new Map();
+    }
+    const added = [];
+    const newParents = [];
+    const appendUnit = () => {
+      for (const item of unit) {
+        let target = content;
+        for (const parent of item.parents) {
+          if (!parents.has(parent)) {
+            const clone = parent.cloneNode(false);
+            target.append(clone);
+            parents.set(parent, clone);
+            newParents.push(parent);
+            added.push(clone);
+          }
+          target = parents.get(parent);
+        }
+        const clone = item.node.cloneNode(true);
+        target.append(clone);
+        added.push(clone);
+      }
+    };
+    const occupied = content.childElementCount > 0;
+    appendUnit();
+    if (content.scrollHeight > content.clientHeight) {
+      if (!occupied) {
+        // 한 항목 자체가 한 쪽을 넘으면 자르지 않고 브라우저 기본 인쇄 분할로 되돌린다.
+        main.replaceChildren(...original);
+        main.classList.remove('is-paginated');
+        return;
+      }
+      for (const node of added.reverse()) node.remove();
+      for (const parent of newParents) parents.delete(parent);
+      page = document.createElement('div');
+      page.className = 'resume-page';
+      content = document.createElement('div');
+      content.className = 'resume-page-content';
+      page.append(content);
+      main.append(page);
+      parents = new Map();
+      added.length = 0;
+      newParents.length = 0;
+      appendUnit();
+      if (content.scrollHeight > content.clientHeight) {
+        main.replaceChildren(...original);
+        main.classList.remove('is-paginated');
+        return;
+      }
+    }
+  }
+});
+</script>
 </body>
 </html>
