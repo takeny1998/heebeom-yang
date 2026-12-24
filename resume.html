@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>양희범 | 백엔드 개발자 이력서</title>
-  <link rel="stylesheet" href="style.css?v=162cb4163f7e">
+  <link rel="stylesheet" href="style.css?v=f10b4c6738c1">
 </head>
 <body>
 <main class="resume" aria-labelledby="resume-title">
@@ -28,8 +28,7 @@
     </section>
     <section class="entry document-flow document-item">
       <div class="item-heading">
-        <div class="heading-row"><p class="item-name"><strong>충청북도 공공데이터 활용 창업경진대회 최우수상</strong></p><p class="caption">2022.09.22</p></div>
-        <p class="caption">출품명: 당뇨병 환자를 위한 이미지 기반 식단 관리 서비스 아이당 · 백엔드 개발</p>
+        <div class="heading-row"><p class="item-name"><strong>충청북도 공공데이터 활용 창업경진대회 최우수상</strong></p><p class="caption">아이당 · 백엔드 개발 · 2022.09.22</p></div>
       </div>
     </section>
     <section class="entry document-flow document-item">
@@ -39,8 +38,7 @@
     </section>
     <section class="entry document-flow document-item">
       <div class="item-heading">
-        <div class="heading-row"><p class="item-name"><strong>제9회 K-HACKATHON 장려상</strong></p><p class="caption">2021.11.12</p></div>
-        <p class="caption">출품명: 불법주차 해소를 위한 주차공간 거래 플랫폼 주차나라 · Django 기반 풀스택 개발</p>
+        <div class="heading-row"><p class="item-name"><strong>제9회 K-HACKATHON 장려상</strong></p><p class="caption">주차나라 · Django 기반 풀스택 개발 · 2021.11.12</p></div>
       </div>
     </section>
   </section>
@@ -49,7 +47,7 @@
     <h1 id="projects-title">프로젝트</h1>
     <article class="document-project document-flow" aria-labelledby="oms-title">
       <header class="document-flow">
-        <div class="heading-row"><div class="inline-group"><h2 id="oms-title">주문 관리 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/manibogo-oms/manibogo-oms-v2"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 저장소</a></span></div><p class="caption">2025.03~06</p></div>
+        <div class="heading-row"><div class="inline-group"><h2 id="oms-title">주문 관리 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/manibogo-oms/manibogo-oms-v2"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모</a></span></div><p class="caption">2025.03~06</p></div>
         <p>침대·매트리스 기업의 주문·발주·배송 업무를 지원하는 시스템입니다. 특주 옵션과 신제품 추가마다 개발자에게 의존하던 상품 연동 구조를 개선했으며, 약 2년간 업무 사용자 10~20명을 대상으로 운영하고 있습니다.</p>
         <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
           <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>고객사 업무 담당자</span></li><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MariaDB</li><li class="chip">Redis</li><li class="chip">AWS</li>
@@ -67,16 +65,15 @@
         <p>그 결과 SQL 실행 시간을 <strong>800ms에서 20ms로 개선</strong>하고, 화면 LCP를 <strong>70% 단축</strong>했습니다.</p>
       </section>
       <section class="entry document-flow">
-        <h3>안정적인 운영과 변경을 고려한 배포·인프라 설계</h3>
-        <p>기업 내부의 핵심 업무를 상시 지원해야 하므로 업무 중단을 최소화하는 운영 구조를 설계했습니다.</p>
-        <p>지속적인 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구축했습니다.</p>
+        <h3>업무 연속성을 고려한 운영 아키텍처</h3>
+        <p>기업 내부의 핵심 업무를 상시 지원해야 하므로 업무 연속성을 설계 목표로 삼았습니다. 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구성했습니다.</p>
         <p>이를 통해 <strong>지속적인 요구사항 변경에도 약 2년간 업무 중단 없이</strong> 운영하고 있습니다.</p>
       </section>
     </article>
 
     <article class="document-project document-flow" aria-labelledby="srs-title">
       <header class="document-flow">
-        <div class="heading-row"><div class="inline-group"><h2 id="srs-title">신발 가격비교 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/takeny1998/shoe-price-comparison-system-demo"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 저장소</a></span></div><p class="caption">2026.07~10</p></div>
+        <div class="heading-row"><div class="inline-group"><h2 id="srs-title">신발 가격비교 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/takeny1998/shoe-price-comparison-system-demo"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모</a></span></div><p class="caption">2026.07~10</p></div>
         <p>신발 거래 플랫폼 간 가격을 비교하고 회원별 혜택을 반영해 개인화된 수익 기회를 제공하는 서비스입니다.</p>
         <p>시장마다 상품과 사이즈 표기가 다르고, 가격과 재고는 수시로 변하지만 데이터 조회 횟수는 제한적입니다. 현재 5~10명의 사용자를 대상으로 베타 운영 중입니다.</p>
         <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
