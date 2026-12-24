@@ -197,9 +197,6 @@ main.resume { width:210mm; margin:7mm auto; padding:var(--page-padding); backgro
 .resume > header { margin-bottom:6mm; }
 .resume-group + .resume-group { margin-top:8mm; }
 .resume article + article { margin-top:6mm; }
-.project-meta { display:grid; grid-template-columns:max-content minmax(0,1fr); column-gap:3mm; row-gap:.7mm; margin:0 0 1.5mm; }
-.project-meta dt { font-weight:700; }
-.project-meta dd { margin:0; }
 @media print {
   main.resume { page:resume; width:auto; margin:0; padding:0; }
   .resume .entry,.resume header { break-inside:avoid; }
@@ -217,3 +214,24 @@ main.resume.is-paginated { padding:0; margin:0 auto; background:transparent; }
   .resume-page { margin:0; break-after:page; }
   .resume-page:last-child { break-after:auto; }
 }
+
+/* 이력서의 가로형 정보 칩과 이력 메타데이터 */
+.resume { line-height:1.44; }
+.resume .project-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1mm 3mm; margin:1.5mm 0 .8mm; }
+.resume .chip { display:inline-flex; align-items:center; gap:.9mm; padding:.4mm 1.4mm; }
+.chip-icon { width:1em; height:1em; flex:none; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.resume .chip-list { gap:.7mm; margin:.6mm 0 .8mm; }
+.resume .chip a { color:#1c5a72; }
+.resume .entry-heading { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.6mm 2mm; margin:1.8mm 0 1mm; }
+.resume .entry-heading .caption { margin:0; }
+.resume .entry h3 { margin:1.4mm 0 .8mm; }
+.resume .entry-heading h3 { margin:0; }
+.resume p { margin-bottom:.8mm; }
+.resume .display { margin-bottom:2mm; }
+.resume header { margin-bottom:1.5mm; }
+.resume > header,.resume-page-content > header { margin-bottom:3mm; }
+.resume article + article { margin-top:2mm; }
+.resume-group + .resume-group { margin-top:4mm; }
+.resume h1 { margin-bottom:2mm; }
+.resume h2 { margin-top:2.4mm; margin-bottom:1.2mm; }
+.resume .project-heading h2 { margin:0; }
