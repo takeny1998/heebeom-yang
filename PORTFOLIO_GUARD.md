@@ -4,9 +4,9 @@ CI는 문서와 도식의 실제 출력 결함 및 공통 디자인 규칙만 �
 
 ## 필수 검증
 
-- 문서: `index.html` 1~9쪽 및 `resume.html` 1~2쪽 번호, 공통 `style.css` 연결, 인라인 스타일 금지, 페이지 전용 CSS 신규 추가 금지, 공통 글꼴 크기 규칙.
+- 문서: `index.html` 1~9쪽 번호 및 `resume.html` 연속 문서(강제 페이지 번호 없음), 공통 `style.css` 연결, 인라인 스타일 금지, 페이지 전용 CSS 신규 추가 금지, 공통 글꼴 크기 규칙.
 - 도식: 선언형 정의와 생성 SVG 일치, 공통 스타일 및 형식, 실제 브라우저의 노드 중첩·연결선 관통·접점·텍스트 및 경계 검문.
-- 출력: 두 현재 문서의 HTML 페이지 수와 실제 PDF 페이지 수, 이미지 로딩, 페이지 영역 초과. 최종 PDF 및 페이지별 이미지 생성. 이력서 출력은 `artifacts/compare/resume/page-1.png`, `artifacts/compare/resume/page-2.png` 및 `artifacts/compare/final-resume.pdf`로 제공한다.
+- 출력: 포트폴리오의 HTML 페이지 수와 두 문서의 실제 PDF 페이지 수(포트폴리오 9쪽, 이력서 2쪽), 이미지 로딩, 영역 초과를 검문한다. 이력서는 CSS로 제목과 본문을 같은 하위 경험 블록으로 유지하고, 실제 PDF에서 각 블록이 한 쪽에 온전히 포함되는지 확인한다. 이력서 페이지 이미지는 실제 PDF를 Poppler로 렌더링한다. 이력서 출력은 `artifacts/compare/resume/page-1.png`, `artifacts/compare/resume/page-2.png` 및 `artifacts/compare/final-resume.pdf`로 제공한다.
 
 모든 검증은 하나의 GitHub Actions 작업에서 수행한다. 검문기나 관련 디자인 계약, 생성기 또는 CI 구성이 변경된 경우에만 고의 변형 테스트를 추가 수행한다. 정상 문안이나 도식 정의 수정에 대한 고의 변형 테스트는 반복하지 않는다.
 

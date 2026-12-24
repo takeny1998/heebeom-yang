@@ -33,18 +33,31 @@ def render(root:Path,output_dir:Path,filename='index.html'):
     with sync_playwright() as playwright:
         browser=playwright.chromium.launch(**browser_launch_kwargs())
         page=browser.new_page(viewport={'width':1100,'height':1400},device_scale_factor=1)
-        page.emulate_media(media='print'); page.set_content(embedded(root,filename),wait_until='load'); page.evaluate('document.fonts.ready')
+        page.emulate_media(media='screen' if filename=='resume.html' else 'print'); page.set_content(embedded(root,filename),wait_until='load'); page.evaluate('document.fonts.ready')
         info=page.evaluate("""() => ({
           count: document.querySelectorAll('section[data-page]').length,
           broken: [...document.images].filter(i => !i.complete || !i.naturalWidth).map(i => i.getAttribute('alt') || 'image'),
           overflow: [...document.querySelectorAll('section[data-page]')].map(s => ({p:Number(s.dataset.page),x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight}))
         })""")
+        if filename=='resume.html':
+            blocks=page.locator('main.resume header,main.resume section').evaluate_all("""nodes => nodes.map(s => ({
+              heading:s.querySelector('h1,h2,h3,h4').textContent,
+              text:s.innerText,
+              x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight
+            }))""")
+            info['overflow']=[{'block':b['heading'],'x':b['x'],'y':b['y']} for b in blocks]
+            page.emulate_media(media='print')
         for n in range(1,info['count']+1):
             locator=page.locator(f'section[data-page="{n}"]')
             if locator.count()==1: locator.screenshot(path=str(output_dir/f'page-{n}.png'))
         pdf_path=output_dir.parent/('final-resume.pdf' if filename=='resume.html' else 'final-portfolio.pdf')
         page.pdf(path=str(pdf_path),format='A4',print_background=True,prefer_css_page_size=True,margin={'top':'0','right':'0','bottom':'0','left':'0'})
-        info['pdfCount']=len(PdfReader(pdf_path).pages)
+        reader=PdfReader(pdf_path)
+        info['pdfCount']=len(reader.pages)
+        if filename=='resume.html':
+            texts=[''.join(p.extract_text().split()) for p in reader.pages]
+            info['blocks']=[{'heading':b['heading'],'pages':[i+1 for i,t in enumerate(texts) if ''.join(b['text'].split()) in t]} for b in blocks]
+            subprocess.run(['pdftoppm','-png','-r','96',str(pdf_path),str(output_dir/'page')],check=True)
         browser.close(); return info
 
 def compare_page(before_path:Path,after_path:Path,artifact_dir:Path,n:int):
@@ -73,8 +86,12 @@ def main():
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
     for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,2)):
-        if info['count']!=expected_pages: failures.append(f"{filename}: pageCount={info['count']}")
+        expected_html_pages=0 if filename=='resume.html' else expected_pages
+        if info['count']!=expected_html_pages: failures.append(f"{filename}: pageCount={info['count']}")
         if info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
+        if filename=='resume.html':
+            split=[b for b in info['blocks'] if len(b['pages'])!=1]
+            if split: failures.append(f"{filename}: splitBlocks={split!r}")
         if info['broken']: failures.append(f"{filename}: broken={info['broken']!r}")
         bad=[v for v in info['overflow'] if v['x']>1 or v['y']>1]
         if bad: failures.append(f"{filename}: overflow={bad!r}")

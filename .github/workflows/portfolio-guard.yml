@@ -35,7 +35,7 @@ jobs:
       - name: 렌더 환경 설치
         run: |
           sudo apt-get update
-          sudo apt-get install -y fonts-noto-cjk
+          sudo apt-get install -y fonts-noto-cjk poppler-utils
           fc-match "Noto Sans CJK KR" | tee /tmp/portfolio-font.txt
           grep -qi "NotoSansCJK" /tmp/portfolio-font.txt
           python -m pip install --disable-pip-version-check playwright==1.49.1 pillow==11.0.0 beautifulsoup4==4.12.3 pypdf==5.9.0

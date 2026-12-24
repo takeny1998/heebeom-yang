@@ -55,7 +55,7 @@ def main():
     baseline=json.loads((root/design['baselinePageSpecificSelectorsFile']).read_text(encoding='utf-8'))['selectors']
     css=(root/'style.css').read_text(encoding='utf-8')
     failures=[]
-    for filename,expected_pages in (('index.html',9),('resume.html',2)):
+    for filename,expected_pages in (('index.html',9),('resume.html',0)):
         html=(root/filename).read_text(encoding='utf-8')
         document_failures=validate(html,css,design,baseline,expected_pages)
         if a.self_test and not document_failures:
@@ -64,7 +64,7 @@ def main():
                 (html.replace('href="style.css"','href="other.css"'),css,'공통 스타일 연결 불일치'),
                 (html,css+'\nsection[data-page="7"]{margin:0;}\n','페이지 전용 CSS 추가'),
                 (html,css+'\n.fake-component{font-size:8.55pt;}\n','공통 글꼴 크기 규칙 불일치'),
-                (html.replace('data-page="1"','data-page="77"'),css,'페이지 번호 불일치'),
+                (html.replace('data-page="1"','data-page="77"') if expected_pages else html+'<section data-page="77"></section>',css,'페이지 번호 불일치'),
             ]
             for mutated_html,mutated_css,expected in mutations:
                 if not any(x.startswith(expected) for x in validate(mutated_html,mutated_css,design,baseline,expected_pages)):
