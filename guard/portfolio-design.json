@@ -3,14 +3,14 @@
   "typography": {
     "tokens": {
       "--font-display": "32pt",
-      "--font-h1": "22pt",
-      "--font-h2": "18pt",
-      "--font-h3": "14pt",
-      "--font-h4": "12pt",
+      "--font-h1": "18pt",
+      "--font-h2": "16pt",
+      "--font-h3": "12pt",
+      "--font-h4": "11pt",
       "--font-body": "10pt",
       "--font-caption": "9pt",
       "--font-code": "8pt",
-      "--font-h5": "11pt"
+      "--font-h5": "10pt"
     },
     "fontSizeRules": {
       ":root": "var(--font-body)",

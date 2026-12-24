@@ -44,7 +44,7 @@ def render(root:Path,output_dir:Path,filename='index.html'):
             info['screenPages']=page.locator('.resume-page').count()
             info['pageOverflow']=page.locator('.resume-page-content').evaluate_all("""nodes => nodes.map((n,i) => ({p:i+1,x:n.scrollWidth-n.clientWidth,y:n.scrollHeight-n.clientHeight}))""")
             blocks=page.locator('main.resume header,main.resume .entry').evaluate_all("""nodes => nodes.map(s => ({
-              heading:s.querySelector('.display,h1,h2,h3,h4').textContent,
+              heading:s.querySelector('.display,h1,h2,h3,h4,.item-name').textContent,
               text:s.innerText,
               screenPage:[...document.querySelectorAll('.resume-page')].indexOf(s.closest('.resume-page'))+1,
               x:s.scrollWidth-s.clientWidth,y:s.scrollHeight-s.clientHeight
