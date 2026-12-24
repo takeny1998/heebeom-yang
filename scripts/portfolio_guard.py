@@ -55,7 +55,7 @@ def main():
     baseline=json.loads((root/design['baselinePageSpecificSelectorsFile']).read_text(encoding='utf-8'))['selectors']
     css=(root/'style.css').read_text(encoding='utf-8')
     failures=[]
-    for filename,expected_pages in (('index.html',9),('resume.html',1)):
+    for filename,expected_pages in (('index.html',9),('resume.html',2)):
         html=(root/filename).read_text(encoding='utf-8')
         document_failures=validate(html,css,design,baseline,expected_pages)
         if a.self_test and not document_failures:

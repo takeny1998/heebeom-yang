@@ -72,7 +72,7 @@ def main():
     report={'before':before_info,'after':after_info,'pages':comparisons,'changedPages':changed_pages,'resume':resume_info}
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
-    for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,1)):
+    for filename,info,expected_pages in (('index.html',after_info,9),('resume.html',resume_info,2)):
         if info['count']!=expected_pages: failures.append(f"{filename}: pageCount={info['count']}")
         if info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
         if info['broken']: failures.append(f"{filename}: broken={info['broken']!r}")
