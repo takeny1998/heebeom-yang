@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>양희범 | 백엔드 개발자 이력서</title>
-  <link rel="stylesheet" href="style.css?v=f8b308dcce1f">
+  <link rel="stylesheet" href="style.css?v=798b7837a5c8">
 </head>
 <body>
 <main class="resume" aria-labelledby="resume-title">
@@ -18,62 +18,57 @@
     <h1 id="projects-title">프로젝트</h1>
     <article class="document-project document-flow" aria-labelledby="oms-title">
       <header class="document-flow">
-        <div class="heading-row"><h2 id="oms-title">주문 관리 시스템</h2><p class="caption">최초 개발 2025.03~06</p></div>
-        <p>침대·매트리스 기업의 주문부터 발주·배송까지의 업무를 효율화하고자 개발했으며, 업무 사용자 10~20명을 대상으로 약 2년간 운영하고 있습니다.</p>
-        <ul class="chip-list project-info" aria-label="참여 구성 및 관련 링크">
-          <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>고객사 업무 담당자와 협업</span></li><li class="chip"><a class="chip-link" href="https://takeny1998.github.io/heebeom-yang/#oms-overview"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>포트폴리오</a></li><li class="chip"><a class="chip-link" href="https://github.com/manibogo-oms/manibogo-oms-v2"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 코드</a></li>
-        </ul>
-        <ul class="chip-list" aria-label="기술 스택">
-          <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MariaDB</li><li class="chip">Redis</li><li class="chip">AWS</li>
+        <div class="heading-row"><div class="inline-group"><h2 id="oms-title">주문 관리 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/manibogo-oms/manibogo-oms-v2"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 저장소</a></span></div><p class="caption">2025.03~06</p></div>
+        <p>침대·매트리스 기업의 주문·발주·배송 업무를 지원하는 시스템입니다. 특주 옵션과 신제품 추가마다 개발자에게 의존하던 상품 연동 구조를 개선했으며, 약 2년간 업무 사용자 10~20명을 대상으로 운영하고 있습니다.</p>
+        <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
+          <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MariaDB</li><li class="chip">Redis</li><li class="chip">AWS</li>
         </ul>
       </header>
       <section class="entry document-flow">
-        <h3>운영자 중심의 업무 모델링</h3>
-        <p>고객사는 특주 옵션과 판매 구성 변경 시 개발자에게 연동 작업을 의존해 신제품 출시가 지연되는 문제를 겪고 있었습니다. 기존 업무를 분석해 <strong>주문 연동 시점에 내부 상품·옵션 코드를 확정해 저장하는 구조</strong>가 원인이라고 판단했습니다.</p>
-        <p>이에 <strong>신규 옵션은 원본 그대로 자동 등록</strong>하고, 운영자가 이후 여러 판매 옵션을 동일한 발주·배송 기준으로 <strong>라벨링</strong>하도록 설계했습니다.</p>
+        <h3>내부 업무를 고려한 상품 연동 구조 설계</h3>
+        <p>기존 업무를 분석해 <strong>주문 연동 시점에 내부 상품·옵션 코드를 확정해 저장하는 구조</strong>가 판매 구성 변경을 제약한다고 판단했습니다.</p>
+        <p><strong>외부 상품 연동과 내부 업무용 분류의 생명주기를 분리</strong>해 신규 옵션은 원본 그대로 자동 등록하고, 운영자가 발주·배송 기준으로 라벨링하도록 설계했습니다.</p>
         <p>그 결과 약 2년간 <strong>개발자 개입 없이 상품 50개와 옵션 600개</strong>를 연동해 운영하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
-        <h3>주문 조회 최적화</h3>
-        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가해, 최신 주문 중심의 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회</strong>로 최적화했습니다.</p>
+        <h3>업무 특성을 고려한 주문 조회 최적화</h3>
+        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가했습니다. 최신 주문을 중심으로 조회하는 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회</strong>로 최적화했습니다.</p>
         <p>그 결과 SQL 실행 시간을 <strong>800ms에서 20ms로 개선</strong>하고, 화면 LCP를 <strong>70% 단축</strong>했습니다.</p>
       </section>
       <section class="entry document-flow">
-        <h3>업무 연속성을 고려한 운영 아키텍처</h3>
-        <p>기업 내부의 핵심 업무를 상시 지원해야 한다는 점에서 업무 연속성 확보를 주요 설계 목표로 설정했습니다.</p>
-        <p>요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구축했습니다.</p>
-        <p>이를 통해 지속적인 요구사항 변경에도 <strong>약 2년간 업무 중단 없이</strong> 운영하고 있습니다.</p>
+        <h3>안정적인 운영과 변경을 고려한 배포·인프라 설계</h3>
+        <p>기업 내부의 핵심 업무를 상시 지원해야 하므로 업무 중단을 최소화하는 운영 구조를 설계했습니다.</p>
+        <p>지속적인 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구축했습니다.</p>
+        <p>이를 통해 <strong>지속적인 요구사항 변경에도 약 2년간 업무 중단 없이</strong> 운영하고 있습니다.</p>
       </section>
     </article>
 
     <article class="document-project document-flow" aria-labelledby="srs-title">
       <header class="document-flow">
-        <div class="heading-row"><h2 id="srs-title">신발 가격비교 시스템</h2><p class="caption">개발 2026.07~10</p></div>
-        <p>신발 거래시장의 가격 차이와 회원별 혜택을 활용해 개인화된 수익 기회를 제공하고자 개발했으며, 현재 참여 사용자 5~10명을 대상으로 스테이징 베타 운영 중입니다.</p>
-        <ul class="chip-list project-info" aria-label="참여 구성 및 관련 링크">
-          <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>업계 종사자 2명</span></li><li class="chip"><a class="chip-link" href="https://takeny1998.github.io/heebeom-yang/#srs-overview"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>포트폴리오</a></li><li class="chip"><a class="chip-link" href="https://github.com/takeny1998/shoe-price-comparison-system-demo"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 코드</a></li>
-        </ul>
-        <ul class="chip-list" aria-label="기술 스택">
-          <li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MySQL</li><li class="chip">Kafka</li><li class="chip">RabbitMQ</li><li class="chip">OCI</li>
+        <div class="heading-row"><div class="inline-group"><h2 id="srs-title">신발 가격비교 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/takeny1998/shoe-price-comparison-system-demo"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모 저장소</a></span></div><p class="caption">2026.07~10</p></div>
+        <p>신발 거래 플랫폼 간 가격을 비교하고 회원별 혜택을 반영해 개인화된 수익 기회를 제공하는 서비스입니다.</p>
+        <p>시장마다 상품과 사이즈 표기가 일관되지 않고, 가격과 재고는 수시로 변하지만 데이터 조회 횟수는 제한적입니다. 이러한 제약 속에서 유효한 수익 기회를 탐색할 수 있도록 비동기 아키텍처를 설계했으며, 현재 5~10명의 사용자를 대상으로 베타 운영 중입니다.</p>
+        <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
+          <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>업계 종사자 2명</span></li><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MySQL</li><li class="chip">Kafka</li><li class="chip">RabbitMQ</li><li class="chip">OCI</li>
         </ul>
       </header>
       <section class="entry document-flow">
         <h3>비동기 가격비교 아키텍처 설계</h3>
-        <p>외부 데이터 제약을 고려해 비정형 데이터에서 상품과 사이즈를 식별한 뒤 <strong>가격 데이터를 교체하고 유효한 가격을 비교하는 비동기 구조</strong>로 설계했습니다.</p>
-        <p>비동기 처리 순서 역전과 알림의 비가역성을 고려해 <strong>수익과 알림 발행 요청의 확정을 피벗 트랜잭션</strong>으로 설정하고, 그 이전에 <strong>최신성 검증과 조건부 보상</strong>을 적용한 Saga를 설계했습니다.</p>
-        <p>이를 통해 <strong>가격비교 과정에서 외부 API 호출을 제거</strong>했으며, 약 14 TPS, 250 QPS의 운영 환경에서 <strong>데이터의 정합성</strong>을 유지하고 있습니다.</p>
+        <p>가격비교 과정에서 구매시장 상품을 조회하고 식별하는 연쇄 구조로 인해 외부 API 호출 대기가 반복됐습니다.</p>
+        <p><strong>시장별 상품 식별과 가격비교의 생명주기를 분리</strong>하고, 독립적으로 갱신된 유효한 가격을 비교하도록 설계했습니다. 비동기 처리 순서 역전과 알림의 비가역성을 고려해 최신성 검증과 조건부 보상을 적용한 Saga를 설계했습니다.</p>
+        <p>그 결과 <strong>외부 상품 조회 대기에 따른 가격비교 병목을 해소</strong>했으며, 약 14 TPS, 250 QPS의 운영 환경에서 데이터 정합성을 유지하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>개인화 수익 계산 아키텍처 설계</h3>
-        <p>수천 가지 회원별 혜택 조합과 정책·설정의 독립적인 변경을 고려해 <strong>공통 수익 기회와 개인화 수익 계산을 분리</strong>했습니다.</p>
-        <p>트랜잭션 장기화와 작업 관리 비용을 고려해 공통 수익 기회를 <strong>Fan-out</strong>하고 <strong>회원별 독립 트랜잭션</strong>으로 처리하도록 설계했습니다.</p>
-        <p>가상 회원 1,000명과 동시 수익 기회 8건의 비교 실험을 통해 회원별 완료 지연 <strong>P95 중앙값 5.22초</strong>를 보인 <strong>RabbitMQ</strong>를 선택했습니다.</p>
+        <p>수천 가지 혜택 조합과 정책·회원 설정의 독립적인 변경을 고려해 <strong>공통 수익 기회만 확정하고 구독 회원에게 필요한 수익을 후속 계산</strong>하도록 설계했습니다.</p>
+        <p>트랜잭션 장기화와 비동기 작업의 정합성 관리 비용을 고려해 <strong>RabbitMQ 기반 회원별 독립 처리 구조</strong>를 선택했습니다.</p>
+        <p>이를 통해 <strong>전체 혜택 조합의 사전 계산 없이 개인화된 수익 기회를 제공</strong>하며, 가상 회원 1,000명과 동시 수익 기회 8건의 비교 실험에서 회원별 완료 지연 P95 중앙값 5.22초를 기록했습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>유지보수성을 고려한 아키텍처 설계</h3>
         <p>코드 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션</strong>을 수립했습니다.</p>
-        <p>이를 활용해 운영 DB 과부하를 추적하고, AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조</strong>를 실행계획으로 분석했습니다.</p>
-        <p>이에 <strong>세미 조인 최적화가 가능한 조회 구조</strong>로 변경해 DB CPU 사용률을 <strong>최고 369%에서 23.96%로 개선</strong>했습니다.</p>
+        <p>이를 기반으로 운영 DB 과부하를 추적해 AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조</strong>를 실행계획으로 분석했습니다.</p>
+        <p><strong>세미 조인 최적화가 가능한 조회 구조</strong>로 변경해 DB CPU 사용률을 <strong>최고 369%에서 23.96%로 개선</strong>했습니다.</p>
       </section>
     </article>
   </section>
@@ -82,43 +77,59 @@
     <h1 id="education-awards-title">교육, 자격 및 수상</h1>
     <section class="document-flow" aria-labelledby="education-title">
       <h2 id="education-title">교육</h2>
-      <section class="entry document-flow">
-        <div class="heading-row"><h4>부스트캠프 웹·모바일 8기</h4><p class="caption">2023.07~12</p></div>
-        <p class="caption">챌린지 및 멤버십</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><h4>부스트캠프 웹·모바일 8기</h4><p class="caption">2023.07~12</p></div>
+          <p class="caption">챌린지 및 멤버십</p>
+        </div>
         <p>JavaScript로 HTTP 통신, Git, 스트림, 웹 서버를 직접 구현하며 기술의 사용법보다 <strong>동작 원리와 설계 의도</strong>를 이해하는 학습 방식을 익혔습니다.</p>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><h4>삼성SDS 대학생 알고리즘 특강</h4><p class="caption">2023.01~02</p></div>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><h4>삼성SDS 대학생 알고리즘 특강</h4><p class="caption">2023.01~02</p></div>
+        </div>
         <p>입력 규모와 시간 복잡도, 구현 비용을 비교하며 <strong>문제의 제약을 분석하고 적합한 해결책을 선택</strong>하는 방법을 배웠습니다.</p>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><h4>청주대학교 컴퓨터정보공학과</h4><p class="caption">2017.03~2023.02</p></div>
-        <p class="caption">학사 · 학점 4.23/4.5</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><h4>청주대학교 컴퓨터정보공학과</h4><p class="caption">2017.03~2023.02</p></div>
+          <p class="caption">학사 · 학점 4.23/4.5</p>
+        </div>
       </section>
     </section>
 
     <section class="document-flow" aria-labelledby="awards-title">
       <h2 id="awards-title">자격 및 수상</h2>
-      <section class="entry document-flow">
-        <div class="heading-row"><p class="item-name"><strong>SQL 개발자(SQLD)</strong></p><p class="caption">2025.12.12</p></div>
-        <p class="caption">한국데이터산업진흥원 · 자격번호: SQLD-059017642</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><p class="item-name"><strong>SQL 개발자(SQLD)</strong></p><p class="caption">2025.12.12</p></div>
+          <p class="caption">한국데이터산업진흥원 · 자격번호: SQLD-059017642</p>
+        </div>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><p class="item-name"><strong>삼성SDS SW역량테스트 Professional</strong></p><p class="caption">2023.02.24</p></div>
-        <p class="caption">삼성SDS · 인증번호: 231-02-137</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><p class="item-name"><strong>삼성SDS SW역량테스트 Professional</strong></p><p class="caption">2023.02.24</p></div>
+          <p class="caption">삼성SDS · 인증번호: 231-02-137</p>
+        </div>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><p class="item-name"><strong>충청북도 공공데이터 활용 창업경진대회 최우수상</strong></p><p class="caption">2022.09.22</p></div>
-        <p class="caption">아이당 · 백엔드 개발</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><p class="item-name"><strong>충청북도 공공데이터 활용 창업경진대회 최우수상</strong></p><p class="caption">2022.09.22</p></div>
+          <p class="caption">아이당 · 백엔드 개발</p>
+        </div>
         <p>당뇨 환자의 식단 기록 부담을 줄이는 이미지 기반 서비스를 개발했습니다. 이를 통해 비즈니스 문제와 기술을 연결하고 <strong>구현과 시연으로 해결 가능성을 입증</strong>하는 경험을 쌓았습니다.</p>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><p class="item-name"><strong>정보처리기사</strong></p><p class="caption">2022.06.17</p></div>
-        <p class="caption">한국산업인력공단 · 자격번호: 22201120390B</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><p class="item-name"><strong>정보처리기사</strong></p><p class="caption">2022.06.17</p></div>
+          <p class="caption">한국산업인력공단 · 자격번호: 22201120390B</p>
+        </div>
       </section>
-      <section class="entry document-flow">
-        <div class="heading-row"><p class="item-name"><strong>제9회 K-HACKATHON 장려상</strong></p><p class="caption">2021.11.12</p></div>
-        <p class="caption">주차나라 · Django 기반 풀스택 개발</p>
+      <section class="entry document-flow document-item">
+        <div class="item-heading">
+          <div class="heading-row"><p class="item-name"><strong>제9회 K-HACKATHON 장려상</strong></p><p class="caption">2021.11.12</p></div>
+          <p class="caption">주차나라 · Django 기반 풀스택 개발</p>
+        </div>
         <p>주차장 공유 서비스를 개발하며 기능 구현뿐만 아니라 <strong>서비스의 실제 실행 가능성을 입증</strong>하는 것이 중요하다는 점을 배웠습니다.</p>
       </section>
     </section>

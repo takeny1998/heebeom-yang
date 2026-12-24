@@ -24,8 +24,8 @@ section[data-page] {
 }
 section[data-page]:last-child { break-after:auto; }
 /* 제목 계층: 문서 전체에서 같은 태그는 같은 크기와 장식을 사용한다. */
-h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 3.8mm; font-weight:700; color:#1c5a72; border-bottom:1.2pt solid #1c5a72; padding-bottom:1.5mm; }
-h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 2.3mm; font-weight:700; color:#1c5a72; }
+h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 2mm; font-weight:700; color:#1c5a72; border-bottom:1.2pt solid #1c5a72; padding-bottom:1.5mm; }
+h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 1.2mm; font-weight:700; color:#1c5a72; }
 h3 { font-size:var(--font-h3); line-height:1.42; margin:3.05mm 0 1.75mm; font-weight:700; color:#20313e; }
 .diagram-focus-heading { color:#923719; }
 h4 { font-size:var(--font-h4); line-height:1.45; margin:2.4mm 0 1.65mm; font-weight:700; color:#20313e; }
@@ -199,6 +199,12 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .document-flow { display:flex; flex-direction:column; }
 .document-flow > * { flex:none; }
 .heading-row { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; column-gap:3mm; }
+.inline-group { display:flex; align-items:baseline; flex-wrap:wrap; gap:1.2mm; }
+/* 동일한 항목 머리말 안에서 제목과 보조 정보의 여백을 한 번만 적용한다. */
+.item-heading { display:flex; flex-direction:column; gap:.8mm; margin:0 0 1.2mm; }
+.item-heading > .heading-row > *, .item-heading > .caption { margin:0; }
+.document-item > :last-child { margin-bottom:0; }
+.document-item + .document-item { margin-top:3mm; }
 .document-group + .document-group { margin-top:8mm; }
 .document-project + .document-project { margin-top:6mm; }
 /* 이력서의 정보 계층과 인쇄 분할 */
