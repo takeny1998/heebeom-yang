@@ -3,7 +3,7 @@
 <html lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>양희범 | 백엔드 개발자 포트폴리오</title><link href="style.css?v=2f110b5fe5c1" rel="stylesheet"/></head><body><main><article aria-labelledby="project-8" class="portfolio-project" data-project="oms" id="oms-project"><section class="project-overview" data-page="1" id="oms-overview"><p class="display" role="heading" aria-level="2" id="project-8">주문 관리 시스템</p>
 
 <section aria-label="프로젝트 소개" class="project-intro">
-<p>경북 소재 침대 및 매트리스 기업의 온라인과 매장 주문을 통합하고, 상품 연동부터 발주와 배송까지 관리하는 풀필먼트 시스템입니다. 기존 코드와 DB 없이 <strong>단독으로 구축해 2025년부터 운영하고 있습니다.</strong></p>
+<p>경북 소재 침대 및 매트리스 기업의 온라인과 매장 주문을 통합하고, 상품 연동부터 발주와 배송까지 관리하는 풀필먼트 시스템입니다. 기존 코드와 DB 없이 <strong>단독으로 구축해 2025년 4월부터 운영하고 있습니다.</strong></p>
 <figure class="project-hero-ui"><div class="project-hero-art"><img alt="주문 관리, 상품 및 옵션 연동 관리, 배송 조회 화면" src="assets/oms-service-overview.png" class="project-hero-cropped"/></div><div class="diagram-caption project-hero-labels"><div><strong>주문 관리</strong><span>주문 통합 및 발주와 배송 연동</span></div><div><strong>상품 및 옵션 연동 관리</strong><span>자동 등록 및 옵션 명칭 통일</span></div><div><strong>배송 조회</strong><span>지역별 묶음배송 및 운송장 조회</span></div></div></figure>
 <ul><li><strong>개발과 운영</strong> 2025.03~, 개발자 1명(본인), 고객사 업무 담당자와 협의, 업무 사용자 약 10~20명</li><li><strong>담당 범위</strong> 단독 설계, 화면, 백엔드, 인프라, 배포, 유지보수 및 후속 고도화 (AI 도구 미사용)</li><li><strong>기술 스택</strong> Java, Spring Boot, JPA, Thymeleaf, JavaScript, MariaDB, Redis, AWS</li><li><strong>데모 저장소</strong> <a href="https://github.com/manibogo-oms/manibogo-oms-v2" rel="noopener noreferrer">github.com/manibogo-oms/manibogo-oms-v2</a></li></ul></section>
 <section aria-labelledby="oms-overview-heading-2"><h3 id="oms-overview-heading-2">핵심 성과</h3>
@@ -40,20 +40,26 @@
 <p>복합 인덱스 적용으로 SQL 실행 시간을 <strong>800ms에서 20ms로 약 40배 개선</strong>했으며, 주문 관리 화면의 주요 콘텐츠 표시 시간도 <strong>2초에서 0.6초로 약 70% 단축</strong>했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>03 / 11</span></footer></section><section data-page="4" id="oms-ha"><h3 id="title-oms-ha">업무 연속성을 고려한 운영 아키텍처 설계</h3>
 <p>주문 관리 시스템이지만 기업 내부 업무 대부분을 담당하는 풀필먼트 시스템에 가깝고, 새벽에도 배송 조회가 필요해 업무 연속성 확보가 중요했습니다.</p>
 
+<section aria-labelledby="oms-ha-heading-1" class="case-section"><h4 id="oms-ha-heading-1">고객 검증 기반 Blue-Green 배포</h4>
+<figure class="deployment-activity"><img alt="개발 변경부터 CI/CD, Green 배포, 고객 검증, 트래픽 전환과 Blue 복귀까지의 UML 활동도" src="assets/oms-deployment-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-4.</strong> 고객 검증 기반 Blue-Green 배포 활동도</figcaption></figure>
+<p>이전 개발 경험을 바탕으로 요구사항 변경을 주요 운영 위험으로 판단했습니다. 특히 업무 요구사항을 잘못 구현한 경우에도 고객이 운영 전환 전에 검증하고 수정할 수 있도록 Blue-Green 배포를 적용했습니다.</p>
+</section>
 <section aria-labelledby="oms-ha-heading-2" class="case-section"><h4 id="oms-ha-heading-2">단일 AZ 장애에 대비한 고가용성 설계</h4>
-<figure class="ha-infra-compact"><img alt="OMS AWS 운영 인프라: 세 가용 영역, VPC, ALB, WAS, MariaDB, Redis Sentinel, MHA와 Overlay VIP" src="assets/oms-infrastructure-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-4.</strong> AWS 고가용성 운영 아키텍처</figcaption></figure>
+<figure class="ha-infra-compact"><img alt="OMS AWS 운영 인프라: 세 가용 영역, VPC, ALB, WAS, MariaDB, Redis Sentinel, MHA와 Overlay VIP" src="assets/oms-infrastructure-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-5.</strong> AWS 고가용성 운영 아키텍처</figcaption></figure>
 <p>예상 트래픽과 제한된 예산을 고려해 단일 AZ 장애 대응을 목표로 설계했습니다.</p>
 <ul><li><strong>RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. AWS VPC는 SDN 환경이라 <strong>L2 네트워크처럼 ARP로 VIP를 옮길 수 없습니다.</strong> 그래서 장애가 나면 라우팅 테이블의 대상을 새 DB로 바꾸는 Overlay VIP 전환을 구현하고, 실제 서버를 중단해 전환을 검증했습니다.</li><li><strong>Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
 </section>
-<footer><span>백엔드 개발 포트폴리오 | 2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-retrospect"><h3 id="title-oms-delivery">요구사항 변경에 대응한 배포와 운영</h3>
-<section aria-labelledby="oms-ha-heading-1" class="case-section"><h4 id="oms-ha-heading-1">고객 검증 기반 Blue-Green 배포</h4>
-<figure class="deployment-activity"><img alt="개발 변경부터 CI/CD, Green 배포, 고객 검증, 트래픽 전환과 Blue 복귀까지의 UML 활동도" src="assets/oms-deployment-v43.svg"/><figcaption class="diagram-caption"><strong>도식 1-5.</strong> 고객 검증 기반 Blue-Green 배포 활동도</figcaption></figure>
-<p>이전 개발 경험을 바탕으로 요구사항 변경을 주요 운영 위험으로 판단했습니다. 특히 업무 요구사항을 잘못 구현한 경우에도 고객이 운영 전환 전에 검증하고 수정할 수 있도록 Blue-Green 배포를 적용했습니다.</p>
-</section>
-<section aria-labelledby="oms-ha-heading-4" class="case-section"><h4 id="oms-ha-heading-4">운영 결과</h4><p>2025년부터 업무 중단 없이 시스템을 운영하고 있습니다. 특히 CI/CD를 활용해 예상했던 대로 UI/UX 전면 개편과 동적 정렬 기능 추가 등 지속적인 요구사항 변경에 대응할 수 있었습니다.</p></section>
-<section aria-labelledby="title-oms-retrospect" class="case-section"><h3 id="title-oms-retrospect">다시 개발한다면</h3><p>당시에는 기능을 구현하는 기술보다 그 기술을 실제 업무에 맞추는 일이 더 어려웠습니다. 24시간 사용하는 시스템의 구조를 아쉬움만으로 바꿀 수는 없어, 다음 프로젝트에서 개선했습니다.</p>
-<h4>도메인과 아키텍처</h4><p>묶음배송과 반품처럼 주문과 일대일로 맞지 않는 업무는 운영자가 직접 판단해야 했습니다. DDD를 학습하고, <a href="https://github.com/manibogo-oms/oms-v3" rel="noopener noreferrer">OMS V3</a>에서 <strong>주문, 공급, 풀필먼트를 분리해 다시 설계</strong>했습니다.</p>
-<h4>관측성</h4><p>문제가 생겼을 때 원인을 좁힐 지표가 부족했습니다. 신발 가격비교 시스템에서는 <strong>서비스별 자원 사용량과 처리 흐름을 Grafana로 추적</strong>하고 있습니다.</p></section>
+<footer><span>백엔드 개발 포트폴리오 | 2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-retrospect"><h3 id="title-oms-retrospect">회고: 비즈니스 문제를 다시 푼다면</h3>
+<section aria-labelledby="oms-ha-heading-4" class="case-section"><h4 id="oms-ha-heading-4">운영 결과와 좋았던 점</h4>
+<p><strong>약 1년 8개월간 업무 중단 없이 운영</strong>하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다. 제한된 환경에서 수동 상품 연동을 업무에 맞게 풀고, DB 조회 병목과 단일 AZ 장애 대응까지 직접 해결했습니다.</p>
+<p>이 경험으로 개발자가 어떤 직업인지 분명히 알았습니다. 기술은 비즈니스를 뒷받침하는 수단이며, 개발자는 <strong>비즈니스 문제를 기술적 사고로 풀고 그 결과를 안정적으로 유지하고 운영하는 사람</strong>입니다.</p></section>
+<section aria-labelledby="oms-unsolved" class="case-section"><h4 id="oms-unsolved">풀지 못한 비즈니스 문제</h4>
+<p>주문 하나의 상태로 발주, 배송, 반품까지 관리했습니다. 합배송이나 반품처럼 <strong>주문과 일대일로 맞지 않는 업무는 운영자가 직접 판단</strong>해야 했습니다. 당시에는 기능을 구현하는 기술보다 그 기술을 업무에 맞추는 일이 더 어려웠습니다.</p>
+<figure><img alt="주문 하나에 재고 부족에 따른 발주, 합배송 대기, 취소, 반품, 확정 상태가 모두 모인 흐름" src="assets/oms-order-state-v1.svg"/><figcaption class="diagram-caption"><strong>도식 1-6.</strong> 주문 하나에 모인 상태 흐름</figcaption></figure></section>
+<section aria-labelledby="oms-again" class="case-section"><h4 id="oms-again">다시 기회가 주어진다면</h4>
+<p>상태가 갈라지거나 되돌아가는 지점을 기준으로 업무를 나누겠습니다. 이 가정을 <a href="https://github.com/manibogo-oms/oms-v3" rel="noopener noreferrer">OMS V3</a>로 설계하고 구현해 보았습니다.</p>
+<ul><li><strong>풀필먼트:</strong> 출고지와 목적지가 같은 여러 주문을 한 배송으로 처리</li><li><strong>클레임:</strong> 취소와 반품을 주문과 분리하고, 출고 상태에 따라 승인이나 거부</li><li><strong>공급:</strong> 주문과 시점이 다른 발주를 따로 관리</li></ul>
+<figure><img alt="주문, 풀필먼트, 공급 컨텍스트가 도메인 이벤트로 협력하는 구조" src="assets/oms-v3-context-v1.svg"/><figcaption class="diagram-caption"><strong>도식 1-7.</strong> OMS V3의 컨텍스트와 도메인 이벤트</figcaption></figure></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>05 / 11</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="6" id="srs-overview"><p class="display" role="heading" aria-level="2" id="project-2">신발 가격비교 시스템</p>
 
 <section aria-label="프로젝트 소개" class="project-intro">

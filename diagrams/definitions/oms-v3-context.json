@@ -1,0 +1,364 @@
+{
+  "id": "oms-v3-context",
+  "asset": "assets/oms-v3-context-v1.svg",
+  "title": "OMS V3의 주문, 풀필먼트, 공급 컨텍스트와 도메인 이벤트",
+  "nodes": [
+    {
+      "id": "order-ctx",
+      "kind": "container",
+      "style": "module",
+      "label": "주문 컨텍스트",
+      "theme": "neutral",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "fulfillment-ctx",
+      "kind": "container",
+      "style": "module",
+      "label": "풀필먼트 컨텍스트",
+      "theme": "neutral",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "supply-ctx",
+      "kind": "container",
+      "style": "module",
+      "label": "공급 컨텍스트",
+      "theme": "neutral",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "claim",
+      "kind": "action",
+      "style": "action",
+      "label": "클레임",
+      "theme": "focus",
+      "size": "action",
+      "parent": "order-ctx"
+    },
+    {
+      "id": "order",
+      "kind": "action",
+      "style": "action",
+      "label": "주문",
+      "theme": "neutral",
+      "size": "action",
+      "parent": "order-ctx"
+    },
+    {
+      "id": "fulfillment",
+      "kind": "action",
+      "style": "action",
+      "label": "풀필먼트",
+      "theme": "neutral",
+      "size": "action",
+      "parent": "fulfillment-ctx"
+    },
+    {
+      "id": "shipping",
+      "kind": "action",
+      "style": "action",
+      "label": "배송",
+      "theme": "focus",
+      "size": "action",
+      "parent": "fulfillment-ctx"
+    },
+    {
+      "id": "inventory",
+      "kind": "action",
+      "style": "action",
+      "label": "재고",
+      "theme": "neutral",
+      "size": "action",
+      "parent": "fulfillment-ctx"
+    },
+    {
+      "id": "demand",
+      "kind": "action",
+      "style": "action",
+      "label": "소요",
+      "theme": "neutral",
+      "size": "action",
+      "parent": "supply-ctx"
+    },
+    {
+      "id": "procurement",
+      "kind": "action",
+      "style": "action",
+      "label": "발주",
+      "theme": "focus",
+      "size": "action",
+      "parent": "supply-ctx"
+    },
+    {
+      "id": "claim-created",
+      "kind": "object",
+      "style": "object",
+      "label": "클레임 접수됨",
+      "theme": "neutral",
+      "size": "activity"
+    },
+    {
+      "id": "claim-decided",
+      "kind": "object",
+      "style": "object",
+      "label": "클레임 승인/거부됨",
+      "theme": "neutral",
+      "size": "activity"
+    },
+    {
+      "id": "order-paid",
+      "kind": "object",
+      "style": "object",
+      "label": "주문 결제됨",
+      "theme": "neutral",
+      "size": "activity"
+    },
+    {
+      "id": "order-changed",
+      "kind": "object",
+      "style": "object",
+      "label": "주문 변경됨",
+      "theme": "neutral",
+      "size": "activity"
+    },
+    {
+      "id": "procurement-confirmed",
+      "kind": "object",
+      "style": "object",
+      "label": "발주 확정됨",
+      "theme": "neutral",
+      "size": "activity"
+    }
+  ],
+  "edges": [
+    {
+      "id": "claim-to-order",
+      "source": "claim",
+      "target": "order",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "association",
+      "arrow": false,
+      "route": "line"
+    },
+    {
+      "id": "fulfillment-to-shipping",
+      "source": "fulfillment",
+      "target": "shipping",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "auto-curve"
+    },
+    {
+      "id": "fulfillment-to-inventory",
+      "source": "fulfillment",
+      "target": "inventory",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "auto-curve"
+    },
+    {
+      "id": "demand-to-procurement",
+      "source": "demand",
+      "target": "procurement",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "line"
+    },
+    {
+      "id": "claim-to-claim-created",
+      "source": "claim",
+      "target": "claim-created",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve",
+      "sourceOffset": -11
+    },
+    {
+      "id": "claim-created-to-fulfillment",
+      "source": "claim-created",
+      "target": "fulfillment",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve",
+      "targetOffset": -11
+    },
+    {
+      "id": "fulfillment-to-claim-decided",
+      "source": "fulfillment",
+      "target": "claim-decided",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve",
+      "sourceOffset": 11
+    },
+    {
+      "id": "claim-decided-to-claim",
+      "source": "claim-decided",
+      "target": "claim",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve",
+      "targetOffset": 11
+    },
+    {
+      "id": "order-to-order-paid",
+      "source": "order",
+      "target": "order-paid",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "order-paid-to-fulfillment",
+      "source": "order-paid",
+      "target": "fulfillment",
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "order-paid-to-demand",
+      "source": "order-paid",
+      "target": "demand",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "order-to-order-changed",
+      "source": "order",
+      "target": "order-changed",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "order-changed-to-demand",
+      "source": "order-changed",
+      "target": "demand",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "information",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "procurement-to-procurement-confirmed",
+      "source": "procurement",
+      "target": "procurement-confirmed",
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "procurement-confirmed-to-inventory",
+      "source": "procurement-confirmed",
+      "target": "inventory",
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "flow": "information",
+      "arrow": true,
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "order-ctx",
+        "content": {
+          "layout": "column",
+          "items": [
+            "claim",
+            "order"
+          ],
+          "gap": "flow"
+        }
+      },
+      {
+        "layout": "column",
+        "items": [
+          "claim-created",
+          "claim-decided",
+          "order-paid",
+          "order-changed"
+        ],
+        "gap": "route"
+      },
+      {
+        "layout": "column",
+        "items": [
+          {
+            "node": "fulfillment-ctx",
+            "content": {
+              "layout": "row",
+              "items": [
+                "fulfillment",
+                {
+                  "layout": "column",
+                  "items": [
+                    "shipping",
+                    "inventory"
+                  ],
+                  "gap": "normal"
+                }
+              ],
+              "gap": "flow"
+            }
+          },
+          {
+            "layout": "row",
+            "items": [
+              {
+                "slot": "component"
+              },
+              "procurement-confirmed"
+            ],
+            "gap": "none"
+          },
+          {
+            "node": "supply-ctx",
+            "content": {
+              "layout": "row",
+              "items": [
+                "demand",
+                "procurement"
+              ],
+              "gap": "flow"
+            }
+          }
+        ],
+        "gap": "route",
+        "align": "start"
+      }
+    ],
+    "gap": "flow"
+  }
+}

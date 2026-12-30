@@ -1,0 +1,367 @@
+{
+  "id": "oms-order-state",
+  "asset": "assets/oms-order-state-v1.svg",
+  "title": "주문 하나에 모인 발주, 배송, 취소, 반품 상태 흐름",
+  "nodes": [
+    {
+      "id": "start",
+      "kind": "initial",
+      "style": "initial",
+      "label": "",
+      "theme": "neutral",
+      "size": "terminal"
+    },
+    {
+      "id": "ordered",
+      "kind": "action",
+      "style": "action",
+      "label": "주문",
+      "theme": "neutral",
+      "size": "action"
+    },
+    {
+      "id": "stock",
+      "kind": "decision",
+      "style": "decision",
+      "label": "재고 부족?",
+      "theme": "neutral",
+      "size": "decision"
+    },
+    {
+      "id": "procured",
+      "kind": "action",
+      "style": "action",
+      "label": "발주됨",
+      "theme": "neutral",
+      "size": "action"
+    },
+    {
+      "id": "cancelled",
+      "kind": "action",
+      "style": "action",
+      "label": "취소됨",
+      "theme": "focus",
+      "size": "action"
+    },
+    {
+      "id": "ready",
+      "kind": "action",
+      "style": "action",
+      "label": "출고대기",
+      "theme": "neutral",
+      "size": "action"
+    },
+    {
+      "id": "bundle",
+      "kind": "decision",
+      "style": "decision",
+      "label": "합배송 대기?",
+      "theme": "neutral",
+      "size": "decision"
+    },
+    {
+      "id": "shipped",
+      "kind": "action",
+      "style": "action",
+      "label": "배송출발",
+      "theme": "neutral",
+      "size": "action"
+    },
+    {
+      "id": "confirmed",
+      "kind": "action",
+      "style": "action",
+      "label": "확정됨",
+      "theme": "green",
+      "size": "action"
+    },
+    {
+      "id": "returned",
+      "kind": "action",
+      "style": "action",
+      "label": "반품됨",
+      "theme": "focus",
+      "size": "action"
+    },
+    {
+      "id": "end",
+      "kind": "final",
+      "style": "final",
+      "label": "",
+      "theme": "neutral",
+      "size": "terminal"
+    },
+    {
+      "id": "cancel-end",
+      "kind": "final",
+      "style": "final",
+      "label": "",
+      "theme": "neutral",
+      "size": "terminal"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-to-ordered",
+      "source": "start",
+      "target": "ordered",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "ordered-to-stock",
+      "source": "ordered",
+      "target": "stock",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "stock-to-ready",
+      "source": "stock",
+      "target": "ready",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "stock-to-procured",
+      "source": "stock",
+      "target": "procured",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "targetOffset": -2,
+      "label": "[예]"
+    },
+    {
+      "id": "procured-to-ready",
+      "source": "procured",
+      "target": "ready",
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve",
+      "targetOffset": -36
+    },
+    {
+      "id": "ready-to-bundle",
+      "source": "ready",
+      "target": "bundle",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "bundle-to-ready",
+      "source": "bundle",
+      "target": "ready",
+      "sourceSide": "top",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve",
+      "targetOffset": 40,
+      "label": "[예]"
+    },
+    {
+      "id": "bundle-to-shipped",
+      "source": "bundle",
+      "target": "shipped",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "ordered-to-cancelled",
+      "source": "ordered",
+      "target": "cancelled",
+      "sourceSide": "top",
+      "targetSide": "left",
+      "flow": "spill",
+      "arrow": true,
+      "route": "auto-curve",
+      "label": "[취소 접수]"
+    },
+    {
+      "id": "ready-to-cancelled",
+      "source": "ready",
+      "target": "cancelled",
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "flow": "spill",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "shipped-to-confirmed",
+      "source": "shipped",
+      "target": "confirmed",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "[30일 경과]"
+    },
+    {
+      "id": "ready-to-confirmed",
+      "source": "ready",
+      "target": "confirmed",
+      "sourceSide": "bottom",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve",
+      "sourceOffset": 36,
+      "label": "[구매 확정]"
+    },
+    {
+      "id": "shipped-to-returned",
+      "source": "shipped",
+      "target": "returned",
+      "sourceSide": "top",
+      "targetSide": "left",
+      "flow": "spill",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "confirmed-to-returned",
+      "source": "confirmed",
+      "target": "returned",
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "flow": "spill",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "returned-to-end",
+      "source": "returned",
+      "target": "end",
+      "sourceSide": "right",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "confirmed-to-end",
+      "source": "confirmed",
+      "target": "end",
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "cancelled-to-cancel-end",
+      "source": "cancelled",
+      "target": "cancel-end",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "column",
+    "items": [
+      {
+        "layout": "row",
+        "items": [
+          {
+            "slot": "terminal"
+          },
+          {
+            "slot": "action"
+          },
+          {
+            "slot": "action"
+          },
+          "cancelled",
+          {
+            "node": "cancel-end",
+            "slotSize": "action"
+          },
+          {
+            "slot": "action"
+          },
+          "returned",
+          {
+            "slot": "terminal"
+          }
+        ],
+        "gap": "section"
+      },
+      {
+        "layout": "row",
+        "items": [
+          "start",
+          "ordered",
+          {
+            "node": "stock",
+            "slotSize": "action"
+          },
+          "ready",
+          {
+            "node": "bundle",
+            "slotSize": "action"
+          },
+          "shipped",
+          {
+            "slot": "action"
+          },
+          "end"
+        ],
+        "gap": "section"
+      },
+      {
+        "layout": "row",
+        "items": [
+          {
+            "slot": "terminal"
+          },
+          {
+            "slot": "action"
+          },
+          "procured",
+          {
+            "slot": "action"
+          },
+          {
+            "slot": "action"
+          },
+          "confirmed",
+          {
+            "slot": "action"
+          },
+          {
+            "slot": "terminal"
+          }
+        ],
+        "gap": "section"
+      }
+    ],
+    "gap": "flow",
+    "align": "start"
+  }
+}
