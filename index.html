@@ -8,7 +8,7 @@
 <ul><li><strong>개발과 운영</strong> 2025.03~, 개발자 1명(본인), 고객사 업무 담당자와 협의, 업무 사용자 약 10~20명</li><li><strong>담당 범위</strong> 단독 설계, 화면, 백엔드, 인프라, 배포, 유지보수 및 후속 고도화 (AI 도구 미사용)</li><li><strong>기술 스택</strong> Java, Spring Boot, JPA, Thymeleaf, JavaScript, MariaDB, Redis, AWS</li><li><strong>데모 저장소</strong> <a href="https://github.com/manibogo-oms/manibogo-oms-v2" rel="noopener noreferrer">github.com/manibogo-oms/manibogo-oms-v2</a></li></ul></section>
 <section aria-labelledby="oms-overview-heading-2"><h3 id="oms-overview-heading-2">핵심 성과</h3>
 <ul><li><strong>상품 연동:</strong> 개발자의 사전 매핑을 없애고 <strong>옵션 약 600개</strong>를 연동, 관리 품목을 <strong>7개에서 32개</strong>로 확대</li><li><strong>주문 조회:</strong> SQL 실행 시간을 <strong>800ms에서 20ms</strong>로, 화면 LCP를 <strong>2초에서 0.6초</strong>로 단축</li><li><strong>운영:</strong> 단일 AZ 장애에 대비한 DB 전환을 구현하고 <strong>업무 중단 없이 운영</strong></li></ul></section>
-<footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>01 / 11</span></footer></section><section data-page="2" id="oms-business"><h3 id="title-oms-model">운영자 중심의 상품 연동 모델 설계</h3><section aria-labelledby="oms-business-problem"><h4 id="oms-business-problem">기존 상품 연동 방식의 한계</h4><p>고객사는 기존 수동 상품 연동을 그대로 구현해 달라고 요청했지만, 실제 업무를 확인하니 <strong>매트리스의 특주 옵션과 신제품 변경 때마다 개발자 수정이 반복되는 것</strong>이 문제였습니다. 주문 당시 외부 옵션은 보존하고 신규 옵션은 자동 등록하며, 발주 및 배송용 분류는 운영자가 관리하는 별도 생명주기로 나눴습니다.</p></section>
+<footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>01 / 11</span></footer></section><section data-page="2" id="oms-business"><h3 id="title-oms-model">운영자 중심의 상품 연동 모델 설계</h3><section aria-labelledby="oms-business-problem"><h4 id="oms-business-problem">기존 상품 연동 방식의 한계</h4><p>고객사는 기존 수동 상품 연동을 그대로 구현해 달라고 요청했지만, 실제 업무를 확인하니 <strong>매트리스의 특주 옵션과 신제품 변경 때마다 개발자 수정이 반복되는 것</strong>이 문제였습니다.</p></section>
 <section aria-labelledby="oms-model-actions-title" class="case-actions"><h4 id="oms-model-actions-title">상품 연동 모델 설계</h4>
 <h5 id="oms-model-heading-1">외부 원본 옵션 보존과 자동 등록</h5>
 <ul><li>외부 옵션명을 주문 당시의 값으로 저장하고 새 옵션은 상품별로 자동 등록했습니다. 변경 때마다 개발자가 사전 코드를 추가하던 경로를 없앴습니다.</li></ul><figure>
@@ -22,7 +22,7 @@
 <ul><li>운영자가 현재 발주 분류를 지정하도록 했습니다. 과거 주문의 원본은 그대로 남겨 추적성을 유지하면서도 현재 업무 규칙을 변경할 수 있습니다.</li></ul><figure class="ui-evidence"><img alt="옵션 관리 화면. 퀸(Q) 1500×2000과 퀸 1500mm에 같은 레이블 Q를 입력한 예시" src="assets/oms-option-label-ui.png"/><figcaption class="diagram-caption">직접 구현한 옵션 관리 화면 (값: 외부 옵션, 레이블: 업무 분류)</figcaption></figure><p>서로 다른 외부 옵션 '퀸(Q) 1500×2000'과 '퀸 1500mm'를 같은 상품의 발주 기준 'Q'로 분류하는 예시입니다.</p></section>
 <section aria-labelledby="oms-model-heading-3"><h4 id="oms-model-heading-3">업무 개선 결과</h4>
 <ul><li><strong>개발자 사전 매핑에서 운영자 관리로 전환</strong>했습니다. 관리 품목은 7개에서 32개로 확대됐고, 이후 개발자 사전 매핑 없이 약 50개 상품과 600개 옵션을 운영했습니다.</li>
-<li>판매 옵션의 이름이나 형식이 바뀌어도 과거 주문의 원본을 훼손하지 않고 새 옵션을 연동할 수 있습니다.</li>
+
 <li><strong>고객사의 실제 주문 데이터</strong>를 업로드하며 상품 연동부터 발주까지 전 과정을 검증하고, 드러난 문제를 수정했습니다.</li></ul></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>02 / 11</span></footer></section><section data-page="3" id="oms-index"><h3 id="title-oms-index">복합 인덱스를 활용한 주문 조회 최적화</h3>
 <section aria-labelledby="oms-index-heading-1" class="case-section index-asis"><h4 id="oms-index-heading-1">기존 조회 경로 분석</h4>
 <p>주문 약 4만 건을 이관한 이후 최신순 페이지네이션 조회에서 화면 주요 콘텐츠 표시 시간(LCP)이 2초까지 증가했습니다. 주문 ID와 주문일시의 순서가 달라 <strong>일부 주문만 조회하더라도 전체 정렬과 디스크 임시 입출력이 발생</strong>하는 문제를 실행계획에서 찾아냈습니다.</p><figure>
@@ -51,7 +51,7 @@
 </section>
 <footer><span>백엔드 개발 포트폴리오 | 2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-retrospect"><h3 id="title-oms-retrospect">회고: 운영에서 느낀 부족함과 학습</h3>
 <section aria-labelledby="oms-ha-heading-4" class="case-section"><h4 id="oms-ha-heading-4">운영 결과와 좋았던 점</h4>
-<p><strong>약 1년 8개월간 업무 중단 없이 운영</strong>하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다. 제한된 환경에서 수동 상품 연동을 업무에 맞게 풀고, DB 조회 병목과 단일 AZ 장애 대응까지 직접 해결했습니다.</p>
+<p><strong>약 1년 8개월간 업무 중단 없이 운영</strong>하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다. 제한된 환경에서도 수동 상품 연동을 업무에 맞게 풀었습니다.</p>
 <p>이 경험으로 개발자가 어떤 직업인지 분명히 알았습니다. 기술은 비즈니스를 뒷받침하는 수단이며, 개발자는 <strong>비즈니스 문제를 기술적 사고로 풀고 그 결과를 안정적으로 유지하고 운영하는 사람</strong>입니다.</p></section>
 <section aria-labelledby="oms-unsolved" class="case-section"><h4 id="oms-unsolved">풀지 못한 비즈니스 문제</h4>
 <p>주문 하나의 상태로 발주, 배송, 반품까지 관리했습니다. 합배송이나 반품처럼 <strong>주문과 일대일로 맞지 않는 업무는 운영자가 직접 판단</strong>해야 했습니다. 당시에는 기능을 구현하는 기술보다 그 기술을 업무에 맞추는 일이 더 어려웠습니다.</p>
@@ -114,17 +114,20 @@
 <section aria-labelledby="problem-market" class="market-problem"><h4 id="problem-market">초기 아키텍처와 한계</h4><figure><img alt="판매시장 거래량 기준으로 구매 조회 후보를 선정하고 비동기 대기열을 거쳐 구매시장 API를 호출하는 초기 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 2-1.</strong> 초기 시장 연쇄 조회 활동도</figcaption></figure><p>초기에는 제한된 API 호출량을 효율적으로 사용하기 위해 판매시장의 거래량 상위 상품을 선정하고 <strong>구매상품 조회와 식별, 가격 비교까지 연쇄적으로 처리</strong>하도록 설계했습니다.</p><p>MVP 운영 중 <strong>판매상품 수백 건의 요청만으로 가격 비교 처리가 지연</strong>됐습니다. 신규 판매상품 관측과 구매상품 식별이 API 호출 한도를 공유했기 때문입니다.</p><p>요청 관리 서비스를 구현했지만 작업의 반복적인 대기와 재개, 우선순위, 대기 중 변경되는 데이터의 유효성까지 관리해야 했습니다. <strong>외부 데이터에 내부 업무의 생명주기를 종속시킨 것이 문제라고 판단했습니다.</strong></p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>07 / 11</span></footer></section><section data-page="8" id="srs-market-architecture">
 <h3>비동기 가격비교 아키텍처 설계</h3>
-<figure><img alt="Collector, Product, Integration, Opportunity의 처리와 조건부 보상, 피봇 트랜잭션을 나타낸 UML 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 2-2.</strong> 시장별 독립 처리와 조건부 보상 활동도</figcaption></figure>
 <section aria-labelledby="srs-market-decision"><h4 id="srs-market-decision">외부 관측과 내부 업무의 생명주기 분리</h4><p>시장별로 독립적으로 관측하고, 관측마다 상품과 사이즈를 식별해 <strong>개별 유효기간을 가진 시장 가격</strong>을 갱신하도록 설계했습니다. 식별 결과가 변경되면 기존 가격을 제거하고 새로운 식별에 가격을 반영했습니다.</p><p>이로써 <strong>추가 API 호출 없이 유효한 시장 가격을 비교</strong>할 수 있었으며, 시장 간 연쇄 조회 작업의 대기, 재개 및 우선순위 관리 자체를 제거했습니다.</p></section>
+<figure><img alt="Collector, Product, Integration, Opportunity의 처리와 조건부 보상, 피봇 트랜잭션을 나타낸 UML 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 2-2.</strong> 시장별 독립 처리와 조건부 보상 활동도</figcaption></figure>
+
 <section aria-labelledby="srs-market-async"><h4 id="srs-market-async">비동기 데이터 정합성 확보</h4><p>독립적으로 관측한 데이터를 비동기로 반영하면 수집 순서와 처리 완료 순서가 달라질 수 있어 Saga를 도입했습니다.</p>
 <h5 id="srs-market-pivot">피봇 트랜잭션 설계</h5><p>발송된 알림은 회수할 수 없으므로 <strong>수익 결과와 알림 발행 요청의 확정을 피봇 트랜잭션으로 설정</strong>했습니다. 이를 기준으로 확정 이전의 보상 처리와 이후의 재시도를 분리했습니다.</p>
 <h5>최신성 검증과 조건부 보상</h5><p>확정 이전에는 <strong>상품 정보 저장 전과 최종 승인 시점에 최신성을 검증</strong>했습니다. 처리 순서가 역전되더라도 다른 회차의 변경을 훼손하지 않도록 해당 회차의 변경이 여전히 적용된 경우에만 조건부로 복원했습니다.</p></section>
+<section aria-labelledby="srs-market-result"><h4 id="srs-market-result">설계 결과</h4><p>그 결과 <strong>최고 약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 순서가 역전된 <strong>시장 데이터 약 8,000건을 조건부 보상으로 취소 처리</strong>했습니다.</p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>08 / 11</span></footer></section>
 <section data-page="9" id="srs-member-architecture">
-<section aria-labelledby="srs-market-result" class="architecture-result-section"><h4 id="srs-market-result">비동기 가격비교 아키텍처 설계 결과</h4><p>그 결과 <strong>최고 약 14 TPS, 250 QPS, 초당 1.4만 행 조회 부하</strong>에서도 안정적으로 가격을 비교했으며, 운영 중 순서가 역전된 <strong>시장 데이터 약 8,000건을 조건부 보상으로 취소 처리</strong>했습니다.</p></section>
+
 <h3>개인화 수익 알림 아키텍처 설계</h3>
-<figure><img alt="공통 수익 기회 분배와 회원별 수익 계산 및 알림 전달 UML 컴포넌트 구조" src="assets/personalization-components-v69-restyled-v35.svg"/><figcaption class="diagram-caption"><strong>도식 2-3.</strong> 공통 수익 확정 및 회원별 처리 컴포넌트 구조</figcaption></figure>
 <section aria-labelledby="srs-member-calculation"><h4 id="srs-member-calculation">핵심 문제와 설계 방향</h4><p>개인화 수익 계산에는 회원마다 다른 결제수단, 쿠폰, 회원등급을 반영해야 합니다. 결제수단 20종, 쿠폰 30종, 회원등급 9단계만으로 5,400가지 조합이 가능하고 혜택 정책과 회원 설정도 독립적으로 변경됩니다. 이에 <strong>시장 기준의 수익 기회만 공통으로 확정하고 회원별 수익은 별도로 계산</strong>하도록 설계했습니다.</p></section>
+<figure><img alt="공통 수익 기회 분배와 회원별 수익 계산 및 알림 전달 UML 컴포넌트 구조" src="assets/personalization-components-v69-restyled-v35.svg"/><figcaption class="diagram-caption"><strong>도식 2-3.</strong> 공통 수익 확정 및 회원별 처리 컴포넌트 구조</figcaption></figure>
+
 <section aria-labelledby="srs-member-isolation"><h4 id="srs-member-isolation" class="diagram-focus-heading">(1) 메시지 분배 방식과 트랜잭션 경계</h4><p>가상 회원 1,000명과 수익 기회 8건이 동시에 발생하는 상황에서 세 방식을 비교했습니다.</p>
 <table><thead><tr><th>방식</th><th>트랜잭션 경계</th><th>회원별 완료 지연 P95</th></tr></thead><tbody><tr><td>Kafka 일괄 처리</td><td>수익 기회별 (회원 전체를 한 번에)</td><td>17.49초</td></tr><tr><td>Kafka 기반 작업 관리</td><td>준비와 후행 작업으로 분할</td><td>11.20초</td></tr><tr><td><strong>RabbitMQ Fanout</strong></td><td><strong>회원별</strong></td><td><strong>5.22초</strong></td></tr></tbody></table>
 <p>별도 고병렬 실험에서는 Kafka 일괄 처리의 Outbox 삽입 교착으로 16개 처리 흐름 전체가 롤백됐습니다. 이에 <strong>회원별로 트랜잭션을 분리하고 작업 분배를 브로커에 맡기는 RabbitMQ Fanout</strong>을 선택했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>09 / 11</span></footer></section><section data-page="10" id="srs-ai-sql">
@@ -146,7 +149,7 @@
       -&gt; Index lookup on b (fk_..._entry)</pre></div><figcaption class="diagram-caption"><strong>도식 2-6.</strong> MySQL 고정 SQL 실행계획 (식별자 축약)</figcaption></figure></div></section>
 <section aria-labelledby="srs-sql-outcome" class="case-section"><h4 id="srs-sql-outcome">검증 결과</h4><p>AI가 변경한 코드는 <strong>모듈별 책임과 의존 관계</strong>를 기준으로 검토하고, 승인 실패와 보상 시나리오는 <strong>자동화 테스트</strong>로 검증했습니다. 이후 약 2,000건의 통합 및 상세 데이터를 생성하는 전체 실행을 <strong>메시지 적체와 처리 오류 없이 완료</strong>했습니다.</p></section><footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>10 / 11</span></footer></section><section data-page="11" id="srs-retrospect"><h3 id="title-srs-retrospect">회고: 직접 설계한 아키텍처와 AI 주도 개발</h3>
 <section aria-labelledby="srs-result" class="case-section"><h4 id="srs-result">운영 결과와 좋았던 점</h4>
-<p><strong>상품 식별과 가격 비교를 분리한 결정</strong>이 가장 컸습니다. 이 구조를 바탕으로 개인화 수익 알림까지 확장했고, 실제 사용자가 꾸준히 사용하고 있습니다. 구조마다 얻는 것과 포기할 것을 비교했기 때문에 <strong>모든 결정의 이유를 설명할 수 있습니다.</strong></p>
+<p><strong>상품 식별과 가격 비교를 분리한 결정</strong>이 가장 컸습니다. 이 구조를 바탕으로 개인화 수익 알림까지 확장했고, 실제 사용자가 꾸준히 사용하고 있습니다.</p>
 <p>소수가 쓰는 서비스지만 시장 데이터 수집으로 <strong>최고 약 250 QPS의 부하</strong>가 발생했고, 이 과정의 DB 성능 문제를 제가 직접 해결했습니다. OMS에서 부족함을 느끼고 학습한 DDD와 서비스 분리도 실제 운영하는 시스템에 적용했습니다.</p></section>
 <section aria-labelledby="srs-ai" class="case-section"><h4 id="srs-ai">AI가 대신하지 못한 아키텍처 설계</h4>
 <p><strong>비동기 가격비교와 개인화 알림 아키텍처는 AI가 제시한 답이 아니라 직접 설계한 결과</strong>입니다. AI가 잘하는 일과 못하는 일을 분리해, 일반적인 기술 구현은 AI에 맡겨 검수하고 풀어야 할 문제는 <strong>도메인 모듈에 격리해 집중</strong>하며 AI와 함께 풀었습니다. AI로 개발하고 유지보수할수록 아키텍처 역량이 더 중요했습니다.</p>
