@@ -1,0 +1,151 @@
+{
+  "id": "srs-observability",
+  "asset": "assets/srs-observability-v1.svg",
+  "title": "홈서버와 OCI를 VPN으로 연결한 관측 환경",
+  "nodes": [
+    {
+      "id": "local",
+      "kind": "container",
+      "style": "module",
+      "label": "로컬 샌드박스",
+      "theme": "neutral",
+      "icon": "tabler-box"
+    },
+    {
+      "id": "home",
+      "kind": "container",
+      "style": "module",
+      "label": "홈서버",
+      "theme": "neutral",
+      "icon": "tabler-server"
+    },
+    {
+      "id": "vcn",
+      "kind": "container",
+      "style": "vpc",
+      "label": "OCI VCN",
+      "theme": "neutral",
+      "icon": "tabler-cloud"
+    },
+    {
+      "id": "agent",
+      "kind": "component",
+      "style": "component",
+      "label": "AI 에이전트",
+      "theme": "redis",
+      "size": "component",
+      "parent": "local",
+      "icon": "tabler-code"
+    },
+    {
+      "id": "panel",
+      "kind": "component",
+      "style": "component",
+      "label": "관측성 패널",
+      "theme": "db",
+      "size": "component",
+      "parent": "home",
+      "icon": "tabler-target"
+    },
+    {
+      "id": "backend",
+      "kind": "component",
+      "style": "component",
+      "label": "Spring Boot",
+      "theme": "neutral",
+      "size": "component",
+      "parent": "vcn",
+      "icon": "tabler-code"
+    },
+    {
+      "id": "mysql",
+      "kind": "component",
+      "style": "component",
+      "label": "MySQL",
+      "theme": "neutral",
+      "size": "component",
+      "parent": "vcn",
+      "icon": "tabler-database"
+    },
+    {
+      "id": "broker",
+      "kind": "component",
+      "style": "component",
+      "label": "Kafka/RabbitMQ",
+      "theme": "neutral",
+      "size": "component",
+      "parent": "vcn",
+      "icon": "tabler-stack-2"
+    }
+  ],
+  "edges": [
+    {
+      "id": "agent-to-panel",
+      "source": "agent",
+      "target": "panel",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "MCP 읽기 전용"
+    },
+    {
+      "id": "home-to-vcn",
+      "source": "home",
+      "target": "vcn",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "association",
+      "arrow": false,
+      "route": "line",
+      "label": "Site-to-Site VPN"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "local",
+        "content": {
+          "layout": "row",
+          "items": [
+            "agent"
+          ],
+          "gap": "flow"
+        }
+      },
+      {
+        "slot": "action"
+      },
+      {
+        "node": "home",
+        "content": {
+          "layout": "row",
+          "items": [
+            "panel"
+          ],
+          "gap": "flow"
+        }
+      },
+      {
+        "slot": "action"
+      },
+      {
+        "node": "vcn",
+        "content": {
+          "layout": "column",
+          "items": [
+            "backend",
+            "mysql",
+            "broker"
+          ],
+          "gap": "tight"
+        }
+      }
+    ],
+    "gap": "none",
+    "align": "center"
+  }
+}

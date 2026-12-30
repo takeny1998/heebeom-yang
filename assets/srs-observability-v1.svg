@@ -1,0 +1,380 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1056" height="258" viewBox="0 0 1056 258" role="img" aria-label="홈서버와 OCI를 VPN으로 연결한 관측 환경"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+:root {
+  --color-paper: #ffffff;
+  --color-paper-2: #ececec;
+  --color-ink: #2d3142;
+  --color-muted: #4f5d75;
+  --color-soft: #5a6580;
+  --color-rule: rgba(45,49,66,0.12);
+  --color-rule-solid: #bfc0c0;
+  --color-accent: #bf4520;
+  --color-accent-tint: rgba(191,69,32,0.08);
+  --color-link: #2e5aa8;
+  --color-heading: #2d3142;
+  --az-bg: #fafafa;
+  --az-border: #c7cbd3;
+  --subnet-app-bg: #e8eff4;
+  --subnet-app-border: #91a9bb;
+  --subnet-data-bg: #e9eeeb;
+  --subnet-data-border: #97aaa0;
+  --font-sans: Arial, "Liberation Sans", "Noto Sans CJK KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-mono: "Noto Sans Mono CJK KR", ui-monospace, monospace;
+  --font-node: 18px;
+  --font-header: 18px;
+  --font-meta: 14px;
+  --font-edge: 16px;
+  --weight-node: 600;
+  --weight-header: 700;
+  --weight-edge: 600;
+  --stroke-thin: 1.2px;
+  --stroke-default: 1.5px;
+  --stroke-strong: 1.8px;
+  --radius: 9px;
+  --radius-container: 12px;
+  --padding: 16px;
+  --header-content-gap: 12px;
+  --gap-section: 36px;
+  --gap-flow: 64px;
+  --gap-route: 32px;
+  --size-component: 208px;
+  --size-resource: 160px;
+  --size-endpoint: 260px;
+  --size-action: 152px;
+  --size-wide: 232px;
+  --size-decision: 148px;
+  --size-terminal: 22px;
+  --height-node: 46px;
+  --height-endpoint: 60px;
+  --height-decision: 68px;
+  --height-caption: 18px;
+  --header-icon: 20px;
+  --node-icon: 24px;
+  --node-padding: 12px;
+  --header-gap: 8px;
+  --icon-gap: 10px;
+  --flow: #4f5d75;
+  --flow-width: 2.3px;
+  --relation-width: 1.8px;
+  --db-bg: #f5e8e1;
+  --db-border: #bf4520;
+  --db-text: #923719;
+  --redis-bg: #e7edf7;
+  --redis-border: #2e5aa8;
+  --redis-text: #2e5aa8;
+  --blue-bg: #edf3fa;
+  --blue-border: #6685a5;
+  --green-bg: #eef6ef;
+  --green-border: #779b80;
+  --decision-bg: #ffffff;
+  --decision-border: #4f5d75;
+  --alb-bg: #ffffff;
+  --alb-border: #2d3142;
+  --alb-text: #2d3142;
+}
+text { font-family: var(--font-sans); fill: var(--color-ink); }
+/* 기본 도형 및 변형: 원본 backend/store/external 처리를 역할별 색상으로 매핑. */
+.diagram-node, .diagram-container, .diagram-edge {
+  --component-fill: #ffffff;
+  --component-stroke: var(--color-ink);
+  --component-text: var(--color-ink);
+  --edge-stroke: var(--flow);
+}
+.theme-db { --component-fill: var(--db-bg); --component-stroke: var(--db-border); --component-text: var(--db-text); }
+.theme-redis { --component-fill: var(--redis-bg); --component-stroke: var(--redis-border); --component-text: var(--redis-text); }
+.theme-blue { --component-fill: var(--blue-bg); --component-stroke: var(--blue-border); }
+.theme-green { --component-fill: var(--green-bg); --component-stroke: var(--green-border); }
+.theme-alb { --component-fill: var(--alb-bg); --component-stroke: var(--alb-border); --component-text: var(--alb-text); }
+.diagram-node > rect.node-surface { fill: var(--component-fill); stroke: var(--component-stroke); stroke-width: var(--stroke-default); rx: var(--radius); ry: var(--radius); }
+.diagram-node > .node-label { fill: var(--component-text); font-size: var(--font-node); font-weight: var(--weight-node); }
+.diagram-node > .node-meta { fill: var(--component-text); font-size: var(--font-meta); }
+.diagram-node > .decision { fill: var(--decision-bg); stroke: var(--decision-border); stroke-width: var(--stroke-strong); }
+.initial, .final-core { fill: var(--flow); }
+.final-ring { fill: var(--color-paper); stroke: var(--flow); stroke-width: var(--stroke-strong); }
+/* 공통 경계. 기존 영역 구분 및 포트폴리오 청회색 계열 유지. */
+.diagram-container > rect.container-surface { rx: var(--radius-container); ry: var(--radius-container); }
+.lane { fill: var(--color-paper); stroke: var(--color-rule); stroke-width: var(--stroke-default); }
+.az { fill: var(--az-bg); stroke: var(--az-border); stroke-width: var(--stroke-default); }
+.vpc { fill: var(--color-paper); stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); stroke-dasharray: 9 6; }
+.private { stroke-width: var(--stroke-default); }
+.theme-subnet-app > .private { fill: var(--subnet-app-bg); stroke: var(--subnet-app-border); }
+.theme-subnet-data > .private { fill: var(--subnet-data-bg); stroke: var(--subnet-data-border); }
+.vm { fill: #ffffff; stroke: var(--color-rule-solid); stroke-width: var(--stroke-strong); }
+.head, .laneLabel { font-size: var(--font-header); font-weight: var(--weight-header); fill: var(--color-heading); }
+.meta { font-size: var(--font-meta); fill: var(--color-soft); }
+/* 연결선, 방향, 의미 테마는 독립. 베지어 경로는 배치 원장에 보존한다. */
+.diagram-edge > .edge-path { fill: none; stroke: var(--edge-stroke); stroke-width: var(--flow-width); stroke-linecap: round; stroke-linejoin: round; }
+.arrow-marker { fill: var(--flow); }
+.flow-db,.flow-dbrep,.flow-mha { --edge-stroke: var(--color-accent); }
+.flow-redis,.flow-redisrep,.flow-quorum { --edge-stroke: var(--color-link); }
+.flow-dbrep > .edge-path,.flow-redisrep > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 7 5; }
+.flow-mha > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 5 5; }
+.flow-quorum > .edge-path { stroke-width: var(--relation-width); stroke-dasharray: 3 4; }
+.guard, .endLabel, .edgeText { font-size: var(--font-edge); fill: var(--color-soft); }
+.endLabel, .edgeText { font-weight: var(--weight-edge); }
+.edgeText.db, .edgeText.dbrep, .edgeText.mha { fill: var(--color-accent); }
+.edgeText.redis, .edgeText.redisrep, .edgeText.quorum { fill: var(--color-link); }
+/* 원본의 불투명 라벨 보호 원칙: 기존 수직 연결선과 경계 제목이 만나는 곳에서 글자를 보존. */
+.container-header { --header-background: var(--color-paper); }
+.header-lane,.header-az { --header-background: var(--color-paper); }
+.header-private.theme-subnet-app { --header-background: var(--subnet-app-bg); }
+.header-private.theme-subnet-data { --header-background: var(--subnet-data-bg); }
+.container-header > text { stroke: var(--header-background); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke fill; }
+
+/* 원본의 종이 배경, 중립 아이콘과 역할 기반 강조. */
+.diagram-paper { fill: var(--color-paper); }
+.component-icon { color: var(--color-muted); }
+
+/* Tabler outline, shared source. Original 24 × 24 viewBox and stroke geometry. */
+.tabler-symbol { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-db .component-icon { color: var(--db-text); }
+.theme-redis .component-icon { color: var(--redis-text); }
+
+/* HTML measurement layout. The browser resolves the manually declared rows and columns. */
+body.diagram-measure { margin:0; font-family:var(--font-sans); }
+.layout-root { display:inline-flex; padding:var(--padding); flex-direction:column; background:var(--color-paper); }
+.layout-container { display:flex; flex-direction:column; gap:var(--header-content-gap); padding:var(--padding); align-items:stretch; width:max-content; }
+.layout-stretch { width:auto; align-self:stretch; }
+.layout-header { display:flex; align-items:center; gap:var(--header-gap); height:var(--header-icon); font-size:var(--font-header); font-weight:var(--weight-header); white-space:nowrap; }
+.layout-header .header-slot { width:var(--header-icon); flex:none; }
+.layout-header .header-detail { font-size:var(--font-meta); font-weight:400; }
+.layout-row,.layout-column { display:flex; gap:var(--padding); }
+.layout-row { flex-direction:row; align-items:center; }
+.layout-column { flex-direction:column; align-items:stretch; }
+.align-end { justify-content:flex-end; }
+.align-bottom { align-items:flex-end; }
+.gap-section { gap:var(--gap-section); }
+.gap-flow { gap:var(--gap-flow); }
+.gap-route { gap:var(--gap-route); }
+.layout-cell { display:flex; justify-content:center; flex-direction:column; align-items:stretch; position:relative; }
+.layout-node { display:flex; align-items:center; justify-content:center; gap:var(--icon-gap); min-height:var(--height-node); padding:0 var(--node-padding); box-sizing:border-box; white-space:nowrap; font-size:var(--font-node); font-weight:var(--weight-node); }
+.layout-node .icon-slot { width:var(--node-icon); flex:none; }
+.layout-node .label-stack { display:flex; flex-direction:column; }
+.layout-node .detail { font-size:var(--font-meta); font-weight:400; }
+.size-component { width:var(--size-component); justify-content:flex-start; }
+.size-resource { width:var(--size-resource); }
+.size-endpoint { width:var(--size-endpoint); min-height:var(--height-endpoint); justify-content:flex-start; }
+.size-action { width:var(--size-action); }
+.size-wide { width:var(--size-wide); }
+.size-decision { width:var(--size-decision); min-height:var(--height-decision); }
+.size-terminal { width:var(--size-terminal); min-height:var(--size-terminal); padding:0; align-self:center; }
+.layout-cell:has(>.size-terminal) { min-width:92px; }
+.layout-caption { height:var(--height-caption); text-align:center; white-space:nowrap; font-size:var(--font-meta); }
+.layout-caption.above { text-align:left; }
+.layout-flow { min-height:calc(var(--height-decision) + 2 * var(--height-caption)); }
+.layout-flow > .layout-cell { display:grid; grid-template-rows:var(--height-caption) var(--height-decision) var(--height-caption); align-items:center; }
+.layout-spacer { flex:none; min-height:1px; }
+/* Keep the ALB aligned to the main data plane, not the AZ header. */
+.align-inset { margin-bottom:calc(2 * var(--padding)); }
+.layout-branch { padding-top:var(--header-content-gap); padding-bottom:var(--height-caption); }
+.layout-header > span { display:inline-block; }
+.layout-row > .layout-stretch { flex:1; }
+.layout-inset-inner { margin-bottom:calc(var(--padding) - (var(--height-endpoint) - var(--height-node))/2); }
+.slot-component { width:var(--size-component); }
+.slot-resource { width:var(--size-resource); }
+.slot-endpoint { width:var(--size-endpoint); }
+.slot-action { width:var(--size-action); }
+.slot-wide { width:var(--size-wide); }
+.slot-decision { width:var(--size-decision); }
+.slot-terminal { width:92px; }
+
+/* Common UML classifier, module and dependency roles. */
+:root {
+  --size-classifier: 272px;
+  --classifier-line: 23px;
+  --classifier-detail-line: 19px;
+  --classifier-gap: 4px;
+}
+.module { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.module-inner { fill:var(--subnet-app-bg); stroke:var(--subnet-app-border); stroke-width:var(--stroke-default); }
+.header-module { --header-background:var(--az-bg); }
+.header-module-inner { --header-background:var(--subnet-app-bg); }
+.theme-focus { --component-fill:var(--db-bg); --component-stroke:var(--db-border); --component-text:var(--db-text); }
+.theme-focus .component-icon { color:var(--db-text); }
+.diagram-node > .node-stereotype { font-size:var(--font-meta); fill:var(--color-muted); }
+.diagram-node > .node-member,.diagram-node > .node-member-focus { font-size:var(--font-meta); fill:var(--component-text); }
+.diagram-node > .node-member-focus { font-weight:var(--weight-node); }
+.diagram-node > .node-step { font-size:var(--font-edge); font-weight:var(--weight-edge); fill:var(--color-accent); }
+.member-divider { stroke:var(--component-stroke); stroke-width:var(--stroke-thin); }
+.flow-dependency > .edge-path,.flow-realization > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.flow-mediated > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:3 5; }
+.uml-dependency-marker,.uml-mediated-marker { fill:none; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.uml-mediated-marker { stroke:var(--color-soft); }
+.uml-realization-marker { fill:white; stroke:var(--flow); stroke-width:var(--stroke-default); stroke-linejoin:round; }
+.layout-row.align-start { align-items:flex-start; }
+.layout-node.size-classifier { width:var(--size-classifier); padding:var(--node-padding); display:flex; flex-direction:column; align-items:stretch; justify-content:flex-start; gap:var(--classifier-gap); }
+.classifier-name { line-height:var(--classifier-line); }
+.classifier-stereotype,.classifier-members { font-size:var(--font-meta); font-weight:400; line-height:var(--classifier-detail-line); }
+.classifier-members { padding-top:var(--classifier-gap); border-top:1px solid transparent; }
+.classifier-stereotype { display:flex; justify-content:space-between; }
+.classifier-stereotype .step { font-size:var(--font-edge); font-weight:var(--weight-edge); }
+
+/* Shared edge branch marker uses the relation color, not a diagram-specific style. */
+:root { --junction-radius: 2.5px; }
+.edge-junction { fill:var(--flow); stroke:none; }
+.flow-mediated > .edge-junction { fill:var(--color-soft); }
+
+/* Non-directional model context, not a UML call or implementation dependency. */
+.flow-model-context > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:2 5; }
+
+/* Common UML activity types and row tracks. */
+:root {
+  --size-activity: 200px;
+  --height-activity: 52px;
+  --height-activity-decision: 90px;
+  --size-flow-terminal: 18px;
+  --size-pin: 14px;
+  --gap-tight: 12px;
+  --activity-line: 22px;
+}
+.theme-blue > .lane { fill:var(--blue-bg); stroke:var(--blue-border); }
+.theme-green > .lane { fill:var(--green-bg); stroke:var(--green-border); }
+.header-lane.theme-blue { --header-background:var(--blue-bg); }
+.header-lane.theme-green { --header-background:var(--green-bg); }
+.diagram-node > rect.object,.diagram-node > rect.pin { rx:0; ry:0; }
+.flow-final { fill:var(--color-paper); stroke:var(--flow); stroke-width:var(--stroke-strong); }
+.final-cross,.comment-fold { stroke:var(--flow); stroke-width:var(--stroke-default); }
+.comment { fill:var(--color-paper); stroke:var(--color-rule-solid); stroke-width:var(--stroke-default); }
+.flow-comment > .edge-path { stroke:var(--color-soft); stroke-width:var(--relation-width); stroke-dasharray:5 5; }
+.gap-tight { gap:var(--gap-tight); }
+.gap-none { gap:0; }
+.size-activity,.size-activity-decision { width:var(--size-activity); line-height:var(--activity-line); text-align:center; }
+.size-activity { min-height:var(--height-activity); }
+.size-activity-decision { min-height:var(--height-activity-decision); }
+.size-flow-terminal { width:var(--size-flow-terminal); min-height:var(--size-flow-terminal); padding:0; align-self:center; }
+.size-pin { width:var(--size-pin); min-height:var(--size-pin); padding:0; }
+.slot-activity,.slot-activity-decision { width:var(--size-activity); }
+.slot-flow-terminal { width:var(--size-flow-terminal); }
+.slot-pin { width:var(--size-pin); }
+.layout-row[class*="track-"] { justify-content:center; min-width:calc(var(--size-activity) + 2 * var(--size-flow-terminal) + 2 * var(--gap-tight)); }
+.track-activity { min-height:var(--height-activity); }
+.track-activity-decision { min-height:var(--height-activity-decision); }
+.track-flow-terminal { min-height:var(--size-flow-terminal); }
+
+/* Common entity, physical storage and UML part roles. */
+:root {
+  --size-entity: 266px;
+  --entity-header: 32px;
+  --entity-row: 25px;
+  --entity-key-width: 32px;
+  --size-block: 70px;
+  --size-chunk: 100px;
+  --size-key: 100px;
+  --size-part: 252px;
+  --height-part: 88px;
+  --height-part-group: 260px;
+  --size-instance: 220px;
+  --height-instance: 32px;
+  --size-label: 112px;
+  --size-activity-wide: 252px;
+  --cardinality-gap: 6px;
+}
+.physical-region,.uml-component { fill:var(--az-bg); stroke:var(--az-border); stroke-width:var(--stroke-default); }
+.theme-blue > .uml-component { fill:var(--blue-bg); stroke:var(--blue-border); }
+.part-group { fill:var(--component-fill); stroke:var(--component-stroke); stroke-width:var(--stroke-default); }
+.header-physical-region,.header-uml-component { --header-background:var(--az-bg); }
+.header-uml-component.theme-blue { --header-background:var(--blue-bg); }
+.header-part-group.theme-focus { --header-background:var(--db-bg); }
+.diagram-node > rect.entity { rx:0; ry:0; }
+.diagram-node > rect.label { fill:none; stroke:none; }
+.entity-heading { fill:var(--blue-bg); }
+.entity-focus { fill:var(--blue-bg); }
+.entity-divider { stroke:var(--color-rule-solid); stroke-width:var(--stroke-thin); }
+.entity-field,.entity-key,.entity-type,.entity-note { font-size:var(--font-meta); }
+.entity-key,.entity-type,.entity-note { fill:var(--color-muted); }
+.entity-key,.entity-field-focus { font-weight:var(--weight-node); }
+.entity-field-focus { font-size:var(--font-meta); fill:var(--color-link); }
+.flow-association > .edge-path { stroke-width:var(--relation-width); }
+.flow-association.theme-blue > .edge-path { stroke:var(--color-link); }
+.flow-information > .edge-path { stroke-width:var(--relation-width); stroke-dasharray:7 5; }
+.cardinality { font-size:var(--font-meta); fill:var(--color-muted); }
+.uml-component-glyph { fill:var(--color-paper); stroke:var(--color-muted); stroke-width:var(--stroke-thin); }
+.highlight-boundary { fill:none; stroke:var(--color-accent); stroke-width:var(--flow-width); stroke-dasharray:9 6; rx:var(--radius); ry:var(--radius); }
+.highlight-label { fill:var(--db-text); font-size:var(--font-edge); font-weight:var(--weight-edge); paint-order:stroke fill; stroke:var(--color-paper); stroke-width:4px; }
+.layout-node.size-entity { width:var(--size-entity); padding:0; display:flex; flex-direction:column; align-items:stretch; gap:0; }
+.entity-measure-heading { height:var(--entity-header); }
+.entity-measure-row { height:var(--entity-row); }
+.size-block { width:var(--size-block); }
+.size-chunk { width:var(--size-chunk); }
+.size-key { width:var(--size-key); }
+.size-key:has(.detail) { min-height:var(--height-activity); }
+.size-part { width:var(--size-part); min-height:var(--height-part); line-height:var(--activity-line); text-align:center; }
+.size-instance { width:var(--size-instance); min-height:var(--height-instance); }
+.size-label { width:var(--size-label); }
+.size-activity-wide { width:var(--size-activity-wide); min-height:var(--height-activity); line-height:var(--activity-line); text-align:center; }
+.slot-entity { width:var(--size-entity); }
+.slot-part { width:var(--size-part); }
+.slot-part-group { width:calc(var(--size-instance) + 2 * var(--padding)); }
+.slot-activity-wide { width:var(--size-activity-wide); }
+.track-part { min-height:var(--height-part); }
+.track-part-group { min-height:var(--height-part-group); }
+.layout-header-stacked { height:calc(2 * var(--header-icon)); align-items:flex-start; flex-direction:column; gap:0; }
+.layout-footer { height:var(--height-caption); font-size:var(--font-meta); }
+.layout-outside { --outside-bands:1; --outside-caption:0px; padding-bottom:calc(var(--padding) + var(--outside-bands) * var(--gap-route) + var(--outside-caption)); }
+.outside-band-2 { --outside-bands:2; }
+.outside-caption { --outside-caption:var(--gap-route); }
+
+.justify-center { justify-content:center; }
+.justify-end { justify-content:flex-end; }
+.layout-content-center > :nth-child(2) { margin-block:auto; }
+.track-node { min-height:var(--height-node); }
+.size-part-note { width:var(--size-part); min-height:var(--height-node); line-height:var(--activity-line); text-align:center; }
+
+/* Shared ordered-cell rows, range captions and data-access paths. */
+:root { --size-cell: 48px; --range-caption-height: 26px; }
+.size-cell { width:var(--size-cell); }
+.layout-node.size-caption { width:max-content; min-height:var(--range-caption-height); font-size:var(--font-edge); padding:0; font-weight:400; }
+.diagram-node > rect.caption { fill:none; stroke:none; }
+.caption-text,.range-caption { font-size:var(--font-edge); fill:var(--color-muted); }
+.theme-blue > .caption-text,.theme-blue > .range-caption { fill:var(--color-link); font-weight:var(--weight-node); }
+.layout-range { display:flex; flex-direction:column; gap:var(--gap-tight); align-items:stretch; }
+.layout-range-caption { height:var(--range-caption-height); font-size:var(--font-edge); text-align:center; white-space:nowrap; }
+.range-rule { stroke:var(--color-muted); stroke-width:var(--stroke-default); }
+.theme-blue > .range-rule { stroke:var(--color-link); stroke-width:var(--stroke-strong); }
+.layout-fill > .layout-cell { flex:1; }
+.layout-fill > .layout-cell > .layout-node { width:100%; }
+.layout-header-detail-end .header-detail { margin-inline-start:auto; }
+.theme-focus > .physical-region { fill:var(--db-bg); stroke:var(--db-border); }
+.header-physical-region.theme-focus { --header-background:var(--db-bg); }
+.header-physical-region.theme-focus > .head { fill:var(--db-text); }
+.flow-spill > .edge-path { stroke:var(--color-accent); }
+.flow-spill > .guard { fill:var(--db-text); }
+.flow-merge-input > .edge-path { stroke-dasharray:7 5; }
+.flow-access > .edge-path { stroke:var(--color-link); stroke-dasharray:7 5; }
+.flow-access > .guard { fill:var(--color-link); font-weight:var(--weight-node); }
+.spill-marker { fill:var(--color-accent); }
+.access-marker { fill:var(--color-link); }
+
+/* Range captions outside a data region, retaining room in the normal flex layout. */
+.layout-container.range-outside { margin-block-end:calc(var(--gap-tight) + var(--range-caption-height)); }
+.range-outside .layout-range { position:relative; }
+.range-outside .layout-range-caption { position:absolute; inset-inline:0; top:calc(100% + var(--padding) + var(--gap-tight)); }
+.theme-blue > .physical-region { fill:var(--blue-bg); stroke:var(--blue-border); }
+.header-physical-region.theme-blue { --header-background:var(--blue-bg); }
+.header-physical-region.theme-blue > .head { fill:var(--color-link); }
+</style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><symbol xmlns="http://www.w3.org/2000/svg" id="tabler-box" viewBox="0 0 24 24" class="tabler-symbol"><path d="M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5" /><path d="M12 12l8 -4.5" /><path d="M12 12l0 9" /><path d="M12 12l-8 -4.5" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-cloud" viewBox="0 0 24 24" class="tabler-symbol"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-code" viewBox="0 0 24 24" class="tabler-symbol"><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-database" viewBox="0 0 24 24" class="tabler-symbol"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0 -16 0" /><path d="M4 6v6a8 3 0 0 0 16 0v-6" /><path d="M4 12v6a8 3 0 0 0 16 0v-6" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-server" viewBox="0 0 24 24" class="tabler-symbol"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2" /><path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2" /><path d="M7 8l0 .01" /><path d="M7 16l0 .01" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-stack-2" viewBox="0 0 24 24" class="tabler-symbol"><path d="M12 4l-8 4l8 4l8 -4l-8 -4" /><path d="M4 12l8 4l8 -4" /><path d="M4 16l8 4l8 -4" /></symbol>
+<symbol xmlns="http://www.w3.org/2000/svg" id="tabler-target" viewBox="0 0 24 24" class="tabler-symbol"><path d="M11 12a1 1 0 1 0 2 0a1 1 0 0 0 -2 0" /><path d="M7 12a5 5 0 1 0 10 0a5 5 0 1 0 -10 0" /><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /></symbol>
+</defs>
+<rect class="diagram-paper" width="1056" height="258"/>
+<g id="local" class="diagram-container kind-container theme-neutral layout-fit" data-kind="container" data-parent="" transform="translate(16 74)"><rect class="container-surface module" width="240" height="110"/></g>
+<g id="home" class="diagram-container kind-container theme-neutral layout-fit" data-kind="container" data-parent="" transform="translate(408 74)"><rect class="container-surface module" width="240" height="110"/></g>
+<g id="vcn" class="diagram-container kind-container theme-neutral layout-fit" data-kind="container" data-parent="" transform="translate(800 16)"><rect class="container-surface vpc" width="240" height="226"/></g>
+<g id="agent-to-panel" class="diagram-edge flow-control" data-source="agent" data-target="panel" data-kind="control"><path class="edge-path" d="M 240 145 L 424 145" marker-end="url(#arrow)"/>
+<text class="guard" x="332" y="134" text-anchor="middle">MCP 읽기 전용</text>
+</g>
+<g id="home-to-vcn" class="diagram-edge flow-association" data-source="home" data-target="vcn" data-kind="association"><path class="edge-path" d="M 648 129 L 800 129"/>
+<text class="guard" x="724" y="118" text-anchor="middle">Site-to-Site VPN</text>
+</g>
+<g class="container-header header-module theme-neutral" data-owner="local" transform="translate(16 74)"><use class="component-icon" href="#tabler-box" x="16" y="16" width="20" height="20"/><text class="head" x="44" y="32" text-anchor="start">로컬 샌드박스</text></g>
+<g class="container-header header-module theme-neutral" data-owner="home" transform="translate(408 74)"><use class="component-icon" href="#tabler-server" x="16" y="16" width="20" height="20"/><text class="head" x="44" y="32" text-anchor="start">홈서버</text></g>
+<g class="container-header header-vpc theme-neutral" data-owner="vcn" transform="translate(800 16)"><use class="component-icon" href="#tabler-cloud" x="16" y="16" width="20" height="20"/><text class="head" x="44" y="32" text-anchor="start">OCI VCN</text></g>
+<g id="agent" class="diagram-node kind-component theme-redis" data-kind="component" data-parent="local" transform="translate(32 122)"><rect class="node-surface component" width="208" height="46"/><use class="component-icon" href="#tabler-code" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">AI 에이전트</text></g>
+<g id="panel" class="diagram-node kind-component theme-db" data-kind="component" data-parent="home" transform="translate(424 122)"><rect class="node-surface component" width="208" height="46"/><use class="component-icon" href="#tabler-target" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">관측성 패널</text></g>
+<g id="backend" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="vcn" transform="translate(816 64)"><rect class="node-surface component" width="208" height="46"/><use class="component-icon" href="#tabler-code" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">Spring Boot</text></g>
+<g id="mysql" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="vcn" transform="translate(816 122)"><rect class="node-surface component" width="208" height="46"/><use class="component-icon" href="#tabler-database" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">MySQL</text></g>
+<g id="broker" class="diagram-node kind-component theme-neutral" data-kind="component" data-parent="vcn" transform="translate(816 180)"><rect class="node-surface component" width="208" height="46"/><use class="component-icon" href="#tabler-stack-2" x="12" y="11" width="24" height="24"/><text class="node-label" x="46" y="29" text-anchor="start">Kafka/RabbitMQ</text></g>
+</svg>

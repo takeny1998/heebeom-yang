@@ -1,0 +1,249 @@
+{
+  "id": "srs-ai-roles",
+  "asset": "assets/srs-ai-roles-v1.svg",
+  "title": "본인과 AI 에이전트의 개발 및 운영 역할 분담",
+  "nodes": [
+    {
+      "id": "me",
+      "kind": "partition",
+      "style": "lane",
+      "label": "본인",
+      "theme": "neutral",
+      "icon": "tabler-user"
+    },
+    {
+      "id": "agent",
+      "kind": "partition",
+      "style": "lane",
+      "label": "AI 에이전트",
+      "theme": "neutral",
+      "icon": "tabler-code"
+    },
+    {
+      "id": "start",
+      "kind": "initial",
+      "style": "initial",
+      "label": "",
+      "theme": "neutral",
+      "size": "terminal",
+      "parent": "me"
+    },
+    {
+      "id": "analyze",
+      "kind": "action",
+      "style": "action",
+      "label": "업무와 제약 분석",
+      "theme": "focus",
+      "size": "wide",
+      "parent": "me"
+    },
+    {
+      "id": "design",
+      "kind": "action",
+      "style": "action",
+      "label": "아키텍처 설계",
+      "theme": "focus",
+      "size": "action",
+      "parent": "me"
+    },
+    {
+      "id": "instruct",
+      "kind": "action",
+      "style": "action",
+      "label": "작업 지시",
+      "theme": "neutral",
+      "size": "action",
+      "parent": "me"
+    },
+    {
+      "id": "review",
+      "kind": "decision",
+      "style": "decision",
+      "label": "검토 통과?",
+      "theme": "neutral",
+      "size": "decision",
+      "parent": "me"
+    },
+    {
+      "id": "deploy",
+      "kind": "action",
+      "style": "action",
+      "label": "배포",
+      "theme": "green",
+      "size": "action",
+      "parent": "me"
+    },
+    {
+      "id": "implement",
+      "kind": "action",
+      "style": "action",
+      "label": "구현과 테스트",
+      "theme": "blue",
+      "size": "action",
+      "parent": "agent"
+    },
+    {
+      "id": "observe",
+      "kind": "action",
+      "style": "action",
+      "label": "운영 지표 분석",
+      "theme": "blue",
+      "size": "action",
+      "parent": "agent"
+    },
+    {
+      "id": "end",
+      "kind": "final",
+      "style": "final",
+      "label": "",
+      "theme": "neutral",
+      "size": "terminal",
+      "parent": "agent"
+    }
+  ],
+  "edges": [
+    {
+      "id": "start-to-analyze",
+      "source": "start",
+      "target": "analyze",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "analyze-to-design",
+      "source": "analyze",
+      "target": "design",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "design-to-instruct",
+      "source": "design",
+      "target": "instruct",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "instruct-to-implement",
+      "source": "instruct",
+      "target": "implement",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "implement-to-review",
+      "source": "implement",
+      "target": "review",
+      "sourceSide": "right",
+      "targetSide": "bottom",
+      "flow": "control",
+      "arrow": true,
+      "route": "auto-curve"
+    },
+    {
+      "id": "review-to-instruct",
+      "source": "review",
+      "target": "instruct",
+      "sourceSide": "left",
+      "targetSide": "right",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "[수정]"
+    },
+    {
+      "id": "review-to-deploy",
+      "source": "review",
+      "target": "deploy",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "[통과]"
+    },
+    {
+      "id": "deploy-to-observe",
+      "source": "deploy",
+      "target": "observe",
+      "sourceSide": "bottom",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "observe-to-end",
+      "source": "observe",
+      "target": "end",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "column",
+    "items": [
+      {
+        "node": "me",
+        "content": {
+          "layout": "row",
+          "items": [
+            "start",
+            "analyze",
+            "design",
+            "instruct",
+            "review",
+            "deploy",
+            {
+              "slot": "terminal"
+            }
+          ],
+          "gap": "flow"
+        },
+        "stretch": true
+      },
+      {
+        "node": "agent",
+        "content": {
+          "layout": "row",
+          "items": [
+            {
+              "slot": "terminal"
+            },
+            {
+              "slot": "wide"
+            },
+            {
+              "slot": "action"
+            },
+            "implement",
+            {
+              "slot": "decision"
+            },
+            "observe",
+            "end"
+          ],
+          "gap": "flow"
+        },
+        "stretch": true
+      }
+    ],
+    "gap": "flow"
+  }
+}
