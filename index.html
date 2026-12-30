@@ -147,7 +147,7 @@
 <p><strong>상품 식별과 가격 비교를 분리한 결정</strong>이 가장 컸습니다. 이 구조를 바탕으로 개인화 수익 알림까지 확장했고, 실제 사용자가 꾸준히 사용하고 있습니다. 구조마다 얻는 것과 포기할 것을 비교했기 때문에 <strong>모든 결정의 이유를 설명할 수 있습니다.</strong></p>
 <p>소수가 쓰는 서비스지만 많은 시장 데이터를 수집하므로, 큰 트래픽과 DB 성능 문제를 제가 직접 다뤘습니다. OMS에서 부족함을 느끼고 학습한 DDD와 서비스 분리도 실제 운영하는 시스템에 적용했습니다.</p></section>
 <section aria-labelledby="srs-ai" class="case-section"><h4 id="srs-ai">AI가 대신하지 못한 아키텍처 설계</h4>
-<p><strong>비동기 가격비교와 개인화 알림 아키텍처는 AI가 제시한 답이 아니라 직접 설계한 결과</strong>입니다. 외부 제약과 업무를 분석해 구조를 정하고, 구현은 AI에 맡겼습니다. AI로 개발하고 유지보수할수록 아키텍처 역량이 더 중요했습니다.</p>
+<p><strong>비동기 가격비교와 개인화 알림 아키텍처는 AI가 제시한 답이 아니라 직접 설계한 결과</strong>입니다. AI가 잘하는 일과 못하는 일을 분리해, 일반적인 기술 구현은 AI에 맡겨 검수하고 풀어야 할 문제는 <strong>도메인 모듈에 격리해 집중</strong>하며 AI와 함께 풀었습니다. AI로 개발하고 유지보수할수록 아키텍처 역량이 더 중요했습니다.</p>
 <figure><img alt="본인은 분석, 설계, 지시, 검토, 배포를 맡고 AI 에이전트는 구현과 테스트, 운영 지표 분석을 맡는 활동도" src="assets/srs-ai-roles-v1.svg"/><figcaption class="diagram-caption"><strong>도식 2-7.</strong> 본인과 AI 에이전트의 역할 분담 활동도</figcaption></figure></section>
 <section aria-labelledby="srs-observability" class="case-section"><h4 id="srs-observability">OMS에서 아쉬웠던 관측성 보완</h4>
 <p>이전에는 운영 상태를 볼 때마다 배스천을 열어 직접 접속했습니다. 홈서버와 OCI를 <strong>Site-to-Site VPN으로 연결하고 홈서버에 관측성 패널을 구성</strong>해 이 과정을 없앴습니다. 또한 로컬 샌드박스에 MCP 서버를 구성해 Cloudflare Tunnel로 연결했습니다. <strong>OAuth로 인증한 AI 에이전트에 읽기 전용 권한</strong>만 주어 운영 지표를 함께 분석합니다.</p>

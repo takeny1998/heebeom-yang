@@ -11,7 +11,8 @@
   <header class="document-flow">
     <p class="display" id="resume-title">양희범</p>
     <p class="resume-contact"><strong>백엔드 개발자</strong> · <a href="mailto:takeny1998@gmail.com">takeny1998@gmail.com</a> · <a href="https://github.com/takeny1998">GitHub</a> · <a href="https://takeny1998.github.io/heebeom-yang/">포트폴리오</a></p>
-    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 아키텍처를 설계하고, 개발부터 운영까지 책임져 왔습니다. AI는 구현에 활용하고, 설계와 검증은 직접 책임집니다.</p>
+    <p>소프트웨어는 비즈니스 문제를 해결하는 수단입니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 아키텍처를 설계하고, 개발부터 운영까지 책임져 왔습니다.</p>
+    <p><strong>AI가 잘하는 일과 못하는 일을 분리해 개발합니다.</strong> 일반적인 기술 구현은 AI에 맡겨 검수하고, 풀어야 할 비즈니스 문제는 <strong>도메인 모듈에 격리해 집중</strong>하며 AI와 함께 풀어 갑니다.</p>
   </header>
 
   <section class="document-group document-flow" aria-labelledby="awards-title">
@@ -61,12 +62,11 @@
       </section>
       <section class="entry document-flow">
         <h3>업무 특성을 고려한 주문 조회 최적화</h3>
-        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가했습니다. 최신 주문을 중심으로 조회하는 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회</strong>로 최적화했습니다.</p>
-        <p>그 결과 SQL 실행 시간을 <strong>800ms에서 20ms로 개선</strong>하고, 화면 LCP를 <strong>70% 단축</strong>했습니다.</p>
+        <p>약 4만 건의 주문 데이터 이관 이후 화면 LCP가 2초까지 증가했습니다. 최신 주문을 중심으로 조회하는 업무 특성에 맞춰 <strong>복합 인덱스 기반 Top-N 조회</strong>로 바꿔 SQL 실행 시간을 <strong>800ms에서 20ms로 개선</strong>하고, 화면 LCP를 <strong>70% 단축</strong>했습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>업무 연속성을 고려한 운영 아키텍처</h3>
-        <p>기업 내부의 핵심 업무를 상시 지원해야 하므로 업무 연속성을 설계 목표로 삼았습니다. 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구성했습니다.</p>
+        <p>핵심 업무를 상시 지원해야 하므로 업무 연속성을 목표로 삼았습니다. 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구성했습니다.</p>
         <p>이를 통해 <strong>지속적인 요구사항 변경에도 업무 중단 없이</strong> 운영하고 있습니다.</p>
       </section>
     </article>
@@ -94,8 +94,8 @@
       </section>
       <section class="entry document-flow">
         <h3>AI 주도 개발과 검증</h3>
-        <p><strong>아키텍처는 직접 설계하고 구현은 AI 에이전트에 맡긴 뒤 검토</strong>했습니다. 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션</strong>을 수립했습니다.</p>
-        <p>AI가 통합한 쿼리로 발생한 운영 DB 과부하를 실행계획으로 분석해, <strong>서브쿼리 반복 평가를 제거하고 세미 조인이 가능한 구조로 변경</strong>했습니다. 현재 <strong>읽기 전용 MCP</strong>로 AI와 운영 지표를 분석하고 있습니다.</p>
+        <p>가격비교와 개인화 수익 같은 <strong>비즈니스 문제를 DDD와 헥사고날 아키텍처로 도메인 모듈에 격리</strong>하고, DB와 메시징 같은 기술 구현은 AI에 맡겼습니다. 모듈별 책임과 의존 관계를 컨벤션으로 정해 <strong>검수 기준</strong>으로 삼았습니다.</p>
+        <p>그 결과 AI가 만든 쿼리로 발생한 <strong>운영 DB 과부하의 원인을 데이터 접근 모듈에서 찾아</strong>, 실행계획을 분석해 서브쿼리 반복 평가를 제거했습니다. 현재 읽기 전용 MCP로 AI와 운영 지표를 분석하고 있습니다.</p>
       </section>
     </article>
   </section>
