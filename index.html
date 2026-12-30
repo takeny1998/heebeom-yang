@@ -49,18 +49,18 @@
 <p>예상 트래픽과 제한된 예산을 고려해 단일 AZ 장애 대응을 목표로 설계했습니다.</p>
 <ul><li><strong>RDBMS:</strong> 쓰기 분산의 이점보다 정합성 유지 비용이 크다고 판단해 Failover 구조로 구성했습니다. AWS VPC는 SDN 환경이라 <strong>L2 네트워크처럼 ARP로 VIP를 옮길 수 없습니다.</strong> 그래서 장애가 나면 라우팅 테이블의 대상을 새 DB로 바꾸는 Overlay VIP 전환을 구현하고, 실제 서버를 중단해 전환을 검증했습니다.</li><li><strong>Redis:</strong> 비용 제약상 데이터 노드는 2개로 구성하고, MHA Manager가 위치한 VM에 Sentinel을 추가 배치해 Quorum을 확보했습니다.</li></ul>
 </section>
-<footer><span>백엔드 개발 포트폴리오 | 2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-retrospect"><h3 id="title-oms-retrospect">회고: 비즈니스 문제를 다시 푼다면</h3>
+<footer><span>백엔드 개발 포트폴리오 | 2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-retrospect"><h3 id="title-oms-retrospect">회고: 운영에서 느낀 부족함과 학습</h3>
 <section aria-labelledby="oms-ha-heading-4" class="case-section"><h4 id="oms-ha-heading-4">운영 결과와 좋았던 점</h4>
 <p><strong>약 1년 8개월간 업무 중단 없이 운영</strong>하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다. 제한된 환경에서 수동 상품 연동을 업무에 맞게 풀고, DB 조회 병목과 단일 AZ 장애 대응까지 직접 해결했습니다.</p>
 <p>이 경험으로 개발자가 어떤 직업인지 분명히 알았습니다. 기술은 비즈니스를 뒷받침하는 수단이며, 개발자는 <strong>비즈니스 문제를 기술적 사고로 풀고 그 결과를 안정적으로 유지하고 운영하는 사람</strong>입니다.</p></section>
 <section aria-labelledby="oms-unsolved" class="case-section"><h4 id="oms-unsolved">풀지 못한 비즈니스 문제</h4>
 <p>주문 하나의 상태로 발주, 배송, 반품까지 관리했습니다. 합배송이나 반품처럼 <strong>주문과 일대일로 맞지 않는 업무는 운영자가 직접 판단</strong>해야 했습니다. 당시에는 기능을 구현하는 기술보다 그 기술을 업무에 맞추는 일이 더 어려웠습니다.</p>
 <figure><img alt="주문 하나에 재고 부족에 따른 발주, 합배송 대기, 취소, 반품, 확정 상태가 모두 모인 흐름" src="assets/oms-order-state-v1.svg"/><figcaption class="diagram-caption"><strong>도식 1-6.</strong> 주문 하나에 모인 상태 흐름</figcaption></figure></section>
-<section aria-labelledby="oms-again" class="case-section"><h4 id="oms-again">다시 기회가 주어진다면</h4>
-<p>상태가 갈라지거나 되돌아가는 지점을 기준으로 업무를 나누겠습니다. 이 가정을 <a href="https://github.com/manibogo-oms/oms-v3" rel="noopener noreferrer">OMS V3</a>로 설계하고 구현해 보았습니다.</p>
+<section aria-labelledby="oms-again" class="case-section"><h4 id="oms-again">부족함을 채우기 위한 학습 프로젝트</h4>
+<p>업무를 구조로 풀어내는 역량이 부족하다고 느껴, OMS 업무를 주제로 학습 프로젝트 <a href="https://github.com/manibogo-oms/oms-v3" rel="noopener noreferrer">OMS V3</a>를 만들었습니다. 상태가 갈라지거나 되돌아가는 지점을 기준으로 업무를 나눴습니다.</p>
 <ul><li><strong>풀필먼트:</strong> 출고지와 목적지가 같은 여러 주문을 한 배송으로 처리</li><li><strong>클레임:</strong> 취소와 반품을 주문과 분리하고, 출고 상태에 따라 승인이나 거부</li><li><strong>공급:</strong> 주문과 시점이 다른 발주를 따로 관리</li></ul>
 <figure><img alt="주문, 풀필먼트, 공급 컨텍스트가 도메인 이벤트로 협력하는 구조" src="assets/oms-v3-context-v1.svg"/><figcaption class="diagram-caption"><strong>도식 1-7.</strong> OMS V3의 컨텍스트와 도메인 이벤트</figcaption></figure>
-<p>V3를 만들며 <strong>비즈니스 문제를 식별하고 해결하는 방법을 DDD로 배웠습니다.</strong> 아키텍처에 정답은 없지만 상황에 맞는 구조를 고르고 적용하는 실무 역량이 필요하다고 판단했습니다. 그래서 헥사고날 아키텍처를 학습하고, 도메인 로직을 DB와 메시징 구현에서 분리했습니다.</p></section>
+<p><strong>비즈니스 문제를 식별하고 해결하는 방법을 DDD로 배웠습니다.</strong> 정답은 없지만 아키텍처를 다루는 실무 역량도 필요하다고 판단해, 헥사고날 아키텍처를 학습하고 도메인 로직을 DB와 메시징에서 분리했습니다.</p></section>
 <footer><span>백엔드 개발 포트폴리오  |  2026.12.30</span><span>05 / 11</span></footer></section></article><article aria-labelledby="project-2" class="portfolio-project" data-project="srs" id="srs-project"><section class="project-overview" data-page="6" id="srs-overview"><p class="display" role="heading" aria-level="2" id="project-2">신발 가격비교 시스템</p>
 
 <section aria-label="프로젝트 소개" class="project-intro">
