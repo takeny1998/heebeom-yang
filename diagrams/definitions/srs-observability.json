@@ -1,8 +1,16 @@
 {
   "id": "srs-observability",
   "asset": "assets/srs-observability-v1.svg",
-  "title": "홈서버와 OCI를 VPN으로 연결한 관측 환경",
+  "title": "AI 에이전트가 MCP로 운영 지표를 조회하는 관측 환경",
   "nodes": [
+    {
+      "id": "ai-service",
+      "kind": "container",
+      "style": "module",
+      "label": "AI 서비스",
+      "theme": "neutral",
+      "icon": "tabler-cloud"
+    },
     {
       "id": "local",
       "kind": "container",
@@ -34,8 +42,18 @@
       "label": "AI 에이전트",
       "theme": "redis",
       "size": "component",
-      "parent": "local",
+      "parent": "ai-service",
       "icon": "tabler-code"
+    },
+    {
+      "id": "mcp",
+      "kind": "component",
+      "style": "component",
+      "label": "MCP 서버",
+      "theme": "redis",
+      "size": "component",
+      "parent": "local",
+      "icon": "tabler-topology-star-3"
     },
     {
       "id": "panel",
@@ -80,15 +98,26 @@
   ],
   "edges": [
     {
-      "id": "agent-to-panel",
+      "id": "agent-to-mcp",
       "source": "agent",
+      "target": "mcp",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "label": "Cloudflare Tunnel"
+    },
+    {
+      "id": "mcp-to-panel",
+      "source": "mcp",
       "target": "panel",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
       "route": "line",
-      "label": "MCP 읽기 전용"
+      "label": "읽기 전용 조회"
     },
     {
       "id": "home-to-vcn",
@@ -107,11 +136,24 @@
     "layout": "row",
     "items": [
       {
-        "node": "local",
+        "node": "ai-service",
         "content": {
           "layout": "row",
           "items": [
             "agent"
+          ],
+          "gap": "flow"
+        }
+      },
+      {
+        "slot": "action"
+      },
+      {
+        "node": "local",
+        "content": {
+          "layout": "row",
+          "items": [
+            "mcp"
           ],
           "gap": "flow"
         }
