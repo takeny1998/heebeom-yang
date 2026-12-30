@@ -1,0 +1,178 @@
+{
+  "id": "srs-separated-activity",
+  "asset": "assets/srs-separated-activity-v1.svg",
+  "title": "수집과 식별을 가격 비교와 분리한 활동도",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "수집과 식별",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral"
+    },
+    {
+      "id": "v",
+      "label": "가격 비교",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral"
+    },
+    {
+      "id": "s1",
+      "label": "",
+      "kind": "initial",
+      "style": "initial",
+      "theme": "neutral",
+      "parent": "c",
+      "size": "flow-terminal"
+    },
+    {
+      "id": "collect",
+      "label": "시장 가격 수집",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "parent": "c",
+      "size": "action"
+    },
+    {
+      "id": "ident",
+      "label": "상품 식별",
+      "kind": "action",
+      "style": "action",
+      "theme": "neutral",
+      "parent": "c",
+      "size": "action"
+    },
+    {
+      "id": "st",
+      "label": "저장",
+      "kind": "partition",
+      "style": "lane",
+      "theme": "neutral"
+    },
+    {
+      "id": "store",
+      "label": "시장 가격과 식별 결과\n(유효기간)",
+      "kind": "object",
+      "style": "object",
+      "theme": "blue",
+      "parent": "st",
+      "size": "activity"
+    },
+    {
+      "id": "cmp",
+      "label": "저장된 값 비교",
+      "kind": "action",
+      "style": "action",
+      "theme": "green",
+      "parent": "v",
+      "size": "action"
+    },
+    {
+      "id": "t2",
+      "label": "",
+      "kind": "final",
+      "style": "final",
+      "theme": "neutral",
+      "parent": "v",
+      "size": "flow-terminal"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1-to-collect",
+      "source": "s1",
+      "target": "collect",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "collect-to-ident",
+      "source": "collect",
+      "target": "ident",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "ident-to-store",
+      "source": "ident",
+      "target": "store",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "object",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "store-to-cmp",
+      "source": "store",
+      "target": "cmp",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "object",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "cmp-to-t2",
+      "source": "cmp",
+      "target": "t2",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    }
+  ],
+  "annotations": [],
+  "layout": {
+    "layout": "row",
+    "items": [
+      {
+        "node": "c",
+        "content": {
+          "layout": "row",
+          "items": [
+            "s1",
+            "collect",
+            "ident"
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      },
+      {
+        "node": "st",
+        "content": {
+          "layout": "row",
+          "items": [
+            "store"
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      },
+      {
+        "node": "v",
+        "content": {
+          "layout": "row",
+          "items": [
+            "cmp",
+            "t2"
+          ],
+          "gap": "route"
+        },
+        "stretch": false
+      }
+    ],
+    "gap": "flow",
+    "align": "center"
+  }
+}

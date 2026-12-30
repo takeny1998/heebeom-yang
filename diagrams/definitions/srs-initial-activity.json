@@ -1,46 +1,21 @@
 {
   "id": "srs-initial-activity",
   "asset": "assets/srs-initial-market-activity-v6.svg",
-  "title": "초기 시장 연쇄 조회 활동도",
+  "title": "초기 연쇄 조회 구조",
   "nodes": [
     {
-      "id": "selling",
-      "kind": "partition",
-      "style": "lane",
-      "label": "판매시장 수집",
-      "theme": "blue"
-    },
-    {
-      "id": "internal",
+      "id": "inner",
       "kind": "partition",
       "style": "lane",
       "label": "내부 업무",
-      "theme": "blue"
-    },
-    {
-      "id": "buying",
-      "kind": "partition",
-      "style": "lane",
-      "label": "구매시장 조회/실행",
       "theme": "neutral"
     },
     {
-      "id": "selling-external",
-      "kind": "label",
-      "style": "label",
-      "label": "«external» 판매시장 원본",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "selling"
-    },
-    {
-      "id": "buying-external",
-      "kind": "label",
-      "style": "label",
-      "label": "«external» 구매시장 API",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "buying"
+      "id": "api",
+      "kind": "partition",
+      "style": "lane",
+      "label": "외부 구매시장 API",
+      "theme": "neutral"
     },
     {
       "id": "start",
@@ -48,133 +23,78 @@
       "style": "initial",
       "label": "",
       "theme": "neutral",
-      "size": "flow-terminal",
-      "parent": "selling"
+      "size": "terminal",
+      "parent": "inner"
     },
     {
-      "id": "collect",
+      "id": "pick",
       "kind": "action",
       "style": "action",
-      "label": "외부 상품/거래량 수집",
+      "label": "인기 상품 선정",
       "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "selling"
+      "size": "activity",
+      "parent": "inner"
     },
     {
-      "id": "choose-candidates",
+      "id": "ident",
       "kind": "action",
       "style": "action",
-      "label": "거래량 상위 상품 선정",
+      "label": "상품 식별",
       "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "internal"
+      "size": "activity",
+      "parent": "inner"
     },
     {
-      "id": "publish-request",
+      "id": "cmp",
       "kind": "action",
       "style": "action",
-      "label": "구매 조회 요청 발행",
+      "label": "가격 비교",
       "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "internal"
+      "size": "activity",
+      "parent": "inner"
     },
     {
-      "id": "priority-queue",
-      "kind": "action",
-      "style": "action",
-      "label": "비동기 우선순위 대기열\n조회 요청 등록/대기",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "buying"
-    },
-    {
-      "id": "can-execute",
-      "kind": "decision",
-      "style": "decision",
-      "label": "실행 가능?",
-      "theme": "neutral",
-      "size": "activity-decision",
-      "parent": "buying"
-    },
-    {
-      "id": "buy-api-query",
-      "kind": "action",
-      "style": "action",
-      "label": "외부 구매시장 API 조회",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "buying"
-    },
-    {
-      "id": "query-outcome",
-      "kind": "decision",
-      "style": "decision",
-      "label": "조회 성공?",
-      "theme": "neutral",
-      "size": "activity-decision",
-      "parent": "buying"
-    },
-    {
-      "id": "receive-query-result",
-      "kind": "action",
-      "style": "action",
-      "label": "조회 결과 수신",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "internal"
-    },
-    {
-      "id": "assess-profit",
-      "kind": "action",
-      "style": "action",
-      "label": "상품 식별\n수익성 평가",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "internal"
-    },
-    {
-      "id": "publish-failure",
-      "kind": "action",
-      "style": "action",
-      "label": "실패 결과 발행\n필요 시 호출 제한 갱신",
-      "theme": "neutral",
-      "size": "activity-wide",
-      "parent": "buying"
-    },
-    {
-      "id": "success-final",
-      "kind": "flow-final",
-      "style": "flow-final",
+      "id": "end",
+      "kind": "final",
+      "style": "final",
       "label": "",
       "theme": "neutral",
-      "size": "flow-terminal",
-      "parent": "internal"
+      "size": "terminal",
+      "parent": "inner"
     },
     {
-      "id": "failure-final",
-      "kind": "flow-final",
-      "style": "flow-final",
-      "label": "",
+      "id": "wait",
+      "kind": "action",
+      "style": "action",
+      "label": "호출 대기",
+      "theme": "focus",
+      "size": "action",
+      "parent": "api"
+    },
+    {
+      "id": "ok",
+      "kind": "decision",
+      "style": "decision",
+      "label": "호출 가능?",
       "theme": "neutral",
-      "size": "flow-terminal",
-      "parent": "buying"
+      "size": "decision",
+      "parent": "api"
+    },
+    {
+      "id": "get",
+      "kind": "action",
+      "style": "action",
+      "label": "구매 가격 조회",
+      "theme": "neutral",
+      "size": "activity",
+      "parent": "api"
     }
   ],
   "edges": [
     {
-      "id": "flow-start-collect",
+      "id": "start-to-pick",
       "source": "start",
-      "target": "collect",
-      "sourceSide": "bottom",
-      "targetSide": "top",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "flow-collect-candidate",
-      "source": "collect",
-      "target": "choose-candidates",
+      "target": "pick",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
@@ -182,9 +102,9 @@
       "route": "line"
     },
     {
-      "id": "flow-candidate-request",
-      "source": "choose-candidates",
-      "target": "publish-request",
+      "id": "pick-to-ok",
+      "source": "pick",
+      "target": "ok",
       "sourceSide": "bottom",
       "targetSide": "top",
       "flow": "control",
@@ -192,465 +112,150 @@
       "route": "line"
     },
     {
-      "id": "flow-request-queue",
-      "source": "publish-request",
-      "target": "priority-queue",
+      "id": "ok-to-get",
+      "source": "ok",
+      "target": "get",
       "sourceSide": "right",
       "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
-      "route": "auto-curve"
-    },
-    {
-      "id": "flow-queue-check",
-      "source": "priority-queue",
-      "target": "can-execute",
-      "sourceSide": "bottom",
-      "targetSide": "top",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "flow-wait-loop",
-      "source": "can-execute",
-      "target": "priority-queue",
-      "sourceSide": "right",
-      "targetSide": "right",
-      "flow": "control",
-      "arrow": true,
-      "route": "auto-curve",
-      "label": "[호출 제한/대기]"
-    },
-    {
-      "id": "flow-allowed-api",
-      "source": "can-execute",
-      "target": "buy-api-query",
-      "sourceSide": "bottom",
-      "targetSide": "top",
       "flow": "control",
       "arrow": true,
       "route": "line",
       "label": "[가능]"
     },
     {
-      "id": "flow-api-result",
-      "source": "buy-api-query",
-      "target": "query-outcome",
-      "sourceSide": "bottom",
-      "targetSide": "top",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "flow-success-receive",
-      "source": "query-outcome",
-      "target": "receive-query-result",
-      "sourceSide": "left",
-      "targetSide": "right",
+      "id": "get-to-ident",
+      "source": "get",
+      "target": "ident",
+      "sourceSide": "top",
+      "targetSide": "bottom",
       "flow": "control",
       "arrow": true,
       "route": "line",
-      "label": "[성공]"
+      "targetOffset": 2
     },
     {
-      "id": "flow-failure-publish",
-      "source": "query-outcome",
-      "target": "publish-failure",
+      "id": "ident-to-cmp",
+      "source": "ident",
+      "target": "cmp",
       "sourceSide": "right",
-      "targetSide": "right",
-      "flow": "control",
-      "arrow": true,
-      "route": "auto-curve",
-      "label": "[실패]"
-    },
-    {
-      "id": "flow-receive-assess",
-      "source": "receive-query-result",
-      "target": "assess-profit",
-      "sourceSide": "bottom",
-      "targetSide": "top",
+      "targetSide": "left",
       "flow": "control",
       "arrow": true,
       "route": "line"
     },
     {
-      "id": "flow-success-end",
-      "source": "assess-profit",
-      "target": "success-final",
-      "sourceSide": "bottom",
-      "targetSide": "top",
+      "id": "cmp-to-end",
+      "source": "cmp",
+      "target": "end",
+      "sourceSide": "right",
+      "targetSide": "left",
       "flow": "control",
       "arrow": true,
       "route": "line"
     },
     {
-      "id": "flow-failure-end",
-      "source": "publish-failure",
-      "target": "failure-final",
+      "id": "ok-to-wait",
+      "source": "ok",
+      "target": "wait",
       "sourceSide": "bottom",
-      "targetSide": "top",
+      "targetSide": "bottom",
       "flow": "control",
       "arrow": true,
-      "route": "line"
+      "route": "curve",
+      "curve": [
+        [
+          0,
+          56
+        ],
+        [
+          0,
+          68
+        ]
+      ],
+      "label": "[초과]",
+      "labelPlacement": "below",
+      "theme": "focus"
+    },
+    {
+      "id": "wait-to-ok",
+      "source": "wait",
+      "target": "ok",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line",
+      "theme": "focus"
     }
   ],
   "annotations": [],
   "layout": {
-    "layout": "row",
+    "layout": "column",
     "items": [
       {
-        "node": "selling",
+        "node": "inner",
         "content": {
-          "layout": "column",
+          "layout": "row",
           "items": [
+            "start",
             {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "selling-external",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            {
+              "slot": "pin"
+            },
+            "pick",
+            {
+              "slot": "flow-terminal"
+            },
+            {
+              "slot": "flow-terminal"
             },
             {
               "layout": "row",
               "items": [
-                {
-                  "slot": "pin"
-                },
-                "start",
-                {
-                  "slot": "pin"
-                }
+                "ident",
+                "cmp",
+                "end"
               ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "collect",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "activity-wide"
-                },
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "activity-decision"
-                },
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "activity-wide"
-                },
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "flow-terminal"
-                },
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "flow-terminal"
+              "gap": "flow"
             }
           ],
-          "gap": "flow"
+          "gap": "none"
         },
         "stretch": true
       },
       {
-        "node": "internal",
+        "node": "api",
         "content": {
           "layout": "column",
           "items": [
             {
               "layout": "row",
               "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "activity-wide"
-                },
-                {
-                  "slot": "pin"
-                }
+                "wait",
+                "ok",
+                "get"
               ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
+              "gap": "flow"
             },
             {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                {
-                  "slot": "activity-wide"
-                },
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "choose-candidates",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "publish-request",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "receive-query-result",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "assess-profit",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "success-final",
-                {
-                  "slot": "pin"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "flow-terminal"
-            }
-          ],
-          "gap": "flow"
-        },
-        "stretch": true
-      },
-      {
-        "node": "buying",
-        "content": {
-          "layout": "column",
-          "items": [
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "buying-external",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "priority-queue",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "can-execute",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "buy-api-query",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "query-outcome",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity-decision"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "publish-failure",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "activity"
-            },
-            {
-              "layout": "row",
-              "items": [
-                {
-                  "slot": "pin"
-                },
-                "failure-final",
-                {
-                  "slot": "terminal"
-                }
-              ],
-              "gap": "tight",
-              "align": "center",
-              "track": "flow-terminal"
+              "slot": "pin"
             }
           ],
           "gap": "flow"
@@ -658,7 +263,6 @@
         "stretch": true
       }
     ],
-    "gap": "tight",
-    "align": "start"
+    "gap": "tight"
   }
 }

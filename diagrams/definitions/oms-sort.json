@@ -1,261 +1,231 @@
 {
   "id": "oms-sort",
   "asset": "assets/oms-sort-readable-v18.svg",
-  "title": "전체 정렬 및 디스크 임시 청크 병합",
+  "title": "전체 주문을 읽고 정렬한 뒤 일부만 쓰는 기존 조회",
   "nodes": [
     {
-      "id": "block-1",
-      "kind": "object",
-      "style": "block",
-      "label": "B1",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-2",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-3",
-      "kind": "object",
-      "style": "block",
-      "label": "B320",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-4",
-      "kind": "object",
-      "style": "block",
-      "label": "B321",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-5",
-      "kind": "object",
-      "style": "block",
-      "label": "B322",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-6",
-      "kind": "object",
-      "style": "block",
-      "label": "B323",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-7",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "block-8",
-      "kind": "object",
-      "style": "block",
-      "label": "B328",
-      "theme": "blue",
-      "size": "block",
-      "parent": "table"
-    },
-    {
-      "id": "chunk-1",
-      "kind": "object",
-      "style": "chunk",
-      "label": "청크 1",
-      "theme": "neutral",
-      "size": "chunk",
-      "parent": "chunks"
-    },
-    {
-      "id": "chunk-2",
-      "kind": "object",
-      "style": "chunk",
-      "label": "청크 2",
-      "theme": "neutral",
-      "size": "chunk",
-      "parent": "chunks"
-    },
-    {
-      "id": "chunk-3",
-      "kind": "object",
-      "style": "chunk",
-      "label": "…",
-      "theme": "neutral",
-      "size": "chunk",
-      "parent": "chunks"
-    },
-    {
-      "id": "chunk-4",
-      "kind": "object",
-      "style": "chunk",
-      "label": "청크 39",
-      "theme": "neutral",
-      "size": "chunk",
-      "parent": "chunks"
-    },
-    {
-      "id": "buffer-chunk",
-      "kind": "object",
-      "style": "chunk",
-      "label": "청크 40",
-      "theme": "blue",
-      "size": "chunk",
-      "parent": "buffer"
-    },
-    {
-      "id": "result-1",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "neutral",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-2",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "neutral",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-3",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "neutral",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-4",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "neutral",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-5",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "neutral",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-6",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "blue",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
-      "id": "result-7",
-      "kind": "object",
-      "style": "block",
-      "label": "",
-      "theme": "blue",
-      "size": "cell",
-      "parent": "stream"
-    },
-    {
       "id": "table",
+      "label": "테이블 전체 읽기",
       "kind": "container",
       "style": "physical-region",
-      "label": "디스크와 테이블 블록",
-      "theme": "neutral",
-      "meta": "전체 조회 대상 읽기"
+      "theme": "blue"
+    },
+    {
+      "id": "b0",
+      "label": "B1",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b1",
+      "label": "B2",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b2",
+      "label": "B3",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b3",
+      "label": "…",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b4",
+      "label": "B326",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b5",
+      "label": "B327",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b6",
+      "label": "B328",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
     },
     {
       "id": "buffer",
+      "label": "정렬 버퍼",
       "kind": "container",
       "style": "physical-region",
-      "label": "정렬 버퍼",
       "theme": "neutral"
     },
     {
-      "id": "chunks",
+      "id": "c40",
+      "label": "청크 40",
+      "kind": "object",
+      "style": "chunk",
+      "theme": "neutral",
+      "parent": "buffer",
+      "size": "chunk"
+    },
+    {
+      "id": "disk",
+      "label": "디스크 임시 저장",
       "kind": "container",
       "style": "physical-region",
-      "label": "디스크 임시 청크",
       "theme": "focus"
     },
     {
-      "id": "stream",
+      "id": "c1",
+      "label": "청크 1",
+      "kind": "object",
+      "style": "chunk",
+      "theme": "neutral",
+      "parent": "disk",
+      "size": "chunk"
+    },
+    {
+      "id": "cd",
+      "label": "…",
+      "kind": "object",
+      "style": "chunk",
+      "theme": "neutral",
+      "parent": "disk",
+      "size": "chunk"
+    },
+    {
+      "id": "c39",
+      "label": "청크 39",
+      "kind": "object",
+      "style": "chunk",
+      "theme": "neutral",
+      "parent": "disk",
+      "size": "chunk"
+    },
+    {
+      "id": "out",
+      "label": "정렬 결과",
       "kind": "container",
       "style": "physical-region",
-      "label": "정렬 결과 스트림",
       "theme": "neutral"
+    },
+    {
+      "id": "r0",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r1",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r2",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r3",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r4",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r5",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "out",
+      "size": "cell"
+    },
+    {
+      "id": "r6",
+      "label": "",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "out",
+      "size": "cell"
     }
   ],
   "edges": [
     {
-      "id": "table-read",
+      "id": "table-to-buffer",
       "source": "table",
       "target": "buffer",
       "sourceSide": "bottom",
       "targetSide": "top",
-      "route": "auto-curve",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "auto-curve"
     },
     {
-      "id": "disk-spill",
+      "id": "buffer-to-disk",
       "source": "buffer",
-      "target": "chunks",
+      "target": "disk",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "spill",
       "arrow": true,
+      "route": "line",
       "label": "초과"
     },
     {
-      "id": "merge",
-      "source": "chunks",
-      "target": "stream",
+      "id": "disk-to-out",
+      "source": "disk",
+      "target": "out",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "control",
       "arrow": true,
+      "route": "line",
       "label": "병합"
-    },
-    {
-      "id": "buffer-merge",
-      "source": "buffer",
-      "target": "stream",
-      "sourceSide": "bottom",
-      "targetSide": "bottom",
-      "route": "outside",
-      "flow": "merge-input",
-      "arrow": true,
-      "joinTo": "merge"
     }
   ],
   "annotations": [],
@@ -267,14 +237,13 @@
         "content": {
           "layout": "row",
           "items": [
-            "block-1",
-            "block-2",
-            "block-3",
-            "block-4",
-            "block-5",
-            "block-6",
-            "block-7",
-            "block-8"
+            "b0",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6"
           ],
           "gap": "tight",
           "distribute": "fill"
@@ -289,58 +258,57 @@
             "content": {
               "layout": "row",
               "items": [
-                "buffer-chunk"
+                "c40"
               ],
-              "gap": "tight"
+              "gap": "route"
             },
             "stretch": false
           },
           {
-            "node": "chunks",
+            "node": "disk",
             "content": {
               "layout": "row",
               "items": [
-                "chunk-1",
-                "chunk-2",
-                "chunk-3",
-                "chunk-4"
+                "c1",
+                "cd",
+                "c39"
               ],
               "gap": "tight"
             },
             "stretch": false
           },
           {
-            "node": "stream",
+            "node": "out",
             "content": {
               "layout": "row",
               "items": [
                 {
                   "layout": "row",
                   "items": [
-                    "result-1",
-                    "result-2",
-                    "result-3",
-                    "result-4",
-                    "result-5"
+                    "r0",
+                    "r1"
                   ],
                   "gap": "tight",
                   "range": {
-                    "id": "offset-range",
-                    "label": "OFFSET",
-                    "theme": "neutral"
+                    "id": "need",
+                    "label": "LIMIT",
+                    "theme": "blue"
                   }
                 },
                 {
                   "layout": "row",
                   "items": [
-                    "result-6",
-                    "result-7"
+                    "r2",
+                    "r3",
+                    "r4",
+                    "r5",
+                    "r6"
                   ],
                   "gap": "tight",
                   "range": {
-                    "id": "limit-range",
-                    "label": "LIMIT",
-                    "theme": "blue"
+                    "id": "waste",
+                    "label": "사용 안 함",
+                    "theme": "neutral"
                   }
                 }
               ],

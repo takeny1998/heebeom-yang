@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1268" height="438" viewBox="0 0 1268 438" role="img" aria-label="복합 인덱스 범위 탐색 및 테이블 블록 접근 비교"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
+<svg xmlns="http://www.w3.org/2000/svg" width="984" height="472" viewBox="0 0 984 472" role="img" aria-label="순서대로 이어진 인덱스에서 필요한 행만 찾는 개선 조회"><!-- Tabler Icons, MIT License. See diagrams/icons/LICENSE. --><defs><style>/* diagram-design 기본 밝은 팔레트 적용. 기존 수동 배치와 의미별 색상 구분 유지. */
 :root {
   --color-paper: #ffffff;
   --color-paper-2: #ececec;
@@ -352,55 +352,47 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 .header-physical-region.theme-blue { --header-background:var(--blue-bg); }
 .header-physical-region.theme-blue > .head { fill:var(--color-link); }
 </style><marker id="arrow" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="arrow-marker"/></marker><marker id="access" viewBox="0 0 10 8" refX="10" refY="4" markerWidth="10" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 4L0 8z" class="access-marker"/></marker></defs>
-<rect class="diagram-paper" width="1268" height="438"/>
-<g id="index" class="diagram-container kind-container theme-neutral layout-fit" data-kind="container" data-parent="" transform="translate(16 16)"><rect class="container-surface physical-region" width="660" height="310"/></g>
-<g id="before-region" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(740 16)"><rect class="container-surface physical-region" width="512" height="110"/></g>
-<g id="after-region" class="diagram-container kind-container theme-blue layout-stretch" data-kind="container" data-parent="" transform="translate(740 138)"><rect class="container-surface physical-region" width="512" height="148"/></g>
-<g id="root-internal" class="diagram-edge flow-control" data-source="root" data-target="internal" data-kind="control"><path class="edge-path" d="M 296 87 C 232 87 168 78 168 142" marker-end="url(#arrow)"/>
+<rect class="diagram-paper" width="984" height="472"/>
+<g id="index" class="diagram-container kind-container theme-neutral layout-stretch" data-kind="container" data-parent="" transform="translate(16 16)"><rect class="container-surface physical-region" width="952" height="266"/></g>
+<g id="table" class="diagram-container kind-container theme-blue layout-stretch" data-kind="container" data-parent="" transform="translate(16 346)"><rect class="container-surface physical-region" width="952" height="110"/></g>
+<g id="root-to-mid" class="diagram-edge flow-control" data-source="root" data-target="mid" data-kind="control"><path class="edge-path" d="M 442 87 C 302 87 162 2 162 142" marker-end="url(#arrow)"/>
 </g>
-<g id="root-omitted" class="diagram-edge flow-control" data-source="root" data-target="omitted" data-kind="control"><path class="edge-path" d="M 396 87 C 460 87 524 78 524 142" marker-end="url(#arrow)"/>
+<g id="root-to-mid2" class="diagram-edge flow-control" data-source="root" data-target="mid2" data-kind="control"><path class="edge-path" d="M 542 87 C 682 87 822 2 822 142" marker-end="url(#arrow)"/>
 </g>
-<g id="internal-leaf-1" class="diagram-edge flow-control" data-source="internal" data-target="leaf-1" data-kind="control"><path class="edge-path" d="M 168 188 C 168 204 82 204 82 220" marker-end="url(#arrow)"/>
+<g id="mid-to-k0" class="diagram-edge flow-control" data-source="mid" data-target="k0" data-kind="control"><path class="edge-path" d="M 162 188 C 162 204 82 204 82 220" marker-end="url(#arrow)"/>
 </g>
-<g id="internal-leaf-2" class="diagram-edge flow-control" data-source="internal" data-target="leaf-2" data-kind="control"><path class="edge-path" d="M 168 188 C 168 204 214 204 214 220" marker-end="url(#arrow)"/>
+<g id="mid-to-k1" class="diagram-edge flow-control" data-source="mid" data-target="k1" data-kind="control"><path class="edge-path" d="M 162 188 C 162 204 246 204 246 220" marker-end="url(#arrow)"/>
 </g>
-<g id="leaf-1-leaf-2" class="diagram-edge flow-control" data-source="leaf-1" data-target="leaf-2" data-kind="control"><path class="edge-path" d="M 132 246 C 142.667 235.333 153.333 235.333 164 246" marker-end="url(#arrow)"/>
+<g id="k0-to-k1" class="diagram-edge flow-control" data-source="k0" data-target="k1" data-kind="control"><path class="edge-path" d="M 132 243 L 196 243" marker-end="url(#arrow)"/>
 </g>
-<g id="leaf-2-leaf-3" class="diagram-edge flow-control" data-source="leaf-2" data-target="leaf-3" data-kind="control"><path class="edge-path" d="M 264 246 C 274.667 235.333 285.333 235.333 296 246" marker-end="url(#arrow)"/>
+<g id="k1-to-k2" class="diagram-edge flow-control" data-source="k1" data-target="k2" data-kind="control"><path class="edge-path" d="M 296 243 L 360 243" marker-end="url(#arrow)"/>
 </g>
-<g id="leaf-3-leaf-4" class="diagram-edge flow-control" data-source="leaf-3" data-target="leaf-4" data-kind="control"><path class="edge-path" d="M 396 246 C 406.667 235.333 417.333 235.333 428 246" marker-end="url(#arrow)"/>
+<g id="k2-to-k3" class="diagram-edge flow-control" data-source="k2" data-target="k3" data-kind="control"><path class="edge-path" d="M 460 243 L 524 243" marker-end="url(#arrow)"/>
 </g>
-<g id="leaf-4-leaf-5" class="diagram-edge flow-control" data-source="leaf-4" data-target="leaf-5" data-kind="control"><path class="edge-path" d="M 528 246 C 538.667 235.333 549.333 235.333 560 246" marker-end="url(#arrow)"/>
+<g id="k3-to-k4" class="diagram-edge flow-control" data-source="k3" data-target="k4" data-kind="control"><path class="edge-path" d="M 624 243 L 688 243" marker-end="url(#arrow)"/>
 </g>
-<g id="read-b321" class="diagram-edge flow-access" data-source="leaf-3" data-target="after-4" data-kind="access"><path class="edge-path" d="M 346 272 C 346 360.5 461.167 390 691.5 390 C 921.833 390 1037 350.5 1037 232" marker-end="url(#access)"/>
-<text class="guard" x="691.5" y="414" text-anchor="middle">인덱스 탐색, 조건 평가, 필요한 행 접근</text>
+<g id="k4-to-k5" class="diagram-edge flow-control" data-source="k4" data-target="k5" data-kind="control"><path class="edge-path" d="M 788 243 L 852 243" marker-end="url(#arrow)"/>
 </g>
-<g id="read-b320" class="diagram-edge flow-access" data-source="leaf-4" data-target="after-3" data-kind="access"><path class="edge-path" d="M 478 272 C 478 336.5 557.5 358 716.5 358 C 875.5 358 955 326.5 955 232" marker-end="url(#access)"/>
+<g id="k0-to-b6" class="diagram-edge flow-access" data-source="k0" data-target="b6" data-kind="access"><path class="edge-path" d="M 82 266 C 82 330 891.43 330 891.43 394" marker-end="url(#access)"/>
 </g>
-<g class="container-header header-physical-region theme-neutral" data-owner="index" transform="translate(16 16)"><text class="head" x="16" y="32" text-anchor="start">복합 인덱스: 주문일시 선두</text></g>
-<g class="container-header header-physical-region theme-neutral" data-owner="before-region" transform="translate(740 16)"><text class="head" x="16" y="32" text-anchor="start">기존: 전체 조회 대상 블록 접근</text></g>
-<g class="container-header header-physical-region theme-blue" data-owner="after-region" transform="translate(740 138)"><text class="head" x="16" y="32" text-anchor="start">개선: LIMIT 관련 블록 접근</text></g>
-<g id="root" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(296 64)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">상위 노드</text></g>
-<g id="internal" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(118 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">하위 노드</text></g>
-<g id="omitted" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(474 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">…</text></g>
-<g id="leaf-1" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(32 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">04/17</text><text class="node-meta" x="50" y="46" text-anchor="middle">B328</text></g>
-<g id="leaf-2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(164 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">…</text><text class="node-meta" x="50" y="46" text-anchor="middle">…</text></g>
-<g id="leaf-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(296 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/16</text><text class="node-meta" x="50" y="46" text-anchor="middle">B321</text></g>
-<g id="leaf-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(428 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/11</text><text class="node-meta" x="50" y="46" text-anchor="middle">B320</text></g>
-<g id="leaf-5" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(560 220)"><rect class="node-surface key" width="100" height="52"/><text class="node-label" x="50" y="24" text-anchor="middle">03/10</text><text class="node-meta" x="50" y="46" text-anchor="middle">B320</text></g>
-<g id="before-1" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(756 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B1</text></g>
-<g id="before-2" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(838 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
-<g id="before-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(920 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B320</text></g>
-<g id="before-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1002 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B321</text></g>
-<g id="before-5" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1084 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B322</text></g>
-<g id="before-6" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="before-region" transform="translate(1166 64)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
-<g id="after-1" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(756 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B1</text></g>
-<g id="after-2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(838 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
-<g id="after-3" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="after-region" transform="translate(920 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B320</text></g>
-<g id="after-4" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="after-region" transform="translate(1002 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B321</text></g>
-<g id="after-5" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(1084 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">B322</text></g>
-<g id="after-6" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="after-region" transform="translate(1166 186)"><rect class="node-surface block" width="70" height="46"/><text class="node-label" x="35" y="29" text-anchor="middle">…</text></g>
-<g id="read-caption" class="diagram-node kind-label theme-neutral" data-kind="label" data-parent="after-region" transform="translate(1046.02 244)"><rect class="node-surface caption" width="189.98" height="26"/><text class="caption-text" x="94.99" y="18.3333" text-anchor="middle">필요한 행을 테이블에서 조회</text></g>
-<g id="offset-range" class="diagram-range theme-neutral"><line class="range-rule" x1="32" y1="284" x2="264" y2="284"/><text class="range-caption" x="148" y="306" text-anchor="middle">OFFSET</text></g>
-<g id="limit-range" class="diagram-range theme-blue"><line class="range-rule" x1="296" y1="284" x2="528" y2="284"/><text class="range-caption" x="412" y="306" text-anchor="middle">LIMIT 조건 충족</text></g>
+<g id="k1-to-b5" class="diagram-edge flow-access" data-source="k1" data-target="b5" data-kind="access"><path class="edge-path" d="M 246 266 C 246 330 758.29 330 758.29 394" marker-end="url(#access)"/>
+</g>
+<g class="container-header header-physical-region theme-neutral" data-owner="index" transform="translate(16 16)"><text class="head" x="16" y="32" text-anchor="start">복합 인덱스 (주문일시 최신순)</text></g>
+<g class="container-header header-physical-region theme-blue" data-owner="table" transform="translate(16 346)"><text class="head" x="16" y="32" text-anchor="start">필요한 행만 읽기</text></g>
+<g id="root" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(442 64)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">상위 노드</text></g>
+<g id="mid" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(112 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">하위 노드</text></g>
+<g id="mid2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(772 142)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">…</text></g>
+<g id="k0" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(32 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">04/17</text></g>
+<g id="k1" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="index" transform="translate(196 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">04/16</text></g>
+<g id="k2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(360 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">04/15</text></g>
+<g id="k3" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(524 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">04/14</text></g>
+<g id="k4" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(688 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">…</text></g>
+<g id="k5" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="index" transform="translate(852 220)"><rect class="node-surface key" width="100" height="46"/><text class="node-label" x="50" y="29" text-anchor="middle">03/10</text></g>
+<g id="b0" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="table" transform="translate(32 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">B1</text></g>
+<g id="b1" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="table" transform="translate(165.14 394)"><rect class="node-surface block" width="121.16" height="46"/><text class="node-label" x="60.58" y="29" text-anchor="middle">B2</text></g>
+<g id="b2" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="table" transform="translate(298.3 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">B3</text></g>
+<g id="b3" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="table" transform="translate(431.44 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">…</text></g>
+<g id="b4" class="diagram-node kind-object theme-neutral" data-kind="object" data-parent="table" transform="translate(564.58 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">B326</text></g>
+<g id="b5" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="table" transform="translate(697.72 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">B327</text></g>
+<g id="b6" class="diagram-node kind-object theme-blue" data-kind="object" data-parent="table" transform="translate(830.86 394)"><rect class="node-surface block" width="121.14" height="46"/><text class="node-label" x="60.57" y="29" text-anchor="middle">B328</text></g>
 </svg>

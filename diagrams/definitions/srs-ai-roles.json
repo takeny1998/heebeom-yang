@@ -1,7 +1,7 @@
 {
   "id": "srs-ai-roles",
   "asset": "assets/srs-ai-roles-v1.svg",
-  "title": "본인과 AI 에이전트의 개발 및 운영 역할 분담",
+  "title": "기능 단위 AI 구현과 모듈별 검토 활동도",
   "nodes": [
     {
       "id": "me",
@@ -29,67 +29,49 @@
       "parent": "me"
     },
     {
-      "id": "analyze",
-      "kind": "action",
-      "style": "action",
-      "label": "업무와 제약 분석",
-      "theme": "focus",
-      "size": "wide",
-      "parent": "me"
-    },
-    {
       "id": "design",
       "kind": "action",
       "style": "action",
-      "label": "아키텍처 설계",
+      "label": "비즈니스 문제\n분석과 설계",
       "theme": "focus",
-      "size": "action",
+      "size": "activity",
       "parent": "me"
     },
     {
-      "id": "instruct",
-      "kind": "action",
-      "style": "action",
-      "label": "작업 지시",
-      "theme": "neutral",
-      "size": "action",
-      "parent": "me"
-    },
-    {
-      "id": "review",
+      "id": "dom",
       "kind": "decision",
       "style": "decision",
-      "label": "검토 통과?",
+      "label": "결과와\n불변식 검토",
+      "theme": "focus",
+      "size": "activity-decision",
+      "parent": "me"
+    },
+    {
+      "id": "order",
+      "kind": "action",
+      "style": "action",
+      "label": "기능 단위\n구현 지시",
       "theme": "neutral",
-      "size": "decision",
+      "size": "activity",
       "parent": "me"
     },
     {
-      "id": "deploy",
-      "kind": "action",
-      "style": "action",
-      "label": "배포",
-      "theme": "green",
-      "size": "action",
+      "id": "tec",
+      "kind": "decision",
+      "style": "decision",
+      "label": "동작과 설정\n차이 검토",
+      "theme": "focus",
+      "size": "activity-decision",
       "parent": "me"
     },
     {
-      "id": "implement",
+      "id": "merge",
       "kind": "action",
       "style": "action",
-      "label": "구현과 테스트",
-      "theme": "blue",
+      "label": "기능 반영",
+      "theme": "neutral",
       "size": "action",
-      "parent": "agent"
-    },
-    {
-      "id": "observe",
-      "kind": "action",
-      "style": "action",
-      "label": "운영 지표 분석",
-      "theme": "blue",
-      "size": "action",
-      "parent": "agent"
+      "parent": "me"
     },
     {
       "id": "end",
@@ -98,23 +80,40 @@
       "label": "",
       "theme": "neutral",
       "size": "terminal",
+      "parent": "me"
+    },
+    {
+      "id": "impl",
+      "kind": "action",
+      "style": "action",
+      "label": "기능 전체\n구현과 테스트",
+      "theme": "neutral",
+      "size": "activity",
+      "parent": "agent"
+    },
+    {
+      "id": "techmod",
+      "kind": "object",
+      "style": "object",
+      "label": "결과물: 기술 모듈",
+      "theme": "blue",
+      "size": "activity",
+      "parent": "agent"
+    },
+    {
+      "id": "dommod",
+      "kind": "object",
+      "style": "object",
+      "label": "결과물: 도메인 모듈",
+      "theme": "blue",
+      "size": "activity",
       "parent": "agent"
     }
   ],
   "edges": [
     {
-      "id": "start-to-analyze",
+      "id": "start-to-design",
       "source": "start",
-      "target": "analyze",
-      "sourceSide": "right",
-      "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "analyze-to-design",
-      "source": "analyze",
       "target": "design",
       "sourceSide": "right",
       "targetSide": "left",
@@ -123,19 +122,9 @@
       "route": "line"
     },
     {
-      "id": "design-to-instruct",
+      "id": "design-to-order",
       "source": "design",
-      "target": "instruct",
-      "sourceSide": "right",
-      "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "instruct-to-implement",
-      "source": "instruct",
-      "target": "implement",
+      "target": "order",
       "sourceSide": "bottom",
       "targetSide": "top",
       "flow": "control",
@@ -143,56 +132,129 @@
       "route": "line"
     },
     {
-      "id": "implement-to-review",
-      "source": "implement",
-      "target": "review",
-      "sourceSide": "right",
-      "targetSide": "bottom",
+      "id": "order-to-impl",
+      "source": "order",
+      "target": "impl",
+      "sourceSide": "bottom",
+      "targetSide": "top",
       "flow": "control",
       "arrow": true,
-      "route": "auto-curve"
+      "route": "line"
     },
     {
-      "id": "review-to-instruct",
-      "source": "review",
-      "target": "instruct",
+      "id": "impl-to-techmod",
+      "source": "impl",
+      "target": "techmod",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "object",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "impl-to-dommod",
+      "source": "impl",
+      "target": "dommod",
+      "sourceSide": "bottom",
+      "targetSide": "left",
+      "flow": "object",
+      "arrow": true,
+      "route": "elbow"
+    },
+    {
+      "id": "techmod-to-tec",
+      "source": "techmod",
+      "target": "tec",
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "flow": "object",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "dommod-to-dom",
+      "source": "dommod",
+      "target": "dom",
+      "sourceSide": "top",
+      "targetSide": "bottom",
+      "flow": "object",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "tec-to-order",
+      "source": "tec",
+      "target": "order",
       "sourceSide": "left",
       "targetSide": "right",
       "flow": "control",
       "arrow": true,
       "route": "line",
-      "label": "[수정]"
+      "label": "[교정]"
     },
     {
-      "id": "review-to-deploy",
-      "source": "review",
-      "target": "deploy",
+      "id": "dom-to-design",
+      "source": "dom",
+      "target": "design",
+      "sourceSide": "top",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "curve",
+      "label": "[보완]",
+      "curve": [
+        [
+          0,
+          -34
+        ],
+        [
+          0,
+          -56
+        ]
+      ]
+    },
+    {
+      "id": "tec-to-merge",
+      "source": "tec",
+      "target": "merge",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
       "route": "line",
-      "label": "[통과]"
+      "label": "[적합]"
     },
     {
-      "id": "deploy-to-observe",
-      "source": "deploy",
-      "target": "observe",
-      "sourceSide": "bottom",
-      "targetSide": "top",
-      "flow": "control",
-      "arrow": true,
-      "route": "line"
-    },
-    {
-      "id": "observe-to-end",
-      "source": "observe",
+      "id": "merge-to-end",
+      "source": "merge",
       "target": "end",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
       "route": "line"
+    },
+    {
+      "id": "dom-to-merge",
+      "source": "dom",
+      "target": "merge",
+      "sourceSide": "left",
+      "targetSide": "top",
+      "flow": "control",
+      "arrow": true,
+      "route": "curve",
+      "curve": [
+        [
+          -60,
+          0
+        ],
+        [
+          0,
+          -50
+        ]
+      ],
+      "label": "[적합]",
+      "labelPlacement": "below"
     }
   ],
   "annotations": [],
@@ -202,48 +264,132 @@
       {
         "node": "me",
         "content": {
-          "layout": "row",
+          "layout": "column",
           "items": [
-            "start",
-            "analyze",
-            "design",
-            "instruct",
-            "review",
-            "deploy",
             {
-              "slot": "terminal"
+              "layout": "row",
+              "items": [
+                {
+                  "layout": "row",
+                  "items": [
+                    "start",
+                    "design"
+                  ],
+                  "gap": "route"
+                },
+                {
+                  "slot": "part"
+                },
+                {
+                  "slot": "endpoint"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                "dom"
+              ],
+              "gap": "none"
+            },
+            {
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "terminal"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                {
+                  "slot": "pin"
+                },
+                {
+                  "layout": "row",
+                  "items": [
+                    {
+                      "layout": "row",
+                      "items": [
+                        "order",
+                        "tec",
+                        "merge"
+                      ],
+                      "gap": "flow"
+                    },
+                    "end"
+                  ],
+                  "gap": "route"
+                }
+              ],
+              "gap": "none"
             }
           ],
-          "gap": "flow"
+          "gap": "route",
+          "align": "start"
         },
         "stretch": true
       },
       {
         "node": "agent",
         "content": {
-          "layout": "row",
+          "layout": "column",
           "items": [
             {
-              "slot": "terminal"
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "terminal"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                {
+                  "slot": "pin"
+                },
+                {
+                  "layout": "row",
+                  "items": [
+                    "impl",
+                    "techmod"
+                  ],
+                  "gap": "flow"
+                }
+              ],
+              "gap": "none"
             },
             {
-              "slot": "wide"
-            },
-            {
-              "slot": "action"
-            },
-            "implement",
-            {
-              "slot": "decision"
-            },
-            "observe",
-            "end"
+              "layout": "row",
+              "items": [
+                {
+                  "slot": "endpoint"
+                },
+                {
+                  "slot": "endpoint"
+                },
+                {
+                  "slot": "endpoint"
+                },
+                {
+                  "slot": "terminal"
+                },
+                {
+                  "slot": "flow-terminal"
+                },
+                "dommod"
+              ],
+              "gap": "none"
+            }
           ],
-          "gap": "flow"
+          "gap": "route",
+          "align": "start"
         },
         "stretch": true
       }
     ],
-    "gap": "flow"
+    "gap": "tight"
   }
 }

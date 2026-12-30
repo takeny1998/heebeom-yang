@@ -9,7 +9,7 @@
       "style": "initial",
       "label": "",
       "theme": "neutral",
-      "size": "terminal"
+      "size": "flow-terminal"
     },
     {
       "id": "ordered",
@@ -23,7 +23,7 @@
       "id": "stock",
       "kind": "decision",
       "style": "decision",
-      "label": "재고 부족?",
+      "label": "재고 있음?",
       "theme": "neutral",
       "size": "decision"
     },
@@ -55,7 +55,7 @@
       "id": "bundle",
       "kind": "decision",
       "style": "decision",
-      "label": "합배송 대기?",
+      "label": "묶음 완료?",
       "theme": "neutral",
       "size": "decision"
     },
@@ -129,7 +129,8 @@
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
-      "route": "line"
+      "route": "line",
+      "label": "[예]"
     },
     {
       "id": "stock-to-procured",
@@ -141,7 +142,7 @@
       "arrow": true,
       "route": "line",
       "targetOffset": -2,
-      "label": "[예]"
+      "label": "[아니오]"
     },
     {
       "id": "procured-to-ready",
@@ -174,7 +175,7 @@
       "arrow": true,
       "route": "auto-curve",
       "targetOffset": 40,
-      "label": "[예]"
+      "label": "[아니오]"
     },
     {
       "id": "bundle-to-shipped",
@@ -184,7 +185,8 @@
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
-      "route": "line"
+      "route": "line",
+      "label": "[예]"
     },
     {
       "id": "ordered-to-cancelled",
@@ -194,8 +196,7 @@
       "targetSide": "left",
       "flow": "spill",
       "arrow": true,
-      "route": "auto-curve",
-      "label": "[취소 접수]"
+      "route": "auto-curve"
     },
     {
       "id": "ready-to-cancelled",
@@ -215,8 +216,7 @@
       "targetSide": "top",
       "flow": "control",
       "arrow": true,
-      "route": "line",
-      "label": "[30일 경과]"
+      "route": "line"
     },
     {
       "id": "ready-to-confirmed",
@@ -228,7 +228,8 @@
       "arrow": true,
       "route": "auto-curve",
       "sourceOffset": 36,
-      "label": "[구매 확정]"
+      "label": "[구매 확정]",
+      "labelPlacement": "below"
     },
     {
       "id": "shipped-to-returned",
@@ -238,7 +239,8 @@
       "targetSide": "left",
       "flow": "spill",
       "arrow": true,
-      "route": "auto-curve"
+      "route": "auto-curve",
+      "targetOffset": -10
     },
     {
       "id": "confirmed-to-returned",
@@ -248,27 +250,31 @@
       "targetSide": "bottom",
       "flow": "spill",
       "arrow": true,
-      "route": "auto-curve"
+      "route": "auto-curve",
+      "sourceOffset": -12,
+      "targetOffset": -44
     },
     {
       "id": "returned-to-end",
       "source": "returned",
       "target": "end",
-      "sourceSide": "right",
+      "sourceSide": "bottom",
       "targetSide": "top",
       "flow": "control",
       "arrow": true,
-      "route": "auto-curve"
+      "route": "line",
+      "sourceOffset": 0
     },
     {
       "id": "confirmed-to-end",
       "source": "confirmed",
       "target": "end",
       "sourceSide": "right",
-      "targetSide": "bottom",
+      "targetSide": "left",
       "flow": "control",
       "arrow": true,
-      "route": "auto-curve"
+      "route": "line",
+      "sourceOffset": 0
     },
     {
       "id": "cancelled-to-cancel-end",
@@ -289,7 +295,7 @@
         "layout": "row",
         "items": [
           {
-            "slot": "terminal"
+            "slot": "flow-terminal"
           },
           {
             "slot": "action"
@@ -305,10 +311,7 @@
           {
             "slot": "action"
           },
-          "returned",
-          {
-            "slot": "terminal"
-          }
+          "returned"
         ],
         "gap": "section"
       },
@@ -329,8 +332,7 @@
           "shipped",
           {
             "slot": "action"
-          },
-          "end"
+          }
         ],
         "gap": "section"
       },
@@ -338,7 +340,7 @@
         "layout": "row",
         "items": [
           {
-            "slot": "terminal"
+            "slot": "flow-terminal"
           },
           {
             "slot": "action"
@@ -352,10 +354,8 @@
           },
           "confirmed",
           {
-            "slot": "action"
-          },
-          {
-            "slot": "terminal"
+            "node": "end",
+            "slotSize": "action"
           }
         ],
         "gap": "section"

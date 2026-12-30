@@ -1,333 +1,282 @@
 {
   "id": "oms-index",
   "asset": "assets/oms-index-checked-v31.svg",
-  "title": "복합 인덱스 범위 탐색 및 테이블 블록 접근 비교",
+  "title": "순서대로 이어진 인덱스에서 필요한 행만 찾는 개선 조회",
   "nodes": [
     {
-      "id": "root",
-      "kind": "object",
-      "style": "key",
-      "label": "상위 노드",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index"
-    },
-    {
-      "id": "internal",
-      "kind": "object",
-      "style": "key",
-      "label": "하위 노드",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index"
-    },
-    {
-      "id": "omitted",
-      "kind": "object",
-      "style": "key",
-      "label": "…",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index"
-    },
-    {
-      "id": "leaf-1",
-      "kind": "object",
-      "style": "key",
-      "label": "04/17",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index",
-      "meta": "B328"
-    },
-    {
-      "id": "leaf-2",
-      "kind": "object",
-      "style": "key",
-      "label": "…",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index",
-      "meta": "…"
-    },
-    {
-      "id": "leaf-3",
-      "kind": "object",
-      "style": "key",
-      "label": "03/16",
-      "theme": "blue",
-      "size": "key",
-      "parent": "index",
-      "meta": "B321"
-    },
-    {
-      "id": "leaf-4",
-      "kind": "object",
-      "style": "key",
-      "label": "03/11",
-      "theme": "blue",
-      "size": "key",
-      "parent": "index",
-      "meta": "B320"
-    },
-    {
-      "id": "leaf-5",
-      "kind": "object",
-      "style": "key",
-      "label": "03/10",
-      "theme": "neutral",
-      "size": "key",
-      "parent": "index",
-      "meta": "B320"
-    },
-    {
-      "id": "before-1",
-      "kind": "object",
-      "style": "block",
-      "label": "B1",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "before-2",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "before-3",
-      "kind": "object",
-      "style": "block",
-      "label": "B320",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "before-4",
-      "kind": "object",
-      "style": "block",
-      "label": "B321",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "before-5",
-      "kind": "object",
-      "style": "block",
-      "label": "B322",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "before-6",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "blue",
-      "size": "block",
-      "parent": "before-region"
-    },
-    {
-      "id": "after-1",
-      "kind": "object",
-      "style": "block",
-      "label": "B1",
-      "theme": "neutral",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
-      "id": "after-2",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "neutral",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
-      "id": "after-3",
-      "kind": "object",
-      "style": "block",
-      "label": "B320",
-      "theme": "blue",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
-      "id": "after-4",
-      "kind": "object",
-      "style": "block",
-      "label": "B321",
-      "theme": "blue",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
-      "id": "after-5",
-      "kind": "object",
-      "style": "block",
-      "label": "B322",
-      "theme": "neutral",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
-      "id": "after-6",
-      "kind": "object",
-      "style": "block",
-      "label": "…",
-      "theme": "neutral",
-      "size": "block",
-      "parent": "after-region"
-    },
-    {
       "id": "index",
+      "label": "복합 인덱스 (주문일시 최신순)",
       "kind": "container",
       "style": "physical-region",
-      "label": "복합 인덱스: 주문일시 선두",
       "theme": "neutral"
     },
     {
-      "id": "read-caption",
-      "kind": "label",
-      "style": "caption",
-      "label": "필요한 행을 테이블에서 조회",
+      "id": "root",
+      "label": "상위 노드",
+      "kind": "object",
+      "style": "key",
       "theme": "neutral",
-      "size": "caption",
-      "parent": "after-region"
+      "parent": "index",
+      "size": "key"
     },
     {
-      "id": "before-region",
-      "kind": "container",
-      "style": "physical-region",
-      "label": "기존: 전체 조회 대상 블록 접근",
-      "theme": "neutral"
+      "id": "mid",
+      "label": "하위 노드",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
     },
     {
-      "id": "after-region",
+      "id": "mid2",
+      "label": "…",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k0",
+      "label": "04/17",
+      "kind": "object",
+      "style": "key",
+      "theme": "blue",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k1",
+      "label": "04/16",
+      "kind": "object",
+      "style": "key",
+      "theme": "blue",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k2",
+      "label": "04/15",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k3",
+      "label": "04/14",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k4",
+      "label": "…",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "k5",
+      "label": "03/10",
+      "kind": "object",
+      "style": "key",
+      "theme": "neutral",
+      "parent": "index",
+      "size": "key"
+    },
+    {
+      "id": "table",
+      "label": "필요한 행만 읽기",
       "kind": "container",
       "style": "physical-region",
-      "label": "개선: LIMIT 관련 블록 접근",
       "theme": "blue"
+    },
+    {
+      "id": "b0",
+      "label": "B1",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b1",
+      "label": "B2",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b2",
+      "label": "B3",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b3",
+      "label": "…",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b4",
+      "label": "B326",
+      "kind": "object",
+      "style": "block",
+      "theme": "neutral",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b5",
+      "label": "B327",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
+    },
+    {
+      "id": "b6",
+      "label": "B328",
+      "kind": "object",
+      "style": "block",
+      "theme": "blue",
+      "parent": "table",
+      "size": "block"
     }
   ],
   "edges": [
     {
-      "id": "root-internal",
+      "id": "root-to-mid",
       "source": "root",
-      "target": "internal",
+      "target": "mid",
       "sourceSide": "left",
       "targetSide": "top",
-      "route": "auto-curve",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "auto-curve"
     },
     {
-      "id": "root-omitted",
+      "id": "root-to-mid2",
       "source": "root",
-      "target": "omitted",
+      "target": "mid2",
       "sourceSide": "right",
       "targetSide": "top",
-      "route": "auto-curve",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "auto-curve"
     },
     {
-      "id": "internal-leaf-1",
-      "source": "internal",
-      "target": "leaf-1",
+      "id": "mid-to-k0",
+      "source": "mid",
+      "target": "k0",
       "sourceSide": "bottom",
       "targetSide": "top",
-      "route": "auto-curve",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "auto-curve"
     },
     {
-      "id": "internal-leaf-2",
-      "source": "internal",
-      "target": "leaf-2",
+      "id": "mid-to-k1",
+      "source": "mid",
+      "target": "k1",
       "sourceSide": "bottom",
       "targetSide": "top",
-      "route": "auto-curve",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "auto-curve"
     },
     {
-      "id": "leaf-1-leaf-2",
-      "source": "leaf-1",
-      "target": "leaf-2",
+      "id": "k0-to-k1",
+      "source": "k0",
+      "target": "k1",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "line"
     },
     {
-      "id": "leaf-2-leaf-3",
-      "source": "leaf-2",
-      "target": "leaf-3",
+      "id": "k1-to-k2",
+      "source": "k1",
+      "target": "k2",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "line"
     },
     {
-      "id": "leaf-3-leaf-4",
-      "source": "leaf-3",
-      "target": "leaf-4",
+      "id": "k2-to-k3",
+      "source": "k2",
+      "target": "k3",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "line"
     },
     {
-      "id": "leaf-4-leaf-5",
-      "source": "leaf-4",
-      "target": "leaf-5",
+      "id": "k3-to-k4",
+      "source": "k3",
+      "target": "k4",
       "sourceSide": "right",
       "targetSide": "left",
-      "route": "arch",
       "flow": "control",
-      "arrow": true
+      "arrow": true,
+      "route": "line"
     },
     {
-      "id": "read-b321",
-      "source": "leaf-3",
-      "target": "after-4",
+      "id": "k4-to-k5",
+      "source": "k4",
+      "target": "k5",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "control",
+      "arrow": true,
+      "route": "line"
+    },
+    {
+      "id": "k0-to-b6",
+      "source": "k0",
+      "target": "b6",
       "sourceSide": "bottom",
-      "targetSide": "bottom",
-      "route": "outside-curve",
+      "targetSide": "top",
       "flow": "access",
       "arrow": true,
-      "routeBand": 2,
-      "label": "인덱스 탐색, 조건 평가, 필요한 행 접근",
-      "labelPlacement": "below"
+      "route": "auto-curve"
     },
     {
-      "id": "read-b320",
-      "source": "leaf-4",
-      "target": "after-3",
+      "id": "k1-to-b5",
+      "source": "k1",
+      "target": "b5",
       "sourceSide": "bottom",
-      "targetSide": "bottom",
-      "route": "outside-curve",
+      "targetSide": "top",
       "flow": "access",
       "arrow": true,
-      "routeBand": 1
+      "route": "auto-curve"
     }
   ],
   "annotations": [],
   "layout": {
-    "layout": "row",
+    "layout": "column",
     "items": [
       {
         "node": "index",
@@ -339,120 +288,61 @@
               "items": [
                 "root"
               ],
-              "gap": "tight",
+              "gap": "route",
               "justify": "center"
             },
             {
               "layout": "row",
               "items": [
-                "internal",
+                "mid",
                 {
                   "slot": "wide"
                 },
-                "omitted"
+                {
+                  "slot": "wide"
+                },
+                "mid2"
               ],
-              "gap": "tight",
+              "gap": "route",
               "justify": "center"
             },
             {
               "layout": "row",
               "items": [
-                {
-                  "layout": "row",
-                  "items": [
-                    "leaf-1",
-                    "leaf-2"
-                  ],
-                  "gap": "route",
-                  "range": {
-                    "id": "offset-range",
-                    "label": "OFFSET",
-                    "theme": "neutral"
-                  }
-                },
-                {
-                  "layout": "row",
-                  "items": [
-                    "leaf-3",
-                    "leaf-4"
-                  ],
-                  "gap": "route",
-                  "range": {
-                    "id": "limit-range",
-                    "label": "LIMIT 조건 충족",
-                    "theme": "blue"
-                  }
-                },
-                "leaf-5"
+                "k0",
+                "k1",
+                "k2",
+                "k3",
+                "k4",
+                "k5"
               ],
-              "gap": "route",
-              "align": "start"
+              "gap": "flow",
+              "justify": "center"
             }
           ],
           "gap": "route"
         },
-        "stretch": false
+        "stretch": true
       },
       {
-        "layout": "column",
-        "gap": "tight",
-        "items": [
-          {
-            "node": "before-region",
-            "content": {
-              "layout": "column",
-              "gap": "tight",
-              "items": [
-                {
-                  "layout": "row",
-                  "items": [
-                    "before-1",
-                    "before-2",
-                    "before-3",
-                    "before-4",
-                    "before-5",
-                    "before-6"
-                  ],
-                  "gap": "tight"
-                }
-              ]
-            },
-            "stretch": true
-          },
-          {
-            "node": "after-region",
-            "content": {
-              "layout": "column",
-              "gap": "tight",
-              "items": [
-                {
-                  "layout": "row",
-                  "items": [
-                    "after-1",
-                    "after-2",
-                    "after-3",
-                    "after-4",
-                    "after-5",
-                    "after-6"
-                  ],
-                  "gap": "tight"
-                },
-                {
-                  "layout": "row",
-                  "items": [
-                    "read-caption"
-                  ],
-                  "gap": "tight",
-                  "justify": "end"
-                }
-              ]
-            },
-            "stretch": true
-          }
-        ]
+        "node": "table",
+        "content": {
+          "layout": "row",
+          "items": [
+            "b0",
+            "b1",
+            "b2",
+            "b3",
+            "b4",
+            "b5",
+            "b6"
+          ],
+          "gap": "tight",
+          "distribute": "fill"
+        },
+        "stretch": true
       }
     ],
-    "gap": "flow",
-    "align": "start"
+    "gap": "flow"
   }
 }

@@ -1,99 +1,71 @@
 {
   "id": "srs-observability",
   "asset": "assets/srs-observability-v1.svg",
-  "title": "AI 에이전트가 MCP로 운영 지표를 조회하는 관측 환경",
+  "title": "AI 에이전트의 운영 지표 조회 배포 다이어그램",
   "nodes": [
     {
-      "id": "ai-service",
+      "id": "ai",
+      "label": "«node» AI 서비스",
       "kind": "container",
       "style": "module",
-      "label": "AI 서비스",
-      "theme": "neutral",
-      "icon": "tabler-cloud"
+      "theme": "neutral"
     },
     {
       "id": "local",
+      "label": "«device» 샌드박스",
       "kind": "container",
       "style": "module",
-      "label": "로컬 샌드박스",
-      "theme": "neutral",
-      "icon": "tabler-box"
+      "theme": "neutral"
     },
     {
       "id": "home",
+      "label": "«device» 홈서버",
       "kind": "container",
       "style": "module",
-      "label": "홈서버",
-      "theme": "neutral",
-      "icon": "tabler-server"
+      "theme": "neutral"
     },
     {
-      "id": "vcn",
+      "id": "oci",
+      "label": "«node» OCI",
       "kind": "container",
-      "style": "vpc",
-      "label": "OCI VCN",
-      "theme": "neutral",
-      "icon": "tabler-cloud"
+      "style": "module",
+      "theme": "neutral"
     },
     {
       "id": "agent",
-      "kind": "component",
-      "style": "component",
       "label": "AI 에이전트",
+      "kind": "component",
+      "style": "resource",
       "theme": "redis",
-      "size": "component",
-      "parent": "ai-service",
-      "icon": "tabler-code"
+      "parent": "ai",
+      "size": "resource"
     },
     {
       "id": "mcp",
-      "kind": "component",
-      "style": "component",
       "label": "MCP 서버",
+      "kind": "component",
+      "style": "resource",
       "theme": "redis",
-      "size": "component",
       "parent": "local",
-      "icon": "tabler-topology-star-3"
+      "size": "resource"
     },
     {
       "id": "panel",
-      "kind": "component",
-      "style": "component",
       "label": "관측성 패널",
-      "theme": "db",
-      "size": "component",
+      "kind": "component",
+      "style": "resource",
+      "theme": "focus",
       "parent": "home",
-      "icon": "tabler-target"
+      "size": "resource"
     },
     {
-      "id": "backend",
+      "id": "svc",
+      "label": "운영 서비스",
       "kind": "component",
-      "style": "component",
-      "label": "Spring Boot",
+      "style": "resource",
       "theme": "neutral",
-      "size": "component",
-      "parent": "vcn",
-      "icon": "tabler-code"
-    },
-    {
-      "id": "mysql",
-      "kind": "component",
-      "style": "component",
-      "label": "MySQL",
-      "theme": "neutral",
-      "size": "component",
-      "parent": "vcn",
-      "icon": "tabler-database"
-    },
-    {
-      "id": "broker",
-      "kind": "component",
-      "style": "component",
-      "label": "Kafka/RabbitMQ",
-      "theme": "neutral",
-      "size": "component",
-      "parent": "vcn",
-      "icon": "tabler-stack-2"
+      "parent": "oci",
+      "size": "resource"
     }
   ],
   "edges": [
@@ -103,8 +75,8 @@
       "target": "mcp",
       "sourceSide": "right",
       "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
+      "flow": "http",
+      "arrow": false,
       "route": "line",
       "label": "Cloudflare Tunnel"
     },
@@ -114,21 +86,21 @@
       "target": "panel",
       "sourceSide": "right",
       "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
-      "route": "line",
-      "label": "읽기 전용 조회"
-    },
-    {
-      "id": "home-to-vcn",
-      "source": "home",
-      "target": "vcn",
-      "sourceSide": "right",
-      "targetSide": "left",
-      "flow": "association",
+      "flow": "http",
       "arrow": false,
       "route": "line",
-      "label": "Site-to-Site VPN"
+      "label": "읽기 전용"
+    },
+    {
+      "id": "panel-to-svc",
+      "source": "panel",
+      "target": "svc",
+      "sourceSide": "right",
+      "targetSide": "left",
+      "flow": "http",
+      "arrow": false,
+      "route": "line",
+      "label": "VPN"
     }
   ],
   "annotations": [],
@@ -136,17 +108,18 @@
     "layout": "row",
     "items": [
       {
-        "node": "ai-service",
+        "node": "ai",
         "content": {
           "layout": "row",
           "items": [
             "agent"
           ],
-          "gap": "flow"
-        }
+          "gap": "route"
+        },
+        "stretch": false
       },
       {
-        "slot": "action"
+        "slot": "decision"
       },
       {
         "node": "local",
@@ -155,11 +128,12 @@
           "items": [
             "mcp"
           ],
-          "gap": "flow"
-        }
+          "gap": "route"
+        },
+        "stretch": false
       },
       {
-        "slot": "action"
+        "slot": "decision"
       },
       {
         "node": "home",
@@ -168,23 +142,23 @@
           "items": [
             "panel"
           ],
-          "gap": "flow"
-        }
+          "gap": "route"
+        },
+        "stretch": false
       },
       {
-        "slot": "action"
+        "slot": "decision"
       },
       {
-        "node": "vcn",
+        "node": "oci",
         "content": {
-          "layout": "column",
+          "layout": "row",
           "items": [
-            "backend",
-            "mysql",
-            "broker"
+            "svc"
           ],
-          "gap": "tight"
-        }
+          "gap": "route"
+        },
+        "stretch": false
       }
     ],
     "gap": "none",

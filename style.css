@@ -25,7 +25,7 @@ section[data-page] {
 section[data-page]:last-child { break-after:auto; }
 /* 제목 계층: 문서 전체에서 같은 태그는 같은 크기와 장식을 사용한다. */
 h1 { font-size:var(--font-h1); line-height:1.30; margin:0 0 2mm; font-weight:700; color:#1c5a72; border-bottom:1.2pt solid #1c5a72; padding-bottom:1.5mm; }
-h2 { font-size:var(--font-h2); line-height:1.40; margin:3.6mm 0 1.2mm; font-weight:700; color:#1c5a72; }
+h2 { font-size:var(--font-h2); line-height:1.40; margin:0 0 2mm; padding-bottom:1.5mm; font-weight:700; color:#1c5a72; border-bottom:1.2pt solid #1c5a72; }
 h3 { font-size:var(--font-h3); line-height:1.42; margin:3.05mm 0 1.75mm; font-weight:700; color:#20313e; }
 .diagram-focus-heading { color:#923719; }
 h4 { font-size:var(--font-h4); line-height:1.45; margin:2.4mm 0 1.65mm; font-weight:700; color:#20313e; }
@@ -59,7 +59,7 @@ footer { position:absolute; left:16mm; right:16mm; bottom:9mm; font-size:var(--f
 
 
 
-/* 포트폴리오의 프로젝트명은 Display, 사례 제목은 h3, 사례 하위 절은 h4를 사용한다. */
+/* 포트폴리오의 프로젝트명은 Display, 쪽 제목은 h2, 하위 절은 h3을 사용한다. 이력서 구역 제목도 h2로 같다. */
 section[data-page].project-overview {
   background:#edf2f7;
   -webkit-print-color-adjust:exact; print-color-adjust:exact;
@@ -90,9 +90,9 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .project-hero-art .project-hero-cropped{width:min(100%,calc(100cqh * 1304 / 825));height:auto;aspect-ratio:1304/825;object-fit:cover;object-position:top;}
 .project-hero-labels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;align-self:center;}
 .project-hero-labels span{display:block;}
-.index-asis figure,.index-tobe figure{margin:1mm 0;}
+.index-asis figure,.index-tobe figure{margin:2mm 0;}
 .market-problem figure{margin:1mm 0;}
-.option-identification-example{width:90%;align-self:center;}
+.option-identification-example{width:62%;margin-bottom:3mm;align-self:center;}
 .ui-evidence{width:48%;align-self:center;}
 .case-actions>.ui-evidence{flex:0 0 auto;}
 .ui-evidence img{border:.6pt solid #c5d2d9;border-radius:1.2mm;}
@@ -111,8 +111,10 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 
 .sql-case h4{margin:2mm 0 1.2mm;}
 .sql-case>p{margin-bottom:1.1mm;}
-.sql-analysis-figure{margin:0 0 .4mm;}
-.sql-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:2.2mm;margin-top:1.2mm;}
+.sql-analysis-figure{margin:0 0 1.5mm;}
+/* 도식 바로 뒤의 문단은 캡션과 떨어뜨린다. */
+figure+p{margin-top:3mm;}
+.sql-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:2.2mm;margin-top:3mm;}
 .sql-evidence>figure{margin:0;min-width:0;}
 .sql-evidence-card{flex:1;min-width:0;background:#f3f7fa;border:.6pt solid #b9cbd6;border-radius:1.5mm;overflow:hidden;}
 .sql-evidence-card pre{line-height:1.4;margin:0;padding:2mm 1.7mm;white-space:pre;overflow-wrap:normal;text-align:left;}
@@ -219,7 +221,7 @@ main.resume { width:210mm; margin:7mm auto; padding:var(--page-padding); backgro
 @media print {
   main.resume { page:resume; width:auto; margin:0; padding:0; }
   .resume .entry,.resume header { break-inside:avoid; }
-  .resume header,.resume :is(h1,h2,h3) { break-after:avoid; }
+  .resume header,.resume :is(h1,h2,h3,h4) { break-after:avoid; }
 }
 
 /* 화면과 인쇄에서 동일한 A4 페이지 배치를 사용한다. */
@@ -232,3 +234,12 @@ main.resume.is-paginated { padding:0; margin:0 auto; background:transparent; }
   .resume-page { margin:0; break-after:page; }
   .resume-page:last-child { break-after:auto; }
 }
+.portfolio-project section+h2{margin-top:7mm;}
+p+h2{margin-top:5mm;}
+.diagram-narrow img{width:88%;align-self:center;}
+/* 이력서는 문단의 줄 간격을 넉넉하게 둔다. */
+.resume p{line-height:1.65;}
+.resume .document-item + .document-item{margin-top:3.6mm;}
+.resume .document-project + .document-project{margin-top:7mm;}
+.resume .document-group + .document-group{margin-top:8mm;}
+.resume header + .document-group{margin-top:5mm;}

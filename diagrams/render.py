@@ -203,7 +203,7 @@ def render(page,m):
             q.append(text(label,np,hh/2+6,'node-label'))
             for i,field in enumerate(n['fields']):
                 yy=hh+i*rh
-                if field.get('focus'):q.append(f'<rect class="entity-focus" x="1" y="{yy:g}" width="{bw-2:g}" height="{rh:g}"/>')
+                if field.get('focus'):q.append(f'<rect class="entity-focus" x="1" y="{yy:g}" width="{bw-2:g}" height="{min(rh,bh-1-yy):g}"/>')
                 q.append(f'<line class="entity-divider" x1="0" x2="{bw:g}" y1="{yy:g}" y2="{yy:g}"/>')
                 baseline=yy+rh/2+5
                 if field['key']:q.append(text(field['key'],np,baseline,'entity-key'))
@@ -314,7 +314,7 @@ def render(page,m):
         elif route=='return':
             y=ty-px('height-caption')-pad;r=min(px('gap-route'),abs(sx-tx)/4,max(8,(y-sy)/2));d=f'M {pt(s)} C {sx:g} {y:g} {sx-r:g} {y:g} {sx-r*2:g} {y:g} L {tx+r*2:g} {y:g} C {tx+r:g} {y:g} {tx:g} {y:g} {pt(t)}';ly=y
         elif route=='elbow':
-            r=min(px('padding'),(ty-sy)/2,(tx-sx)/2);d=f'M {pt(s)} L {sx:g} {ty-r:g} Q {sx:g} {ty:g} {sx+r:g} {ty:g} L {pt(t)}';ly=ty
+            r=min(px('padding'),(ty-sy)/2,(tx-sx)/2);d=f'M {pt(s)} L {sx:g} {ty-r:g} Q {sx:g} {ty:g} {sx+r:g} {ty:g} L {pt(t)}';ly=ty;lx=sx+(tx-sx)*.72
         else:d=f'M {pt(s)} L {pt(t)}'
         branch_attr=f' data-branch-from="{branch}"' if branch else ''
         edge_theme=' theme-'+e['theme'] if 'theme' in e else ''
