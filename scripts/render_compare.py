@@ -87,12 +87,12 @@ def main():
         finally:
             subprocess.run(['git','-C',str(root),'worktree','remove','--force',str(base)],stdout=subprocess.PIPE,stderr=subprocess.PIPE)
     resume_info=render(root,artifact_dir/'resume','resume.html')
-    comparisons=[compare_page(artifact_dir/'before'/f'page-{n}.png',artifact_dir/'after'/f'page-{n}.png',artifact_dir,n) for n in range(1,11) if (artifact_dir/'before'/f'page-{n}.png').exists() and (artifact_dir/'after'/f'page-{n}.png').exists()]
+    comparisons=[compare_page(artifact_dir/'before'/f'page-{n}.png',artifact_dir/'after'/f'page-{n}.png',artifact_dir,n) for n in range(1,12) if (artifact_dir/'before'/f'page-{n}.png').exists() and (artifact_dir/'after'/f'page-{n}.png').exists()]
     changed_pages=[x['page'] for x in comparisons if x['changedPixels']>0 or x['sizeChanged']]
     report={'before':before_info,'after':after_info,'pages':comparisons,'changedPages':changed_pages,'resume':resume_info}
     (artifact_dir/'render-compare.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
     failures=[]
-    for filename,info,expected_pages in (('index.html',after_info,10),('resume.html',resume_info,None)):
+    for filename,info,expected_pages in (('index.html',after_info,11),('resume.html',resume_info,None)):
         expected_html_pages=0 if filename=='resume.html' else expected_pages
         if info['count']!=expected_html_pages: failures.append(f"{filename}: pageCount={info['count']}")
         if expected_pages is not None and info['pdfCount']!=expected_pages: failures.append(f"{filename}: pdfPageCount={info['pdfCount']}")
