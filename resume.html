@@ -11,7 +11,7 @@
   <header class="document-flow">
     <p class="display" id="resume-title">양희범</p>
     <p class="resume-contact"><strong>백엔드 개발자</strong> · <a href="mailto:takeny1998@gmail.com">takeny1998@gmail.com</a> · <a href="https://github.com/takeny1998">GitHub</a> · <a href="https://takeny1998.github.io/heebeom-yang/">포트폴리오</a></p>
-    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 아키텍처를 설계하고, 개발부터 운영까지 책임져 왔습니다.</p>
+    <p>소프트웨어는 비즈니스 문제를 해결하는 수단이라고 생각합니다. 업무 특성과 시스템의 제약을 고려해 데이터 모델과 아키텍처를 설계하고, 개발부터 운영까지 책임져 왔습니다. AI는 구현에 활용하고, 설계와 검증은 직접 책임집니다.</p>
   </header>
 
   <section class="document-group document-flow" aria-labelledby="awards-title">
@@ -93,9 +93,9 @@
         <p>이를 통해 <strong>전체 혜택 조합의 사전 계산 없이 구독 회원에게 필요한 수익만 계산해 제공</strong>하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
-        <h3>유지보수성을 고려한 아키텍처 설계</h3>
-        <p>코드 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션</strong>을 수립했습니다.</p>
-        <p>이를 기반으로 운영 DB 과부하를 추적해 AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조</strong>를 실행계획으로 분석했습니다. <strong>세미 조인 최적화가 가능한 조회 구조</strong>로 변경해 서브쿼리 반복 평가를 제거했습니다.</p>
+        <h3>AI 주도 개발과 검증</h3>
+        <p><strong>아키텍처는 직접 설계하고 구현은 AI 에이전트에 맡긴 뒤 검토</strong>했습니다. 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션</strong>을 수립했습니다.</p>
+        <p>AI가 통합한 쿼리로 발생한 운영 DB 과부하를 실행계획으로 분석해, <strong>서브쿼리 반복 평가를 제거하고 세미 조인이 가능한 구조로 변경</strong>했습니다. 현재 <strong>읽기 전용 MCP</strong>로 AI와 운영 지표를 분석하고 있습니다.</p>
       </section>
     </article>
   </section>
