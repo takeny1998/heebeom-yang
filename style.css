@@ -90,6 +90,9 @@ main > .portfolio-project:last-child > section[data-page]:last-child { break-aft
 .index-asis figure,.index-tobe figure{margin:1mm 0;}
 .market-problem figure{margin:1mm 0;}
 .option-identification-example{width:90%;align-self:center;}
+.ui-evidence{width:48%;align-self:center;}
+.case-actions>.ui-evidence{flex:0 0 auto;}
+.ui-evidence img{border:.6pt solid #c5d2d9;border-radius:1.2mm;}
 
 .operations-lead{line-height:1.40;margin:0 0 1.5mm;}
 .operations-actions{flex:0 1 auto;}

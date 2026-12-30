@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>양희범 | 백엔드 개발자 이력서</title>
-  <link rel="stylesheet" href="style.css?v=f10b4c6738c1">
+  <link rel="stylesheet" href="style.css?v=7f925616ad49">
 </head>
 <body>
 <main class="resume" aria-labelledby="resume-title">
@@ -48,16 +48,16 @@
     <article class="document-project document-flow" aria-labelledby="oms-title">
       <header class="document-flow">
         <div class="heading-row"><div class="inline-group"><h2 id="oms-title">주문 관리 시스템</h2><span class="chip"><a class="chip-link" href="https://github.com/manibogo-oms/manibogo-oms-v2"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>데모</a></span></div><p class="caption">2025.03~06</p></div>
-        <p>침대·매트리스 기업의 주문·발주·배송 업무를 지원하는 시스템입니다. 특주 옵션과 신제품 추가마다 개발자에게 의존하던 상품 연동 구조를 개선했으며, 약 2년간 업무 사용자 10~20명을 대상으로 운영하고 있습니다.</p>
+        <p>침대·매트리스 기업의 주문·발주·배송 업무를 지원하는 시스템으로, <strong>Thymeleaf 화면부터 서버와 배포까지 AI 도구 없이 단독 개발</strong>했습니다. 특주 옵션과 신제품 추가마다 개발자에게 의존하던 상품 연동 구조를 개선했으며, 2025년부터 업무 사용자 10~20명을 대상으로 운영하고 있습니다.</p>
         <ul class="chip-list" aria-label="참여 구성 및 기술 스택">
           <li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/></svg><span>개발자 1명(본인)</span></li><li class="chip"><svg class="chip-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg><span>고객사 업무 담당자</span></li><li class="chip">Java</li><li class="chip">Spring Boot</li><li class="chip">JPA</li><li class="chip">MariaDB</li><li class="chip">Redis</li><li class="chip">AWS</li>
         </ul>
       </header>
       <section class="entry document-flow">
         <h3>내부 업무를 고려한 상품 연동 구조 설계</h3>
-        <p>기존 업무를 분석해 <strong>주문 연동 시점에 내부 상품·옵션 코드를 확정해 저장하는 구조</strong>가 판매 구성 변경을 제약한다고 판단했습니다.</p>
+        <p>기존에는 <strong>주문 연동 시점에 내부 상품·옵션 코드를 확정해 저장하는 구조</strong>가 판매 구성 변경을 제약했습니다.</p>
         <p><strong>외부 상품 연동과 내부 업무용 분류의 생명주기를 분리</strong>해 신규 옵션은 원본 그대로 자동 등록하고, 운영자가 발주·배송 기준으로 라벨링하도록 설계했습니다.</p>
-        <p>그 결과 약 2년간 <strong>개발자 개입 없이 상품 50개와 옵션 600개</strong>를 연동해 운영하고 있습니다.</p>
+        <p>그 결과 <strong>개발자 개입 없이 상품 50개와 옵션 600개</strong>를 연동해 운영하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>업무 특성을 고려한 주문 조회 최적화</h3>
@@ -67,7 +67,7 @@
       <section class="entry document-flow">
         <h3>업무 연속성을 고려한 운영 아키텍처</h3>
         <p>기업 내부의 핵심 업무를 상시 지원해야 하므로 업무 연속성을 설계 목표로 삼았습니다. 요구사항 변경에 대비해 <strong>고객 검증 후 운영 전환하는 Blue-Green CI/CD</strong>를 구축하고, 예상 트래픽과 운영 비용을 고려해 <strong>단일 AZ 장애 대응 인프라</strong>를 구성했습니다.</p>
-        <p>이를 통해 <strong>지속적인 요구사항 변경에도 약 2년간 업무 중단 없이</strong> 운영하고 있습니다.</p>
+        <p>이를 통해 <strong>지속적인 요구사항 변경에도 업무 중단 없이</strong> 운영하고 있습니다.</p>
       </section>
     </article>
 
@@ -84,18 +84,18 @@
         <h3>비동기 가격비교 아키텍처 설계</h3>
         <p>가격비교 과정에서 구매시장 상품을 조회하고 식별하는 연쇄 구조로 인해 외부 API 호출 대기가 반복됐습니다.</p>
         <p><strong>시장별 상품 식별과 가격비교의 생명주기를 분리</strong>하고, 독립적으로 갱신된 유효한 가격을 비교하도록 설계했습니다. 비동기 처리 순서 역전과 알림의 비가역성을 고려해 최신성 검증과 조건부 보상을 적용한 Saga를 설계했습니다.</p>
-        <p>그 결과 <strong>외부 상품 조회 대기에 따른 가격비교 병목을 해소</strong>했으며, 약 14 TPS, 250 QPS의 운영 환경에서 데이터 정합성을 유지하고 있습니다.</p>
+        <p>그 결과 <strong>외부 상품 조회 대기에 따른 가격비교 병목을 해소</strong>했으며, 최고 약 14 TPS, 250 QPS의 운영 환경에서 데이터 정합성을 유지하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>개인화 수익 계산 아키텍처 설계</h3>
         <p>수천 가지 혜택 조합과 정책·회원 설정의 독립적인 변경을 고려해 <strong>공통 수익 기회와 개인화 수익 계산을 분리</strong>했습니다.</p>
-        <p>트랜잭션 장기화와 비동기 작업 관리 비용을 고려해, 가상 회원 1,000명·동시 수익 기회 8건의 비교 실험에서 회원별 완료 지연 <strong>P95 중앙값을 17.49초에서 5.22초로 단축한 RabbitMQ 기반 회원별 독립 처리 구조</strong>를 채택했습니다.</p>
+        <p>트랜잭션 장기화와 비동기 작업 관리 비용을 고려해, 가상 회원 1,000명·동시 수익 기회 8건의 비교 실험에서 회원별 완료 지연 <strong>P95 중앙값이 대안의 17.49초보다 짧은 5.22초였던 RabbitMQ 기반 회원별 독립 처리 구조</strong>를 채택했습니다.</p>
         <p>이를 통해 <strong>전체 혜택 조합의 사전 계산 없이 구독 회원에게 필요한 수익만 계산해 제공</strong>하고 있습니다.</p>
       </section>
       <section class="entry document-flow">
         <h3>유지보수성을 고려한 아키텍처 설계</h3>
         <p>코드 변경의 영향 범위를 통제하기 위해 DDD와 헥사고날 아키텍처를 기반으로 <strong>모듈별 책임과 의존 관계를 명시한 개발 컨벤션</strong>을 수립했습니다.</p>
-        <p>이를 기반으로 운영 DB 과부하를 추적해 AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조</strong>를 실행계획으로 분석했습니다. <strong>세미 조인 최적화가 가능한 조회 구조</strong>로 변경해 DB CPU 사용률을 <strong>최고 369%에서 23.96%로 개선</strong>했습니다.</p>
+        <p>이를 기반으로 운영 DB 과부하를 추적해 AI가 DB 호출 횟수를 줄이기 위해 통합한 쿼리의 <strong>서브쿼리 반복 평가 구조</strong>를 실행계획으로 분석했습니다. <strong>세미 조인 최적화가 가능한 조회 구조</strong>로 변경해 서브쿼리 반복 평가를 제거했습니다.</p>
       </section>
     </article>
   </section>
@@ -106,7 +106,7 @@
       <div class="item-heading">
         <div class="heading-row"><h4>부스트캠프 웹·모바일 8기</h4><p class="caption">챌린지 및 멤버십 · 2023.07~12</p></div>
       </div>
-      <p>변화하는 미션 요구사항에 맞춰 JavaScript로 Git, 스트림, 웹 서버를 직접 구현하고, 소켓 통신부터 HTTP 콘텐츠 협상까지 학습했습니다. 이를 통해 단순 암기에서 벗어나 <strong>기술의 등장 배경과 동작 원리를 탐구하는 학습 방식</strong>을 익혔습니다.</p>
+      <p>변화하는 미션 요구사항에 맞춰 JavaScript로 Git, 스트림, 웹 서버를 직접 구현하고, 소켓 통신부터 HTTP 콘텐츠 협상까지 학습했습니다. 이를 통해 단순 암기에서 벗어나 <strong>기술의 등장 배경과 동작 원리를 탐구하는 학습 방식</strong>을 익혔습니다. 팀 프로젝트에서는 애자일 방식으로 매일 스크럼과 <strong>PR 코드 리뷰</strong>를 진행하고, 현업 개발자의 리뷰를 받으며 개발했습니다.</p>
     </section>
     <section class="entry document-flow document-item">
       <div class="item-heading">
@@ -204,7 +204,7 @@ document.fonts.ready.then(() => {
   pages.forEach((sheet, index) => {
     const footer = document.createElement('footer');
     const label = document.createElement('span');
-    label.textContent = '백엔드 개발 이력서 | 2026.12.24';
+    label.textContent = '백엔드 개발 이력서 | 2026.12.30';
     const number = document.createElement('span');
     number.textContent = `${String(index + 1).padStart(2, '0')} / ${String(pages.length).padStart(2, '0')}`;
     footer.append(label, number);
