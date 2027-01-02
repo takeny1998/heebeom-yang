@@ -55,7 +55,7 @@
 </section>
 <footer><span>웹 서비스 개발 포트폴리오 | 2026.12.30</span><span>05 / 11</span></footer></section><section data-page="6" id="oms-retrospect"><h2 id="title-oms-retrospect">운영 회고</h2>
 <section aria-labelledby="oms-ha-heading-4" class="case-section"><h3 id="oms-ha-heading-4">좋았던 점</h3>
-<p><strong>약 1년 8개월간 업무 중단 없이 운영</strong>하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다.</p>
+<p>운영하며 UI/UX 전면 개편과 동적 정렬 추가 같은 요구사항 변경에 대응했습니다.</p>
 <p>개발자는 비즈니스 문제를 기술로 풀고, 그 결과를 안정적으로 운영하는 사람임을 배웠습니다.</p></section>
 <section aria-labelledby="oms-unsolved" class="case-section"><h3 id="oms-unsolved">아쉬웠던 점</h3>
 <p>주문 하나에 상태 하나를 두고 발주, 배송, 반품까지 관리했습니다. 묶음배송을 조회하는 화면은 만들었지만, 어떤 주문을 함께 보낼지, 반품을 어떻게 되돌릴지처럼 <strong>주문 하나로 표현되지 않는 업무는 운영자가 직접 판단</strong>해야 했습니다.</p>
@@ -125,7 +125,7 @@
 
 
 <section aria-labelledby="srs-market-async"><h3 id="srs-market-async">틀린 알림의 위험</h3><p>회원이 알림을 믿고 신발을 살 것이라고 생각했기 때문에 <strong>틀린 수익을 알리지 않는 것을 중요하게 봤습니다.</strong> 그래서 260 사이즈로 본 신발이 265로 밝혀지면 새로 저장하는 데 그치지 않고, 260에 잘못 저장한 가격까지 지우고, 그 사이 결과가 또 바뀌면 되돌리도록 Saga를 적용했습니다.</p></section>
-<section aria-label="조건부 보상 예시"><h3 id="srs-market-pivot">더는 되돌리지 않는 지점</h3><p>보낸 알림은 취소할 수 없어, 수익 결과와 알림 요청을 저장하는 순간을 <strong>더는 되돌리지 않는 지점(피봇 트랜잭션)으로 정했습니다.</strong></p><ul><li><strong>앞:</strong> 지난 결과인지 마지막으로 확인(②)하고, 지난 결과면 되돌리게 했습니다.</li><li><strong>뒤:</strong> 되돌리지 않고 알림 전송을 재시도하게 했습니다.</li></ul></section>
+<section aria-label="조건부 보상 예시"><h3 id="srs-market-pivot">더는 되돌리지 않는 지점</h3><p>보낸 알림은 취소할 수 없어, 수익 결과와 알림 요청을 저장하는 순간을 <strong>보상할 수 없는 지점(피봇 트랜잭션)으로 정했습니다.</strong></p><ul><li><strong>앞:</strong> 마지막으로 확인(②)해, 지난 결과면 되돌리게 했습니다.</li><li><strong>뒤:</strong> 되돌리지 않고 알림 전송을 재시도하게 했습니다.</li></ul></section>
 <figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md#테스트" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
 <section aria-labelledby="srs-market-result"><h3 id="srs-market-result">결과</h3><p>운영 중 <strong>지난 가격 약 8,000건을 알리기 전에 취소</strong>해, 틀린 수익을 믿고 사는 일을 막았습니다.</p></section>
 <footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>09 / 11</span></footer></section><section data-page="10" id="srs-member-architecture">
