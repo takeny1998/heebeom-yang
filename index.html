@@ -124,9 +124,9 @@
 <h2>Saga로 잘못된 수익 알림 방지</h2>
 
 
-<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">Saga 적용</h3><p>비동기로 나누자 비교 결과를 반영하는 도중에 가격이나 식별 결과가 바뀔 수 있었습니다. 최신 여부는 식별 서비스에, 비교할 가격은 비교 서비스에 있고 DB도 나뉘어 한 트랜잭션으로 묶을 수 없습니다. 그래서 단계별로 반영하고 취소하는 Saga를 적용했습니다.</p>
+<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">Saga 적용</h3><p>가격은 어떤 상품과 사이즈인지 식별한 결과에 따라 저장합니다. 그런데 상품 정보가 바뀌면 260으로 본 신발이 265였다고 밝혀지기도 합니다. 이때 <strong>265에 새로 저장해도 260에 잘못 저장한 가격은 남습니다.</strong> 잘못된 가격을 지우고 맞는 사이즈로 옮겨야 하는데, 식별 서비스와 비교 서비스는 DB가 나뉘어 한 트랜잭션으로 묶을 수 없습니다. 그래서 단계별로 반영하고 취소하는 Saga를 적용했습니다.</p>
 </section>
-<section aria-label="조건부 보상 예시"><h3>최신 결과 재확인</h3><p>10시 가격을 반영하는 사이 10시 1분 가격이 도착할 수 있습니다. 그래서 <strong>최종 승인할 때(②) 한 번 더 확인해, 지난 가격이면 취소</strong>합니다. 이때 새 가격이 이미 반영돼 있으면 그대로 두고, 아니면 이전 가격으로 되돌립니다.</p>
+<section aria-label="조건부 보상 예시"><h3>최신 결과 재확인</h3><p>10시 결과를 반영하는 사이 10시 1분 가격이 도착하거나 식별이 또 바뀔 수 있습니다. 그래서 <strong>최종 승인할 때(②) 한 번 더 확인해, 지난 결과면 취소</strong>합니다. 이때 더 새로운 결과가 이미 반영돼 있으면 그대로 두고, 아니면 이전 결과로 되돌립니다.</p>
 </section>
 <figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md#테스트" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
 <section aria-label="Saga의 검증과 취소 기준">
