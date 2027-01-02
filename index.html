@@ -16,10 +16,10 @@
 <section aria-labelledby="oms-overview-heading-2"><h3 id="oms-overview-heading-2">핵심 성과</h3>
 <ul><li><strong>상품 연동:</strong> 수동 연동을 자동화해, 관리 상품을 이전 시스템의 <strong>7개에서 약 50개</strong>로 확대 (옵션 약 600개)</li><li><strong>주문 조회:</strong> SQL 실행 시간을 <strong>800ms에서 20ms</strong>로, 화면 표시 시간(LCP)을 <strong>2초에서 0.6초</strong>로 단축</li><li><strong>운영:</strong> Blue-Green 배포와 서버 이중화로 <strong>약 1년 8개월간 업무 중단 없이 운영</strong></li></ul></section>
 <footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>02 / 11</span></footer></section><section data-page="3" id="oms-business"><h2 id="title-oms-model">신제품을 개발자 없이 운영자가 바로 판매 연동</h2><section aria-labelledby="oms-business-problem"><h3 id="oms-business-problem">기존 방식</h3><p>같은 퀸 사이즈도 판매 옵션에는 ‘퀸(Q) 1500×2000’, ‘퀸 1500mm’처럼 서로 다르게 적힙니다. 이전 시스템에서는 새 이름이 생길 때마다 개발자가 사내 상품과 연결하는 코드를 추가해야 했습니다.</p>
-<p>이전 개발자가 그렇게 해 왔기 때문에, 고객사는 연동이 원래 그런 줄 알고 <strong>이 수동 연동을 계약서에 넣으려고 했습니다.</strong> 하지만 실제 업무를 확인하니 특주 옵션과 신제품이 계속 생겨, 그때마다 개발자가 고쳐야 하는 것이 진짜 문제라고 봤습니다. 그래서 <strong>개발자 없이도 운영자가 바로 대응할 수 있는 구조</strong>가 필요하다고 판단했습니다.</p></section>
+<p>고객사는 연동이 원래 그런 줄 알고 <strong>이 수동 연동을 계약서에 넣으려고 했습니다.</strong> 하지만 실제 업무를 확인하니 특주 옵션과 신제품이 계속 생겨, 그때마다 개발자가 고쳐야 하는 것이 진짜 문제라고 봤습니다. 그래서 <strong>개발자 없이도 운영자가 바로 대응할 수 있는 구조</strong>가 필요하다고 판단했습니다.</p></section>
 <section aria-labelledby="oms-model-heading-1" class="case-actions">
 <h3 id="oms-model-heading-1">상품 연동 자동화</h3>
-<p>판매 옵션 이름은 주문 때 정해지지만, 발주와 배송에 쓸 이름은 발주할 때 필요합니다. 주문은 시스템이 원본 옵션 그대로 자동 등록하고, 발주용 이름(레이블)은 <strong>운영자가 필요한 시점에 지정</strong>하게 했습니다. 발주용 이름으로 덮어쓰면 주문 당시의 내용을 잃기 때문에 원본은 그대로 남겼습니다.</p><figure>
+<p>판매 옵션 이름은 주문 때 정해지지만, 발주와 배송에 쓸 이름은 발주할 때 필요합니다. 주문은 시스템이 원본 옵션 그대로 자동 등록하고, 발주용 이름(레이블)은 <strong>운영자가 필요한 시점에 지정</strong>하게 했습니다. 과거 주문도 원본으로 추적하게 했습니다.</p><figure>
 <img alt="주문 연동 논리 스키마: 상품, 판매상품, 주문, 상품옵션, 주문옵션의 식별자 및 참조 관계" src="assets/oms-erd-readable-v31.svg"/>
 <figcaption class="diagram-caption"><strong>도식 2-1.</strong> 주문 연동 논리 ERD (V1, 2025.05.12)</figcaption>
 </figure><h3 id="oms-model-heading-2">발주용 옵션 이름 지정</h3>
@@ -44,7 +44,7 @@
 
 <section aria-labelledby="oms-ha-heading-1" class="case-section"><h3 id="oms-ha-heading-1">Blue-Green 배포</h3>
 
-<p>이전 버전(Blue)을 켜 둔 채 새 버전(Green)을 띄워 <strong>배포 중에도 업무가 끊기지 않게 했습니다.</strong> 이전 개발 경험에서 실제로 써 본 뒤에도 요구사항이 계속 바뀌었기 때문에, 잘못 구현하는 위험도 크다고 봤습니다. 그래서 고객이 새 버전을 실제 업무로 먼저 써 본 뒤 승인해야 전환하게 했습니다. 문제가 생기면 이전 버전으로 되돌립니다.</p>
+<p>이전 버전(Blue)을 켜 둔 채 새 버전(Green)을 띄워 <strong>배포 중에도 업무가 끊기지 않게 했습니다.</strong> 요구사항을 잘못 구현하는 위험도 크다고 보고, 고객이 새 버전을 실제 업무로 먼저 써 본 뒤 승인해야 전환하게 했습니다. 문제가 생기면 이전 버전으로 되돌립니다.</p>
 <figure class="deployment-activity"><img alt="Green 배포 후 고객이 업무를 검증해 승인하면 전환하고, 거절하거나 문제가 생기면 Blue로 운영하는 활동도" src="assets/oms-deployment-v43.svg"/><figcaption class="diagram-caption"><strong>도식 2-4.</strong> 고객 승인과 Blue-Green 배포 활동도</figcaption></figure>
 </section>
 <section aria-labelledby="oms-ha-heading-2" class="case-section"><h3 id="oms-ha-heading-2">서버 이중화</h3>
@@ -118,7 +118,7 @@
 <li><strong>비정형 데이터 식별:</strong> 같은 시장 안에서도 상품명, 제품코드(1), 사이즈(2) 표기가 제각각입니다. 브랜드 공식 상품 정보가 추가되거나 식별 기준을 고치면 같은 상품이라고 본 판단도 바뀔 수 있습니다.</li></ul>
 <figure class="option-identification-example"><img alt="같은 시장에서 상품별로 다른 제품코드와 사이즈 옵션 표기 사례" src="assets/29cm-option-ui-clean.webp"/></figure></section>
 <section aria-labelledby="problem-market" class="market-problem"><h3 id="problem-market">처음 구조</h3><p>처음에는 API 호출을 아끼려고 거래량이 많은 상품부터 골라, 조회부터 가격 비교까지 한 흐름으로 이었습니다. 판매 상품 하나를 비교하려면 구매시장 A, B, C마다 검색, 식별, 상세 조회를 차례로 거쳐야 했습니다.</p>
-<figure class="diagram-narrow"><img alt="인기 상품 선정, 시장별 검색, 상품 식별, 시장별 상세 조회, 가격 비교가 이어지고 검색과 상세 조회가 호출 한도를 함께 쓰는 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 3-1.</strong> 처음 구조 활동도 (붉은색: 호출 한도를 함께 쓰는 작업)</figcaption></figure><p>검색과 상세 조회가 호출 한도를 함께 써서 수백 건만으로도 밀렸습니다. 대기 요청을 관리하는 서비스를 만들어도 시장마다 진행된 단계가 달라 제어하기 어려웠고, 기다리는 사이 식별 정보가 바뀌면 어디까지 취소할지도 정하기 어려웠습니다. <strong>언제 올지 모르는 외부 데이터를 내부 흐름의 한 단계로 넣은 것이 근본 원인</strong>이라고 판단했습니다.</p></section>
+<figure class="diagram-narrow"><img alt="인기 상품 선정, 시장별 검색, 상품 식별, 시장별 상세 조회, 가격 비교가 이어지고 검색과 상세 조회가 호출 한도를 함께 쓰는 활동도" src="assets/srs-initial-market-activity-v6.svg"/><figcaption class="diagram-caption"><strong>도식 3-1.</strong> 처음 구조 활동도 (붉은색: 호출 한도를 함께 쓰는 작업)</figcaption></figure><p>호출 한도를 함께 써서 수백 건만으로도 밀렸고, 기다리는 사이 식별이 바뀌면 진행하던 작업을 취소하기도 어려웠습니다. <strong>언제 올지 모르는 외부 데이터를 내부 흐름의 한 단계로 넣은 것이 근본 원인</strong>이라고 판단했습니다.</p></section>
 <section aria-labelledby="srs-market-decision"><h3 id="srs-market-decision">수집, 식별, 비교 분리</h3><p>가격도, 어떤 제품인지 식별한 결과도 <strong>언제 바뀔지 정할 수 없고 바뀌는 시점도 다릅니다.</strong> 그래서 수집과 식별을 가격 비교와 나눠 비동기로 처리하고, 유효기간을 붙여 저장한 값끼리 비교하게 했습니다.</p><figure class="diagram-narrow"><img alt="시장 가격 수집과 상품 식별 결과를 유효기간과 함께 저장하고, 가격 비교는 저장된 값만 사용하는 활동도" src="assets/srs-separated-activity-v1.svg"/><figcaption class="diagram-caption"><strong>도식 3-2.</strong> 수집과 비교를 분리한 활동도</figcaption></figure><h3>결과</h3><p><strong>한쪽 가격만 바뀌어도 바로 비교해, 가격이 다시 바뀌기 전에 수익 기회를 알릴 수 있게 했습니다.</strong> 초당 1.4만 행 조회 부하에서도 안정적으로 비교했습니다.</p></section>
 <footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>08 / 11</span></footer></section><section data-page="9" id="srs-market-architecture">
 <h2>틀린 가격으로 수익 알림이 가지 않게 방지</h2>
@@ -138,7 +138,7 @@
 <h2>가격이 몰려도 알림이 밀리지 않게 DB 과부하 해결</h2>
 <section aria-labelledby="srs-sql-discovery"><h3 id="srs-sql-discovery">원인 추적</h3><p>2026년 9월 스테이징 DB CPU가 최대 369%까지 올랐습니다. 상품 서비스를 멈추자 3.2% 이하로 떨어졌고, AI가 코드를 바꿔도 영향 범위를 알 수 있게 모듈마다 책임과 의존 방향을 정해 둔 덕분에 <strong>조사 범위를 DB 조회로 좁혔습니다.</strong></p>
 <figure class="diagram-narrow sql-analysis-figure"><img alt="메시지 수신, 상품 도메인, DB 조회 모듈의 의존 방향과 처리 순서" src="assets/srs-module-hierarchy-restored.svg"/><figcaption class="diagram-caption"><strong>도식 3-5.</strong> 상품 서비스 모듈 컴포넌트 다이어그램 (번호: 처리 순서)</figcaption></figure></section>
-<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>제품코드를 찾는 조건(LOCATE)은 인덱스를 쓸 수 없어 조회마다 모든 브랜드를 비교했습니다. 저는 Map, Set으로 메모리 연산을 줄여도 DB 조회 한 번보다 얻을 것이 적다는 기준을 줬는데, <strong>AI는 조회를 무조건 줄이라는 뜻으로 과하게 해석</strong>했습니다. 여러 조건을 OR로 묶어 행마다 하는 검사까지 최대 32번으로 늘린 것을 두 방향으로 고쳤습니다.</p><ul><li><strong>비교할 행:</strong> 브랜드로 먼저 좁혀, 해당 브랜드의 상품만 비교하게 했습니다.</li><li><strong>행마다 하는 검사:</strong> 한 상품의 옵션은 상품명이 거의 같아, 묶지 않고 한 건씩 세미 조인으로 찾게 했습니다.</li></ul><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
+<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>제품코드를 찾는 조건(LOCATE)은 인덱스를 쓸 수 없어 조회마다 모든 브랜드를 비교했습니다. <strong>AI는 조회를 줄이라는 기준을 과하게 해석</strong>해, 여러 조건을 OR로 묶고 행마다 하는 검사를 최대 32번으로 늘렸습니다. 그래서 두 방향으로 줄였습니다.</p><ul><li><strong>비교할 행:</strong> 브랜드로 먼저 좁혀, 해당 브랜드의 상품만 비교하게 했습니다.</li><li><strong>행마다 하는 검사:</strong> 한 상품의 옵션은 상품명이 거의 같아, 묶지 않고 한 건씩 세미 조인으로 찾게 했습니다.</li></ul><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
   -&gt; Filter: type='ARTICLE' AND
        <span class="code-keyword">OR(brand='NIKE' AND EXISTS) × 32</span>
     -&gt; Table scan on e (rows=200458)
