@@ -124,11 +124,11 @@
 <h2>Saga로 잘못된 수익 알림 방지</h2>
 
 
-<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">Saga 적용</h3><p>비동기로 나누자 비교 결과를 반영하는 도중에 가격이나 식별 결과가 바뀔 수 있었습니다. 최신 여부는 식별 서비스(Product)에, 비교할 가격은 비교 서비스(Opportunity)에 있고 DB도 나뉘어 한 트랜잭션으로 묶을 수 없습니다. 그래서 단계별로 반영하고 취소하는 Saga를 적용했습니다.</p>
+<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">Saga 적용</h3><p>비동기로 나누자 비교 결과를 반영하는 도중에 가격이나 식별 결과가 바뀔 수 있었습니다. 최신 여부는 식별 서비스에, 비교할 가격은 비교 서비스에 있고 DB도 나뉘어 한 트랜잭션으로 묶을 수 없습니다. 그래서 단계별로 반영하고 취소하는 Saga를 적용했습니다.</p>
 </section>
 <section aria-label="조건부 보상 예시"><h3>최신 결과 재확인</h3><p>10시 가격을 반영하는 사이 10시 1분 가격이 도착할 수 있습니다. 그래서 <strong>최종 승인할 때(②) 한 번 더 확인해, 지난 가격이면 취소</strong>합니다. 이때 새 가격이 이미 반영돼 있으면 그대로 두고, 아니면 이전 가격으로 되돌립니다.</p>
 </section>
-<figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/PUBLICATION_SAGA.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/opportunity-service/opportunity-container/src/test/java/demo/opportunity/container/OpportunityCompensationWiringTest.java" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
+<figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md#테스트" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
 <section aria-label="Saga의 검증과 취소 기준">
 <h3 id="srs-market-pivot">알림 확정 시점</h3><p>보낸 알림은 취소할 수 없습니다. 그래서 수익 결과와 알림 요청을 함께 저장하는 순간(피봇 트랜잭션) 전까지만 취소하고, 그 뒤에는 알림 전송을 다시 시도합니다.</p></section>
 <section aria-labelledby="srs-market-result"><h3 id="srs-market-result">결과</h3><p>운영 중 순서가 뒤바뀐 <strong>시장 데이터 약 8,000건</strong>을 이 절차로 취소했습니다. 가격 반영 실패와 취소 시나리오는 자동화 테스트로 검증했습니다.</p></section>

@@ -5,21 +5,21 @@
   "nodes": [
     {
       "id": "p",
-      "label": "Product (식별)",
+      "label": "식별",
       "kind": "partition",
       "style": "lane",
       "theme": "blue"
     },
     {
       "id": "i",
-      "label": "Integration (반영 조율)",
+      "label": "반영 조율",
       "kind": "partition",
       "style": "lane",
       "theme": "neutral"
     },
     {
       "id": "o",
-      "label": "Opportunity (가격 비교)",
+      "label": "가격 비교",
       "kind": "partition",
       "style": "lane",
       "theme": "green"

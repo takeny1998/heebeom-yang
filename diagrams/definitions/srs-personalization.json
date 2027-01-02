@@ -5,7 +5,7 @@
   "nodes": [
     {
       "id": "opp",
-      "label": "Opportunity",
+      "label": "가격 비교",
       "kind": "container",
       "style": "uml-component",
       "theme": "blue",
@@ -21,7 +21,7 @@
     },
     {
       "id": "mem",
-      "label": "Member",
+      "label": "회원별 알림",
       "kind": "container",
       "style": "uml-component",
       "theme": "neutral",
@@ -29,7 +29,7 @@
     },
     {
       "id": "prod",
-      "label": "Product",
+      "label": "할인 계산",
       "kind": "container",
       "style": "uml-component",
       "theme": "blue",

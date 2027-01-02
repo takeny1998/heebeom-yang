@@ -390,9 +390,9 @@ body.diagram-measure { margin:0; font-family:var(--font-sans); }
 </g>
 <g id="cmp-to-end" class="diagram-edge flow-control" data-source="cmp" data-target="end" data-kind="control"><path class="edge-path" d="M 908 552 L 940 552" marker-end="url(#arrow)"/>
 </g>
-<g class="container-header header-lane theme-blue" data-owner="p" transform="translate(16 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">Product (식별)</text></g>
-<g class="container-header header-lane theme-neutral" data-owner="i" transform="translate(320 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">Integration (반영 조율)</text></g>
-<g class="container-header header-lane theme-green" data-owner="o" transform="translate(642 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">Opportunity (가격 비교)</text></g>
+<g class="container-header header-lane theme-blue" data-owner="p" transform="translate(16 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">식별</text></g>
+<g class="container-header header-lane theme-neutral" data-owner="i" transform="translate(320 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">반영 조율</text></g>
+<g class="container-header header-lane theme-green" data-owner="o" transform="translate(642 16)"><text class="laneLabel" x="16" y="32" text-anchor="start">가격 비교</text></g>
 <g id="start" class="diagram-node kind-initial theme-neutral" data-kind="initial" data-parent="p" transform="translate(37 81)"><circle class="node-surface initial" cx="9" cy="9" r="9"/></g>
 <g id="ident" class="diagram-node kind-action theme-neutral" data-kind="action" data-parent="p" transform="translate(87 64)"><rect class="node-surface action" width="200" height="52"/><text class="node-label" x="100" y="32" text-anchor="middle">상품 식별</text></g>
 <g id="fresh" class="diagram-node kind-decision theme-neutral" data-kind="decision" data-parent="p" transform="translate(87 148)"><polygon class="node-surface decision" points="0,45 100,0 200,45 100,90"/><text class="node-label" x="100" y="51" text-anchor="middle">① 지난 결과?</text></g>
