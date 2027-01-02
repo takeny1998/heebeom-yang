@@ -39,7 +39,7 @@
 <figcaption class="diagram-caption"><strong>도식 2-3.</strong> 개선: 인덱스 순서대로 필요한 주문만 읽기</figcaption>
 </figure></section>
 <section aria-labelledby="oms-index-heading-5"><h3 id="oms-index-heading-5">개선 결과</h3>
-<ul><li><strong>운영자:</strong> 처리할 주문을 확인하는 화면을 <strong>2초에서 0.6초로</strong> 줄였습니다(LCP).</li><li><strong>SQL 실행 시간:</strong> <strong>800ms에서 20ms로 약 40배</strong> 줄였습니다.</li></ul></section><footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-ha"><h2 id="title-oms-ha">배포와 서버 장애에도 멈추지 않는 주문 업무</h2><p>주문뿐 아니라 발주와 배송까지 담당해, 시스템이 멈추면 이후 업무가 모두 멈춥니다. 배포할 때도, 서버가 멈출 때도 업무가 이어지도록 구성해 <strong>약 1년 8개월간 업무 중단 없이 운영</strong>하고 있습니다.</p>
+<ul><li><strong>운영자:</strong> 처리할 주문을 확인하는 화면을 <strong>2초에서 0.6초로</strong> 줄였습니다(LCP).</li><li><strong>SQL 실행 시간:</strong> <strong>800ms에서 20ms로 약 40배</strong> 줄였습니다.</li></ul></section><footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>04 / 11</span></footer></section><section data-page="5" id="oms-ha"><h2 id="title-oms-ha">배포와 서버 장애에도 멈추지 않는 주문 업무</h2><p>발주서부터 배송까지 모두 이 시스템에서 관리해, 시스템이 멈추면 업무가 모두 멈춥니다. 배포할 때도, 서버가 멈출 때도 업무가 이어지도록 구성해 <strong>약 1년 8개월간 업무 중단 없이 운영</strong>하고 있습니다.</p>
 
 
 <section aria-labelledby="oms-ha-heading-1" class="case-section"><h3 id="oms-ha-heading-1">Blue-Green 배포</h3>
@@ -49,7 +49,7 @@
 </section>
 <section aria-labelledby="oms-ha-heading-2" class="case-section"><h3 id="oms-ha-heading-2">서버 이중화</h3>
 
-<p>새벽에도 운송장을 조회하므로 서버가 멈춰도 바로 이어져야 한다고 판단했고, 비용을 고려해 관리형 DB 대신 직접 구성했습니다. 장애가 나기 전에 <strong>실제 서버를 중단해 AZ 하나가 멈춰도 업무가 이어지는지 검증</strong>했습니다.</p>
+<p>예상 트래픽과 비용을 고려해 관리형 DB 대신 직접 구성했습니다. 장애가 나기 전에 <strong>실제 서버를 중단해 AZ 하나가 멈춰도 업무가 이어지는지 검증</strong>했습니다.</p>
 <ul><li><strong>RDBMS:</strong> 쓰기를 나누면 정합성 비용이 커서 주 DB와 대기 DB를 하나씩 두었습니다. 주 DB가 멈추면 MHA가 대기 DB를 승격하고, 애플리케이션은 같은 주소(VIP)로 계속 접속합니다.</li><li><strong>Redis:</strong> 비용 때문에 데이터 노드는 2개만 두고, Sentinel을 하나 더 두어 과반(Quorum)을 확보했습니다.</li></ul>
 <figure class="ha-infra-compact diagram-narrow"><img alt="세 가용 영역에 Spring Boot, DB, Redis, MHA, Sentinel을 나눠 둔 배포 다이어그램" src="assets/oms-infrastructure-v43.svg"/><figcaption class="diagram-caption"><strong>도식 2-5.</strong> AWS 고가용성 배포 다이어그램 (빨강: DB, 파랑: 세션)</figcaption></figure>
 </section>
@@ -138,7 +138,7 @@
 <h2>가격이 몰려도 알림이 밀리지 않게 DB 과부하 해결</h2>
 <section aria-labelledby="srs-sql-discovery"><h3 id="srs-sql-discovery">원인 추적</h3><p>2026년 9월 스테이징 DB CPU가 최대 369%까지 올랐습니다. 상품 서비스를 멈추자 3.2% 이하로 떨어졌고, AI가 코드를 바꿔도 영향 범위를 알 수 있게 모듈마다 책임과 의존 방향을 정해 둔 덕분에 <strong>조사 범위를 DB 조회로 좁혔습니다.</strong></p>
 <figure class="diagram-narrow sql-analysis-figure"><img alt="메시지 수신, 상품 도메인, DB 조회 모듈의 의존 방향과 처리 순서" src="assets/srs-module-hierarchy-restored.svg"/><figcaption class="diagram-caption"><strong>도식 3-5.</strong> 상품 서비스 모듈 컴포넌트 다이어그램 (번호: 처리 순서)</figcaption></figure></section>
-<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>제품코드를 찾는 조건(LOCATE)은 인덱스를 쓸 수 없어 조회마다 모든 브랜드를 비교했습니다. AI는 DB를 오가는 횟수를 줄이려고 여러 조건을 OR로 묶어, 행마다 하는 검사까지 최대 32번으로 늘렸습니다. 저는 <strong>횟수보다 DB가 실제로 하는 일을 줄여야 한다고 판단</strong>해 두 방향으로 고쳤습니다.</p><ul><li><strong>비교할 행:</strong> 브랜드로 먼저 좁혀, 해당 브랜드의 상품만 비교하게 했습니다.</li><li><strong>행마다 하는 검사:</strong> 한 상품의 옵션은 상품명이 거의 같아, 묶지 않고 한 건씩 세미 조인으로 찾게 했습니다.</li></ul><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
+<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>제품코드를 찾는 조건(LOCATE)은 인덱스를 쓸 수 없어 조회마다 모든 브랜드를 비교했습니다. 저는 Map, Set으로 메모리 연산을 줄여도 DB 조회 한 번보다 얻을 것이 적다는 기준을 줬는데, <strong>AI는 조회를 무조건 줄이라는 뜻으로 과하게 해석</strong>했습니다. 여러 조건을 OR로 묶어 행마다 하는 검사까지 최대 32번으로 늘린 것을 두 방향으로 고쳤습니다.</p><ul><li><strong>비교할 행:</strong> 브랜드로 먼저 좁혀, 해당 브랜드의 상품만 비교하게 했습니다.</li><li><strong>행마다 하는 검사:</strong> 한 상품의 옵션은 상품명이 거의 같아, 묶지 않고 한 건씩 세미 조인으로 찾게 했습니다.</li></ul><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
   -&gt; Filter: type='ARTICLE' AND
        <span class="code-keyword">OR(brand='NIKE' AND EXISTS) × 32</span>
     -&gt; Table scan on e (rows=200458)
