@@ -124,7 +124,7 @@
 <h2>틀린 가격으로 수익 알림이 가지 않게 방지</h2>
 
 
-<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">틀린 알림의 위험</h3><p><strong>지난 데이터로 틀린 수익을 알리는 것을 치명적인 실패로 봤습니다.</strong> 그래서 260으로 본 신발이 265로 밝혀지면 새로 저장하는 데 그치지 않고, 260에 잘못 저장한 가격까지 지우도록 Saga를 적용했습니다.</p></section>
+<section aria-labelledby="srs-market-async"><h3 id="srs-market-async">틀린 알림의 위험</h3><p>회원이 알림을 믿고 신발을 살 것이라고 생각했기 때문에 <strong>틀린 수익을 알리지 않는 것을 중요하게 봤습니다.</strong> 그래서 260으로 본 신발이 265로 밝혀지면 새로 저장하는 데 그치지 않고, 260에 잘못 저장한 가격까지 지우도록 Saga를 적용했습니다.</p></section>
 <section aria-label="조건부 보상 예시"><h3 id="srs-market-pivot">보상할 수 없는 지점</h3><p>보낸 알림은 취소할 수 없어, <strong>수익 결과와 알림 요청을 저장하는 순간을 보상할 수 없는 지점(피봇 트랜잭션)으로 정하고</strong>, 그 앞과 뒤를 다르게 처리했습니다.</p><ul><li><strong>앞:</strong> 지난 결과인지 마지막으로 확인(②)하고, 지난 결과면 보상하게 했습니다.</li><li><strong>뒤:</strong> 보상하지 않고 알림 전송을 재시도하게 했습니다.</li></ul><p>AI는 마지막 확인을 없애자고 했지만, 알림을 취소할 수 없다는 업무 조건 때문에 남겼습니다.</p></section>
 <figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md#테스트" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
 <section aria-labelledby="srs-market-result"><h3 id="srs-market-result">결과</h3><p>운영 중 순서가 뒤바뀐 <strong>시장 데이터 약 8,000건을 알리기 전에 취소</strong>해, 회원이 지난 가격을 믿고 사는 일을 막았습니다.</p></section>
