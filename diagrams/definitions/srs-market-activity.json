@@ -12,7 +12,7 @@
     },
     {
       "id": "i",
-      "label": "반영 조율",
+      "label": "가격 교체",
       "kind": "partition",
       "style": "lane",
       "theme": "neutral"
@@ -44,7 +44,7 @@
     },
     {
       "id": "fresh",
-      "label": "① 지난 결과?",
+      "label": "① 새 결과 있음?",
       "kind": "decision",
       "style": "decision",
       "theme": "neutral",
@@ -62,7 +62,7 @@
     },
     {
       "id": "again",
-      "label": "② 지난 결과?",
+      "label": "② 새 결과 있음?",
       "kind": "decision",
       "style": "decision",
       "theme": "neutral",
@@ -107,7 +107,7 @@
     },
     {
       "id": "same",
-      "label": "새 결과가\n이미 반영?",
+      "label": "새 가격이\n이미 덮어씀?",
       "kind": "decision",
       "style": "decision",
       "theme": "neutral",
@@ -125,7 +125,7 @@
     },
     {
       "id": "restore",
-      "label": "이전 결과 복원",
+      "label": "직전 가격 복원",
       "kind": "action",
       "style": "action",
       "theme": "focus",
