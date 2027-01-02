@@ -58,7 +58,7 @@
       <section class="entry document-flow">
         <h4>회원별 할인 혜택을 반영해 수익이 나는 상품만 알림</h4>
         <p>결제수단, 쿠폰, 등급 조합만 5,400가지라 처음부터 회원별로 계산하기는 어렵다고 판단해, <strong>가장 좋은 조건으로 상품을 먼저 고르고, 그 상품만 회원별로 계산</strong>하게 했습니다.</p>
-        <p>회원 전체를 한 트랜잭션으로 묶으면 그 사이 회원이 바꾼 설정과 <strong>정합성이 깨졌습니다.</strong> RabbitMQ로 <strong>회원 한 명씩 나눠 처리</strong>해, 1,000명 가정 실험에서 트랜잭션 시간(P95)을 일괄 처리 17.49초에서 <strong>5.22초</strong>로 줄였습니다.</p>
+        <p>회원 전체를 한 트랜잭션으로 묶으면 설정이 바뀐 회원과 수익 알림의 <strong>정합성이 깨졌습니다.</strong> RabbitMQ로 <strong>회원 한 명씩 나눠 처리</strong>해, 1,000명 가정 실험에서 트랜잭션 시간(P95)을 일괄 처리 17.49초에서 <strong>5.22초</strong>로 줄였습니다.</p>
       </section>
       <section class="entry document-flow">
         <h4>가격이 몰려도 알림이 밀리지 않게 DB 과부하 해결</h4>
