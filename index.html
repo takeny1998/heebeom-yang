@@ -125,7 +125,7 @@
 
 
 <section aria-labelledby="srs-market-async"><h3 id="srs-market-async">틀린 알림의 위험</h3><p>회원이 알림을 믿고 신발을 살 것이라고 생각했기 때문에 <strong>틀린 수익을 알리지 않는 것을 중요하게 봤습니다.</strong> 그래서 260 사이즈로 본 신발이 265로 밝혀지면 새로 저장하는 데 그치지 않고, 260에 잘못 저장한 가격까지 지우도록 Saga를 적용했습니다.</p></section>
-<section aria-label="조건부 보상 예시"><h3 id="srs-market-pivot">더는 되돌리지 않는 지점</h3><p>보낸 알림은 취소할 수 없어, 수익 결과와 알림 요청을 저장하는 순간을 <strong>보상할 수 없는 지점(피봇 트랜잭션)으로 정했습니다.</strong> 그 앞에서는 지난 결과를 되돌리고, 그 뒤에는 알림 전송만 다시 시도합니다.</p></section>
+<section aria-label="조건부 보상 예시"><h3 id="srs-market-pivot">더는 되돌리지 않는 지점</h3><p>보낸 알림은 취소할 수 없어, 수익 결과와 알림 요청을 저장하는 순간을 <strong>보상할 수 없는 지점(피봇 트랜잭션)으로 정했습니다.</strong> 그 앞까지는 되돌리고, 그 뒤에는 알림 전송만 다시 시도합니다.</p></section>
 <figure><img alt="상품 식별, 가격 반영, 최신 여부 재검사, 취소와 복원 또는 수익 비교로 이어지는 Saga 활동도" src="assets/activity_revised-readable-v32.svg"/><figcaption class="diagram-caption"><strong>도식 3-3.</strong> 가격 반영과 취소를 나눠 처리하는 Saga 활동도 (공개 데모: <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md" rel="noopener noreferrer">Saga 설명</a>, <a href="https://github.com/takeny1998/shoe-price-comparison-system-demo/blob/main/docs/saga.md#테스트" rel="noopener noreferrer">보상 테스트</a>)</figcaption></figure>
 <section aria-labelledby="srs-market-result"><h3 id="srs-market-result">결과</h3><p>운영 중 <strong>지난 가격 약 8,000건을 알리기 전에 취소</strong>해, 틀린 수익을 믿고 사는 일을 막았습니다.</p></section>
 <footer><span>웹 서비스 개발 포트폴리오  |  2026.12.30</span><span>09 / 11</span></footer></section><section data-page="10" id="srs-member-architecture">
@@ -138,7 +138,7 @@
 <h2>가격이 몰려도 알림이 밀리지 않게 DB 과부하 해결</h2>
 <section aria-labelledby="srs-sql-discovery"><h3 id="srs-sql-discovery">원인 추적</h3><p>2026년 9월 스테이징 DB CPU가 최대 369%까지 올랐습니다. 상품 서비스를 멈추자 3.2% 이하로 떨어졌고, AI가 코드를 바꿔도 영향 범위를 알 수 있게 모듈마다 책임과 의존 방향을 정해 둔 덕분에 <strong>조사 범위를 DB 조회로 좁혔습니다.</strong></p>
 <figure class="diagram-narrow sql-analysis-figure"><img alt="메시지 수신, 상품 도메인, DB 조회 모듈의 의존 방향과 처리 순서" src="assets/srs-module-hierarchy-restored.svg"/><figcaption class="diagram-caption"><strong>도식 3-5.</strong> 상품 서비스 모듈 컴포넌트 다이어그램 (번호: 처리 순서)</figcaption></figure></section>
-<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>AI가 상품명 최대 32개를 OR로 묶어, 행마다 같은 검사를 32번까지 되풀이하고 있었습니다. 한 상품의 옵션은 상품명이 거의 같으므로, <strong>묶지 않고 하나씩 찾게 고쳤습니다.</strong></p><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
+<section aria-labelledby="srs-sql-explain"><h3 id="srs-sql-explain">실행계획 분석과 쿼리 개선</h3><p>AI가 상품명 최대 32개를 OR로 묶어, 행마다 같은 검사를 32번까지 되풀이하고 있었습니다. 한 상품의 옵션은 상품명이 거의 같으므로, <strong>묶지 않고 행마다 한 번만 검사하게 고쳤습니다.</strong></p><div class="sql-evidence"><figure><div class="sql-evidence-card sql-plan" role="group" aria-label="변경 전 동적 SQL 실행계획"><pre>-&gt; Aggregate: count(distinct e.entry_id)
   -&gt; Filter: type='ARTICLE' AND
        <span class="code-keyword">OR(brand='NIKE' AND EXISTS) × 32</span>
     -&gt; Table scan on e (rows=200458)
