@@ -14,7 +14,7 @@
       "id": "api",
       "kind": "partition",
       "style": "lane",
-      "label": "외부 구매시장 API",
+      "label": "구매시장 A, B, C의 API",
       "theme": "neutral"
     },
     {
@@ -63,29 +63,20 @@
       "parent": "inner"
     },
     {
-      "id": "wait",
+      "id": "search",
       "kind": "action",
       "style": "action",
-      "label": "호출 대기",
+      "label": "시장별 검색",
       "theme": "focus",
-      "size": "action",
+      "size": "activity",
       "parent": "api"
     },
     {
-      "id": "ok",
-      "kind": "decision",
-      "style": "decision",
-      "label": "호출 가능?",
-      "theme": "neutral",
-      "size": "decision",
-      "parent": "api"
-    },
-    {
-      "id": "get",
+      "id": "detail",
       "kind": "action",
       "style": "action",
-      "label": "구매 가격 조회",
-      "theme": "neutral",
+      "label": "시장별 상세 조회",
+      "theme": "focus",
       "size": "activity",
       "parent": "api"
     }
@@ -102,9 +93,9 @@
       "route": "line"
     },
     {
-      "id": "pick-to-ok",
+      "id": "pick-to-search",
       "source": "pick",
-      "target": "ok",
+      "target": "search",
       "sourceSide": "bottom",
       "targetSide": "top",
       "flow": "control",
@@ -112,36 +103,54 @@
       "route": "line"
     },
     {
-      "id": "ok-to-get",
-      "source": "ok",
-      "target": "get",
+      "id": "search-to-ident",
+      "source": "search",
+      "target": "ident",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
-      "route": "line",
-      "label": "[가능]"
+      "route": "curve",
+      "curve": [
+        [
+          34,
+          0
+        ],
+        [
+          -34,
+          0
+        ]
+      ]
     },
     {
-      "id": "get-to-ident",
-      "source": "get",
-      "target": "ident",
-      "sourceSide": "top",
-      "targetSide": "bottom",
+      "id": "ident-to-detail",
+      "source": "ident",
+      "target": "detail",
+      "sourceSide": "bottom",
+      "targetSide": "top",
       "flow": "control",
       "arrow": true,
-      "route": "line",
-      "targetOffset": 2
+      "route": "line"
     },
     {
-      "id": "ident-to-cmp",
-      "source": "ident",
+      "id": "detail-to-cmp",
+      "source": "detail",
       "target": "cmp",
       "sourceSide": "right",
       "targetSide": "left",
       "flow": "control",
       "arrow": true,
-      "route": "line"
+      "route": "curve",
+      "curve": [
+        [
+          34,
+          0
+        ],
+        [
+          -34,
+          0
+        ]
+      ]
     },
     {
       "id": "cmp-to-end",
@@ -152,40 +161,6 @@
       "flow": "control",
       "arrow": true,
       "route": "line"
-    },
-    {
-      "id": "ok-to-wait",
-      "source": "ok",
-      "target": "wait",
-      "sourceSide": "bottom",
-      "targetSide": "bottom",
-      "flow": "control",
-      "arrow": true,
-      "route": "curve",
-      "curve": [
-        [
-          0,
-          56
-        ],
-        [
-          0,
-          68
-        ]
-      ],
-      "label": "[초과]",
-      "labelPlacement": "below",
-      "theme": "focus"
-    },
-    {
-      "id": "wait-to-ok",
-      "source": "wait",
-      "target": "ok",
-      "sourceSide": "right",
-      "targetSide": "left",
-      "flow": "control",
-      "arrow": true,
-      "route": "line",
-      "theme": "focus"
     }
   ],
   "annotations": [],
@@ -198,65 +173,25 @@
           "layout": "row",
           "items": [
             "start",
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
-            {
-              "slot": "pin"
-            },
             "pick",
-            {
-              "slot": "flow-terminal"
-            },
-            {
-              "slot": "flow-terminal"
-            },
-            {
-              "layout": "row",
-              "items": [
-                "ident",
-                "cmp",
-                "end"
-              ],
-              "gap": "flow"
-            }
+            "ident",
+            "cmp",
+            "end"
           ],
-          "gap": "none"
+          "gap": "flow"
         },
         "stretch": true
       },
       {
         "node": "api",
         "content": {
-          "layout": "column",
+          "layout": "row",
           "items": [
             {
-              "layout": "row",
-              "items": [
-                "wait",
-                "ok",
-                "get"
-              ],
-              "gap": "flow"
+              "slot": "terminal"
             },
-            {
-              "slot": "pin"
-            }
+            "search",
+            "detail"
           ],
           "gap": "flow"
         },
